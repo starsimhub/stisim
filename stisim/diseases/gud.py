@@ -60,7 +60,7 @@ class Placeholder(ss.Disease):
         sim = self.sim
 
         # Get current prevalence
-        n_symptomatic = self.symptomatic.count_agents()
+        n_symptomatic = self.symptomatic.sum()
         prev = n_symptomatic/len(sim.people)
         target = self._target_prevalence[sim.ti]
         change = target-prev

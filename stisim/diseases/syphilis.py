@@ -58,7 +58,7 @@ class SyphilisPlaceholder(ss.Disease):
         sim = self.sim
 
         # Get current prevalence
-        n_active = self.active.count_agents()
+        n_active = self.active.sum()
         prev = n_active/len(sim.people)
         target = self._target_prevalence[sim.ti]
         change = target-prev

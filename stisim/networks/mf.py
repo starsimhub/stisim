@@ -236,7 +236,7 @@ class MFNetwork(BaseNetwork):
         f_eligible = active & ppl.female & underpartnered
         m_eligible = active & ppl.male & underpartnered
         f_looking = self.pars.p_pair_form.filter(f_eligible.uids)
-        if len(f_looking) == 0 or m_eligible.count_agents() == 0:
+        if len(f_looking) == 0 or m_eligible.sum() == 0:
             raise NoPartnersFound()
         return f_looking, m_eligible
 

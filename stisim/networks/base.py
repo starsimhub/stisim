@@ -107,9 +107,9 @@ class BaseNetwork(ss.DynamicNetwork):
         self.between = between
         return
 
-    def agent_reasons(self, sim):
+    def agent_preferences(self, sim):
         """Partnerships are formed agent by agent, so ``solver='auto'`` runs as agents"""
-        return [ss.internals.modules.Preference(f'"{self.name}" ({type(self).__name__}) forms partnerships between agents')]
+        return [f'"{self.name}" ({type(self).__name__}) forms partnerships between agents']
 
     @staticmethod
     def process_condom_data(condom_data):

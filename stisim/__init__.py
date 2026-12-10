@@ -1,4 +1,4 @@
-# Last verified on: Starsim 4.0.0rc7 (929a2d064)
+# Last verified on: Starsim 4.0.0 (e6ec08d2)
 
 from .version import __version__, __versiondate__, __license__
 
