@@ -4,7 +4,7 @@ HIV in STIsim is modeled with CD4-based disease progression through acute, laten
 
 **Class:** `sti.HIV` | **Alias:** `'hiv'` | **Base class:** `ss.Disease`
 
-**Declared and coded.** The natural history and care are declared states and transitions: `susceptible`, `acute`, `latent`, `falling`, `on_effective_art`, `on_nonsuppressive_art`, and `art_discontinued`, with the transitions `infection`, `mtct_prenatal`, `mtct_postnatal`, `latency`, `progression`, `aids_death` (when the CD4 count reaches zero), `post_art_death`, `hiv_death` and `art_death` (at a rate by CD4 count), and `art_dropout` (stopping ART early, at `rate_art_dropout`, none by default). ART's reduction of transmission at full efficacy (`effective_art_efficacy`, `nonsupp_art_efficacy`) is part of the declared infection rates, so a modifier (`ss.modify(hiv.pars.effective_art_efficacy, ...)`) changes it. The continuous CD4 count, the rise to ART's full efficacy over its first months, susceptibility (PrEP, circumcision, age), care seeking and diagnosis are code in the same class; starting and stopping ART (`start_art()`, `stop_art()`) move people between the declared states. `infected`, `on_art` and `aids` are conditions over the states. Other modules read and change HIV through these: e.g. MIGHTI's competing risks of death read the hazards of `hiv_death` and `art_death` (`hiv.hiv_death.hazard(uids)`), and its adherence model is a modifier of `rate_art_dropout`.
+**Declared and coded.** The natural history is declared states and transitions: `susceptible`, `acute`, `latent`, and `falling`, with the transitions `infection`, `mtct_prenatal`, `mtct_postnatal`, `latency`, `progression`, `aids_death` (when the CD4 count reaches zero), and `hiv_death` (at a rate by CD4 count). The continuous CD4 count, susceptibility (PrEP, circumcision, age) and diagnosis are code in the same class. Treatment is a declared module of its own, `sti.ART`, given with the interventions. It holds the states of treatment (`art_naive`, `on_effective_art`, `on_nonsuppressive_art`, `art_discontinued`) and their transitions: `art_death` (at a rate relative to HIV's by CD4 count), `dropout` (stopping ART early, at `rate_art_dropout`, none by default), and `post_art_death` (when the CD4 count reaches zero after stopping). It modifies HIV with `ss.modify()`: those it has treated stay in the stage of HIV they were in, which no longer progresses (`latency`, `progression` and `aids_death` are stopped for them), those on it die at its rate rather than by `hiv_death`, and their `rel_trans` is multiplied by its reduction of transmission (rising to its full efficacy over its first months); they also do not have the higher infectiousness of acute infection. ART also holds its parameters, its other states (`ti_art`, `cd4_preart`, ...), care seeking, the CD4 count on treatment and after it, and starting and stopping ART (`art.start_art()`, `art.stop_art()`). ART's parameters can be given to HIV, which passes them on, and its states and methods read through HIV (`hiv.ti_art`, `hiv.on_effective_art`, `hiv.start_art()`). `infected`, `on_art` and `aids` are conditions over the states. Other modules read and change HIV and ART through these: e.g. MIGHTI's competing risks of death read the hazards of `hiv_death` and `art_death` (`hiv.hiv_death.hazard(uids)`, `art.art_death.hazard(uids)`), and its adherence model is a modifier of `art.dropout`.
 
 ## States and transitions
 
@@ -125,11 +125,17 @@ On-ART mortality is bounded by `off_art_rate` such that someone who is on ART wi
 
 `rel_art_mortality_effective` (default 0.25) is the fraction of off-ART mortality rate while on effective ART - a 75% mortality reduction relative to being off ART for both male and female. For individuals on non-suppressive ART, there is an additional parameter – `rel_art_mortality_unsupp_m` (default 0.7) for males or `rel_art_mortality_unsupp_f` (default 0.35) for females - which parameterizes how nonsuppressed males are at higher mortality risk than nonsuppressed females.
 
+**By time on ART and CD4 count at the start.** With `art_death_table` (e.g. `sti.ART(art_death_table=sti.ART.emod_death_table)`), the rate on suppressive ART is instead read from a table, by time since the latest ART start (rows, from their lower edges `dur` in years) and the CD4 count at that start (columns, interpolated between the CD4 counts `cd4`), times `rel_art_death_unsupp` on non-suppressive ART, HIV's `rel_death`, `rel_death_f` for women, and `art_death_age`. It is not bounded by the off-ART rate. `sti.ART.emod_death_table` is EMOD's `ARTMortalityTable` for men aged 25-35 on suppressive ART, from IeDEA-SA cohorts: e.g. 21.8%/yr in the first 6 months after a start at CD4 25 (9.4%/yr at 6-12 months), and 0.37%/yr after 3 years for a start above CD4 275.
+
+```python
+table = dict(dur=[0, 0.5, 1, 2, 3], cd4=[0, 25, 74.5, 149.5, 274.5, 424.5, 624.5], rates=[[...], ...]) # One row of rates per dur, one rate per CD4 count
+```
+
 ## On-ART transmission
 
 ART adherence status also affects transmission. Individuals who achieve viral load suppression on effective ART have lower transmission rates than individuals on non-suppressive ART. (That is to say, "undetectable = untransmissible.") 
 
-In `HIV.update_transmission()`, `rel_trans` for an on-ART agent ramps linearly (over `time_to_art_efficacy`, default 6 months, starting from `ti_art`) down to `1 - efficacy`, where `efficacy` is `effective_art_efficacy` (default 0.99, i.e. a 99% reduction — consistent with "U=U": PARTNER/PARTNER2/Opposites Attract found zero linked transmissions from virally suppressed partners across thousands of couple-years) for virally-suppressed agents, or `nonsupp_art_efficacy` (default 0.35, i.e. only a 35% reduction) for non-suppressive agents. In other words: a non-suppressive agent remains substantially infectious despite nominally being "on ART," at roughly `0.65/0.01 = 65x` the transmissibility of an effective-ART agent once both are fully ramped. This mirrors the mortality story above — both mortality and transmission risk are much closer to untreated levels for agents who fail to achieve viral suppression, even though they're recorded as being on ART.
+In `ART.trans_multiplier()`, which HIV applies to `rel_trans` just before transmission, the infectiousness of an on-ART agent ramps linearly (over `time_to_art_efficacy`, default 6 months, starting from `ti_art`) down to `1 - efficacy`, where `efficacy` is `effective_art_efficacy` (default 0.99, i.e. a 99% reduction — consistent with "U=U": PARTNER/PARTNER2/Opposites Attract found zero linked transmissions from virally suppressed partners across thousands of couple-years) for virally-suppressed agents, or `nonsupp_art_efficacy` (default 0.35, i.e. only a 35% reduction) for non-suppressive agents. In other words: a non-suppressive agent remains substantially infectious despite nominally being "on ART," at roughly `0.65/0.01 = 65x` the transmissibility of an effective-ART agent once both are fully ramped. This mirrors the mortality story above — both mortality and transmission risk are much closer to untreated levels for agents who fail to achieve viral suppression, even though they're recorded as being on ART.
 
 **Where does `nonsupp_art_efficacy = 0.35` come from?** It's anchored to a viral-load-based estimate rather than measured directly (there's no equivalent trial data for "non-suppressive ART" the way PARTNER/PARTNER2 give us "suppressive ART"). Using the Quinn (Rakai 2000) hazard ratio of ~2.45x transmission risk per +1 log10 viral load, and assuming a non-suppressed viral load distribution of log10(VL) ~ N(3.75, 0.8²) relative to untreated chronic infection at ~4.5 log10:
 
@@ -191,6 +197,13 @@ Pars of `sti.HIV`. The Source column follows the conventions of the [parameter r
 | `eff_circ_traditional` | 0.6 | Reduction in male susceptibility from traditional circumcision | Not recorded |
 | `rel_sus_age` | None | Age- and sex-stratified susceptibility multipliers | Not applicable |
 
+### Clinical stage
+
+| Parameter | Default | Description | Source |
+|-----------|---------|-------------|--------|
+| `who_stage_cd4` | [500, 350, 200] | CD4 counts below which WHO stages 2, 3 and 4 start (`hiv.who_stage()`) | WHO immunological classification |
+| `cd4_symptoms` | 200 | CD4 count below which, off treatment, people first have HIV-related symptoms (`hiv.new_symptoms()`) | Not recorded |
+
 ### Initialization
 
 | Parameter | Default | Description | Source |
@@ -201,6 +214,8 @@ Pars of `sti.HIV`. The Source column follows the conventions of the [parameter r
 | `dist_ti_init_infected` | uniform(-120, -5) | Time of initial infection relative to the start (timesteps; months at the default `dt`) | Not recorded |
 
 ### Treatment (ART)
+
+These are parameters of `sti.ART`, which holds everything about treatment. Given to `sti.HIV` (e.g. `sti.HIV(dur_on_art=...)` or `sti.Sim(hiv=dict(dur_on_art=...))`), they are passed on to ART; a sim with them needs an `sti.ART`.
 
 | Parameter | Default | Description | Source |
 |-----------|---------|-------------|--------|
@@ -214,6 +229,7 @@ Pars of `sti.HIV`. The Source column follows the conventions of the [parameter r
 | `rel_dur_on_art` | 1.0 | Multiplier on `dur_on_art`; usually calibrated | Not applicable |
 | `dur_on_art_trend` | None | Time-varying multiplier on `dur_on_art` (years and values) | Not applicable |
 | `rate_art_dropout` | 0/yr | Rate of stopping ART early (e.g. from poor adherence), besides at the end of `dur_on_art` | Not applicable |
+| `dur_reengage` | None | Time from stopping ART (for any reason) until ready to restart it (`ti_art`), so that a coverage target does not restart them at once; None = ready at once | Not applicable |
 | `dur_post_art_scale_factor` | 0.1 | Standard deviation of post-ART CD4 decline duration, as a fraction of its mean | Not recorded |
 | `rel_art_mortality_effective` | 0.25 | Fraction of off-ART CD4-based mortality retained on effective ART, both sexes (see "On-ART mortality" above) | Not recorded |
 | `rel_art_mortality_unsupp_m` | 0.7 | Fraction of off-ART CD4-based mortality retained on non-suppressive ART, males | Not recorded |
@@ -221,17 +237,19 @@ Pars of `sti.HIV`. The Source column follows the conventions of the [parameter r
 | `rel_death_f` | 0.74 | Mortality multiplier for females, on and off ART | Not recorded |
 | `art_death_age` | (0, 25, 1.0), (25, 35, 1.10), (35, 45, 1.21), (45, 125, 1.32) | On-ART mortality multipliers by age, as `(age_lo, age_hi, mult)` | Not recorded |
 | `art_death_dur` | None | Reserved for on-ART mortality multipliers by time since initiation; currently unused | Not applicable |
+| `art_death_table` | None | Annual death rates on suppressive ART by time since the latest ART start × CD4 count at that start, in place of the off-ART rate at the current CD4 count (see "On-ART mortality" above); `sti.ART.emod_death_table` is EMOD's | [EMOD](https://docs.idmod.org/projects/emod-hiv/en/latest/hiv-model-healthcare-systems.html) (IeDEA-SA cohorts), for `emod_death_table` |
+| `rel_art_death_unsupp` | 2.0 | With `art_death_table`: multiplier of its rates on non-suppressive ART | EMOD's non-suppressed/suppressed ratio after 6 months on ART |
 
 ### Care seeking
 
 | Parameter | Default | Description | Source |
 |-----------|---------|-------------|--------|
-| `care_seeking` | normal(1, 0.5) | Relative care-seeking propensity (per agent) | Not recorded |
+| `care_seeking` | normal(1, 0.5) | Relative care-seeking propensity (per agent), which sets priority for ART under a coverage target; a parameter of `sti.ART` | Not recorded |
 | `maternal_care_scale` | 2 | Multiplier on care seeking during pregnancy | Not recorded |
 
 ## Results
 
-HIV produces STIsim's standard results (`new_infections`, `prevalence`, `incidence`, etc.), one for each state and transition (e.g. `acute`, `art_dropout`), plus HIV-specific results:
+HIV produces STIsim's standard results (`new_infections`, `prevalence`, `incidence`, etc.), one for each state and transition (e.g. `acute`, `hiv_death`; ART's, e.g. `dropout`, are in `sim.results.art`; HIV's `new_deaths` includes the deaths on and after ART), plus HIV-specific results:
 
 ### HIV-specific results
 

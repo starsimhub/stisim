@@ -317,23 +317,25 @@ class Sim(ss.Sim):
                     print(printmsg, end='')
                     stidl.download_data(location=location, indicators=missing, start=start_year)
 
+            # Each module gets its own copy of its pars, so its distributions are the module's (traced and seeded as
+            # they are when the same module is passed in), not shared with self.dem_pars
             # Load birth or fertility rates and turn into module
             if self.pars['use_pregnancy']:
                 fertility_rates = stidata.get_rates(location, 'asfr', self.datafolder)
-                preg_pars = {k: v for k, v in self.dem_pars.items() if k in ss.Pregnancy().pars and k != 'fertility'}
+                preg_pars = sc.dcp({k: v for k, v in self.dem_pars.items() if k in ss.Pregnancy().pars and k != 'fertility'})
                 columns = dict(year='Time', age='AgeStart', value='Value')
                 pregnancy = ss.Pregnancy(fertility_rate=fertility_rates, rate_per=1000, pars=preg_pars, columns=columns)
                 demographics += pregnancy
             else:
                 birth_rates = stidata.get_rates(location, 'birth', self.datafolder)
-                birth_pars = {k: v for k, v in self.dem_pars.items() if k in ss.Births().pars.keys()}
+                birth_pars = sc.dcp({k: v for k, v in self.dem_pars.items() if k in ss.Births().pars.keys()})
                 columns = dict(year='Time', value='Value')
                 births = ss.Births(birth_rate=birth_rates, rate_per=1000, pars=birth_pars, columns=columns)
                 demographics += births
 
             # Load death rates and turn into a module
             death_rates = stidata.get_rates(location, 'death', self.datafolder)
-            death_pars = {k: v for k, v in self.dem_pars.items() if k in ss.Deaths().pars.keys()}
+            death_pars = sc.dcp({k: v for k, v in self.dem_pars.items() if k in ss.Deaths().pars.keys()})
             columns = dict(year='Time', sex='Sex', age='AgeStart', value='Value')
             deaths = ss.Deaths(death_rate=death_rates, rate_per=1, pars=death_pars, columns=columns)
             demographics += deaths
@@ -341,7 +343,7 @@ class Sim(ss.Sim):
             # Optionally add migration
             if self.pars['use_migration']:
                 migration_data = stidata.get_rates(location, 'migration', self.datafolder)
-                migration_pars = {k: v for k, v in self.dem_pars.items() if k in sti.Migration().pars.keys()}
+                migration_pars = sc.dcp({k: v for k, v in self.dem_pars.items() if k in sti.Migration().pars.keys()})
                 migration = sti.Migration(migration_data=migration_data, pars=migration_pars)
                 demographics += migration
 
@@ -436,7 +438,7 @@ class Sim(ss.Sim):
         Auto-add coinfection connectors for disease pairs that have a registered
         ``sti.<d1>_<d2>`` class (e.g. ``hiv_syph``, ``hiv_ng``). Skipped if the
         user already supplied any connectors — pass your own list to take full
-        control. Connector module pars (e.g. ``rel_sus_hiv_syph=3.5``) passed
+        control, or ``connectors=False`` for none. Connector module pars (e.g. ``rel_sus_hiv_syph=3.5``) passed
         as kwargs to ``sti.Sim`` are routed to whichever auto-added connector
         accepts them.
 
@@ -449,10 +451,13 @@ class Sim(ss.Sim):
         """
         user_pars = self._user_connector_pars
 
-        # Normalize before length check: pars['connectors'] may be a single
-        # Connector instance (whose own __len__ can return 0), a list, or an ndict.
-        existing = sc.tolist(self.pars['connectors'])
-        if len(existing) > 0:
+        # pars['connectors'] may be None or empty (auto-add), False (no connectors),
+        # a single Connector instance (whose own __len__ can return 0), a list, or an ndict.
+        existing = self.pars['connectors']
+        if existing is False:
+            self.pars['connectors'] = ss.ndict()
+            existing = True  # Treat as user-supplied so nothing is auto-added
+        if isinstance(existing, ss.Connector) or existing:
             if user_pars:
                 raise ValueError(
                     f'Got flat connector pars {sorted(user_pars)} but `connectors=` '
@@ -470,6 +475,8 @@ class Sim(ss.Sim):
                 args = (m2, m1)  # reversed to match class name
             else:
                 continue
+            if cls is sti.hiv_bv and not isinstance(args[1], sti.BV):
+                cls = sti.hiv_simplebv  # SimpleBV is also named 'bv' but has no CST states
             accepted = set(cls(None, None).pars.keys())
             kwargs = {k: v for k, v in user_pars.items() if k in accepted}
             consumed.update(kwargs)
