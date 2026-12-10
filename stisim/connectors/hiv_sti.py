@@ -6,7 +6,7 @@ import starsim as ss
 from stisim.diseases.syphilis import SyphilisPlaceholder
 
 
-__all__ = ['Coinfection', 'hiv_syph', 'hiv_tv', 'hiv_ng', 'hiv_ct', 'hiv_bv']
+__all__ = ['Coinfection', 'hiv_syph', 'hiv_tv', 'hiv_ng', 'hiv_ct', 'hiv_simplebv', 'hiv_bv']
 
 
 class Coinfection(ss.Connector):
@@ -184,6 +184,35 @@ class hiv_ct(Coinfection):
     def step(self):
         ct = self.ct.infectious  # As hiv_tv: established infection, not the latent period
         self.hiv.rel_sus[ct] *= self.pars.rel_sus_hiv_ct
+        return
+
+
+class hiv_simplebv(Coinfection):
+    """Connector for HIV and ``sti.SimpleBV``: women with BV (``bv.infected``) have increased HIV susceptibility (default 2x) and transmissibility (default 2x).
+
+    Args:
+        hiv_module: The HIV disease module instance.
+        bv_module: The SimpleBV disease module instance.
+        pars (dict): Optional parameter overrides.
+    """
+
+    def __init__(self, hiv_module, bv_module, pars=None, **kwargs):
+        super().__init__()
+
+        self.hiv = hiv_module
+        self.bv = bv_module
+        self.define_pars(
+            # Changes to HIV due to BV
+            rel_sus_hiv_bv=2,       # PLACEHOLDER: BV leads to 2x risk of HIV acquisition
+            rel_trans_hiv_bv=2,     # PLACEHOLDER: BV leads to 2x risk of HIV transmission
+        )
+        self.update_pars(pars, **kwargs)
+        return
+
+    def step(self):
+        bv = self.bv.infected.uids
+        self.hiv.rel_sus[bv] *= self.pars.rel_sus_hiv_bv
+        self.hiv.rel_trans[bv] *= self.pars.rel_trans_hiv_bv
         return
 
 
