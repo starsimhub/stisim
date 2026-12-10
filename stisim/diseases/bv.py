@@ -48,7 +48,7 @@ class SimpleBV(ss.Disease, STIResults):
         include_care (bool): whether to define the results of care
         kwargs (dict): parameter values, or `label`
     """
-    suggested_solver = ss.solvers.abm(step='wholestep') # As agents, rates over whole steps, as the other STIs
+    suggested_solver = ss.solvers.abm(stepping='wholestep') # As agents, rates over whole steps, as the other STIs
     def __init__(self, pars=None, name='bv', age_bins=default_age_bins, sex_keys=default_sex_keys, include_care=True, **kwargs):
 
         # Natural history
@@ -279,14 +279,14 @@ class BV(ss.Disease, STIResults):
         # Each person's own: the stable CST and the risk factors, and treatment (see sti.treat_BV)
         self.define_states(
             ss.FloatArr('stable_cst', default=self.pars.stable_cst_distribution, label='Stable CST'), # From birth (read only for women)
-            ss.BoolArr('douching', label='Douching', result=False),
-            ss.BoolArr('poor_menstrual_hygiene', label='Poor menstrual hygiene', result=False),
-            ss.BoolArr('concurrency', default=False, label='Concurrent sexual partners', result=False),
-            ss.BoolArr('circumcised', label='Circumcised', result=False),
-            ss.BoolArr('has_traits', default=False, label='Risk factors drawn', result=False),
+            ss.BoolArr('douching', label='Douching'),
+            ss.BoolArr('poor_menstrual_hygiene', label='Poor menstrual hygiene'),
+            ss.BoolArr('concurrency', default=False, label='Concurrent sexual partners'),
+            ss.BoolArr('circumcised', label='Circumcised'),
+            ss.BoolArr('has_traits', default=False, label='Risk factors drawn'),
             ss.FloatArr('rel_cst_change', default=1.0, label='Relative risk of a worse CST'),
             ss.FloatArr('ti_treated', label='Time of treatment'),
-            ss.BoolArr('on_tx', default=False, label='On treatment', result=False),
+            ss.BoolArr('on_tx', default=False, label='On treatment'),
         )
         self.set_strata([15, 50], age_bins, sex_keys)
         self.include_care = include_care

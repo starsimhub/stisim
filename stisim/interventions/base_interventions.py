@@ -139,8 +139,8 @@ class STITest(ss.Intervention):
 
         # States
         self.define_states(
-            ss.BoolArr('tested'),
-            ss.BoolArr('diagnosed'),
+            ss.BoolState('tested'),
+            ss.BoolState('diagnosed'),
             ss.FloatArr('ti_tested'),
             ss.FloatArr('ti_scheduled'),
             ss.FloatArr('ti_positive'),
@@ -209,7 +209,7 @@ class STITest(ss.Intervention):
 
     @eligibility.setter
     def eligibility(self, value):
-        self.eligible = value
+        self.who = value
 
     def get_testers(self, sim):
         """
@@ -533,7 +533,7 @@ class SyndromicManagement(STITest):
         self.define_states(
             ss.FloatArr('ti_referred'),
             ss.FloatArr('ti_dismissed'),
-            ss.BoolArr('has_cerv_symp', result=False),
+            ss.BoolArr('has_cerv_symp'),
         )
         self.treated_by_uid = None
         return
@@ -862,7 +862,7 @@ class STITreatment(ss.Intervention):
 
         # States
         self.define_states(
-            ss.BoolArr('treated'),
+            ss.BoolState('treated'),
             ss.FloatArr('ti_treated'),
         )
 
@@ -896,7 +896,7 @@ class STITreatment(ss.Intervention):
 
     @eligibility.setter
     def eligibility(self, value):
-        self.eligible = value
+        self.who = value
 
     def get_candidates(self, sim):
         """

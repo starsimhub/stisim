@@ -65,7 +65,7 @@ class treat_BV(ss.Intervention):
         self.define_states(
             ss.FloatArr("ti_treated"),
             ss.FloatArr("orig_CST"),
-            ss.BoolArr("on_tx", result=False),
+            ss.BoolArr("on_tx"),
             ss.FloatArr(
                 "ti_return_stable_cst"
             ),  # Timestep to return to original stable CST when post-treatment effect wanes

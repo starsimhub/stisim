@@ -13,7 +13,7 @@ __all__ = ['HIV']
 # The parameters of sti.ART, which HIV takes and passes on to it (see sti.ART.init_pre()), so that they can be given to either
 art_pars = ['effective_art_efficacy', 'nonsupp_art_efficacy', 'rate_art_dropout', 'rel_art_mortality_effective', 'rel_art_mortality_unsupp_m',
             'rel_art_mortality_unsupp_f', 'art_death_age', 'art_death_dur', 'art_cd4_growth', 'art_cd4_pars', 'care_seeking', 'maternal_care_scale',
-            'time_to_art_efficacy', 'p_effective_art', 'dur_on_art', 'rel_dur_on_art', 'dur_on_art_trend', 'dur_post_art', 'dur_post_art_scale_factor',
+            'time_to_art_efficacy', 'p_effective_art', 'dur_on_art', 'rel_dur_on_art', 'dur_on_art_trend', 'dur_post_art_scale_factor',
             'art_death_table', 'rel_art_death_unsupp', 'dur_reengage']
 
 # The states and methods of sti.ART that can be read through HIV (e.g. hiv.ti_art)
@@ -126,15 +126,15 @@ class HIV(ss.Disease, STIResults):
             ss.FloatArr('cd4_nadir'), # Lowest CD4
 
             # Knowledge of HIV status
-            ss.BoolArr('diagnosed'),
+            ss.BoolState('diagnosed'),
             ss.FloatArr('ti_diagnosed'),
 
             # PrEP. Efficacy/duration/adherence are specified directly on whichever Prep intervention enrolls someone:
             # prep_eff is the realized efficacy for this person's current course (eff*adherence, computed at enrollment),
             # and prep_source identifies which Prep instance enrolled them (for its own coverage-target accounting)
-            ss.BoolArr('prep_naive', default=True), # Never started PrEP, from any source
-            ss.BoolArr('on_prep'),
-            ss.BoolArr('prep_discontinued'), # Currently off after a course ended
+            ss.BoolState('prep_naive', default=True), # Never started PrEP, from any source
+            ss.BoolState('on_prep'),
+            ss.BoolState('prep_discontinued'), # Currently off after a course ended
             ss.FloatArr('prep_eff'), # Realized rel_sus multiplier reduction for the current course
             ss.FloatArr('prep_source'), # Id of the enrolling Prep instance; NaN=not on PrEP
             ss.FloatArr('ti_prep_start'),
@@ -146,13 +146,12 @@ class HIV(ss.Disease, STIResults):
             ss.FloatArr('ti_pmtct_stop'),
 
             # Circumcision (VMMC)
-            ss.BoolArr('circumcised'),
-            ss.BoolArr('circ_traditional', default=False), # True=traditional (non-program), False=program (medical) VMMC
+            ss.BoolState('circumcised'),
+            ss.BoolState('circ_traditional', default=False), # True=traditional (non-program), False=program (medical) VMMC
             ss.FloatArr('ti_circumcised'),
         )
         self.define_pars(**code_pars)
         self.pars.update(given) # Including those with bounds, which are kept for fitting
-        self.dur_post_art_dist = ss.normal() # Time from stopping ART until the CD4 count reaches zero; set for each person as they stop (see post_art_dwell())
         self.set_strata([15, 50], age_bins, sex_keys)
         self.include_care = include_care
         self.treatment_name = None # The module that treats HIV (e.g. sti.ART), which registers itself (see add_treatment())

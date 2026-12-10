@@ -78,15 +78,16 @@ def test_auto_connectors():
     def make_diseases():
         return [sti.HIV(init_prev=0.05), sti.Syphilis(init_prev=0.05), sti.Gonorrhea(init_prev=0.05), sti.SimpleBV()]
 
-    sim = sti.Sim(diseases=make_diseases(), n_agents=200, dur=2, verbose=-1)
+    sim = sti.Sim(diseases=make_diseases(), n_agents=200, dur=2, verbose=0)
     sim.run()
-    conns = sim.connectors
-    assert set(conns.keys()) == {'hiv_syph', 'hiv_ng', 'hiv_simplebv'}, f'Got {list(conns.keys())}'
-    assert type(conns.hiv_simplebv) is sti.hiv_simplebv
+    conns = [key for key, conn in sim.connectors.items() if isinstance(conn, sti.Coinfection)] # Not the modifiers (e.g. the condoms; see sti.Sim.process_condoms())
+    assert set(conns) == {'hiv_syph', 'hiv_ng', 'hiv_simplebv'}, f'Got {conns}'
+    assert type(sim.connectors.hiv_simplebv) is sti.hiv_simplebv
 
-    sim = sti.Sim(diseases=make_diseases(), connectors=False, n_agents=200, dur=2, verbose=-1)
+    sim = sti.Sim(diseases=make_diseases(), connectors=False, n_agents=200, dur=2, verbose=0)
     sim.run()
-    assert len(sim.connectors) == 0, f'Got {list(sim.connectors.keys())}'
+    conns = [key for key, conn in sim.connectors.items() if isinstance(conn, sti.Coinfection)]
+    assert len(conns) == 0, f'Got {conns}'
     return sim
 
 

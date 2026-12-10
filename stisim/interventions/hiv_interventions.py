@@ -230,7 +230,7 @@ class HIVCare(ss.Intervention):
 
     def refer(self, uids, ti, art):
         """ People referred at `ti` are in care after dur_link, when ART can start (ART's ti_art) """
-        self.ti_link[uids] = ti + self.pars.dur_link.rvs(uids, round='random')
+        self.ti_link[uids] = ti + self.pars.dur_link.rvs(uids, round='nearest')
         art.ti_art[uids] = self.ti_link[uids]
         return
 
@@ -468,8 +468,7 @@ class ART(ss.Disease):
             dur_on_art = ss.lognormal(ss.years(3), ss.years(1.5)), # Base ART duration (scaled by rel_dur_on_art and trend)
             rel_dur_on_art = 1.0, # Calibratable scalar that scales ART duration
             dur_on_art_trend = None, # Optional time-varying scale, e.g. sc.objdict(years=np.array([2004, 2015, 2030]), vals=np.array([0.5, 1.0, 1.5]))
-            dur_post_art = ss.normal(), # Time from stopping ART until the CD4 count reaches zero; set for each person as they stop (see post_art_dwell()), in years
-            dur_post_art_scale_factor = 0.1,
+            dur_post_art_scale_factor = 0.1, # Standard deviation of the time from stopping ART until the CD4 count reaches zero, as a fraction of its mean
 
             # CD4 count on ART
             art_cd4_growth = 0.1, # Unitless parameter of how CD4 reconstitutes after starting ART, in a logistic growth function
@@ -524,6 +523,7 @@ class ART(ss.Disease):
             ss.FloatArr('baseline_care_seeking'),
             ss.FloatArr('care_seeking'),
         )
+        self.dur_post_art_dist = ss.normal() # Time from stopping ART until the CD4 count reaches zero; set for each person as they stop (see post_art_dwell())
         self.u_failure = ss.random(name='u_failure')
         self.u_regain = ss.random(name='u_regain')
         return
@@ -729,8 +729,8 @@ class ART(ss.Disease):
         self.cd4_postart[uids] = hiv.cd4[uids]
         dur_mean = np.log(self.cd4_preart[uids])*hiv.cd4[uids]/self.cd4_potential[uids]
         dur_scale = dur_mean*self.pars.dur_post_art_scale_factor
-        self.pars.dur_post_art.set(mean=ss.years(dur_mean), std=ss.years(np.maximum(dur_scale, 1e-3))) # Not zero
-        dur_post_art = self.pars.dur_post_art.rvs(uids)
+        self.dur_post_art_dist.set(mean=ss.years(dur_mean), std=ss.years(np.maximum(dur_scale, 1e-3))) # Not zero
+        dur_post_art = self.dur_post_art_dist.rvs(uids)
         if np.isnan(dur_post_art).any():
             bad = uids[np.isnan(dur_post_art)]
             errormsg = f'Invalid post-ART duration for {bad}: CD4 {hiv.cd4[bad]}, before ART {self.cd4_preart[bad]}, potential {self.cd4_potential[bad]}'
@@ -738,7 +738,7 @@ class ART(ss.Disease):
         self.dur_post_art[uids] = np.maximum(dur_post_art.astype(int), 0)
         self.ti_zero[uids] = ti + self.dur_post_art[uids]
         if self.pars.dur_reengage is not None:
-            self.ti_art[uids] = ti + self.pars.dur_reengage.rvs(uids, round='random') # Not ready to restart until then
+            self.ti_art[uids] = ti + self.pars.dur_reengage.rvs(uids, round='nearest') # Not ready to restart until then
         if self.care is not None:
             self.care.on_stop(uids)
         return hiv.dt*self.dur_post_art[uids]
@@ -811,8 +811,8 @@ class ART(ss.Disease):
             if p_effective_art is not None:
                 p.p_effective_art.set(p=p_effective_art)
             effective = p.p_effective_art.filter(uids)
-        self.move(effective, self.on_effective_art)
-        self.move(uids.remove(effective), self.on_nonsuppressive_art)
+        self.move(self.on_effective_art, uids=effective)
+        self.move(self.on_nonsuppressive_art, uids=uids.remove(effective))
 
         # When they will stop
         dur_on_art = p.dur_on_art.rvs(uids) * p.rel_dur_on_art
@@ -836,16 +836,16 @@ class ART(ss.Disease):
         """ Take agents off ART (by default, those whose time on it is up); see post_art_dwell() for what follows """
         if uids is None:
             uids = (self.on_treatment & (self.ti_stop_art <= self.hiv.ti)).uids
-        self.move(ss.uids(uids), self.art_discontinued)
+        self.move(self.art_discontinued, uids=ss.uids(uids))
         return
 
     def set_suppression(self, uids, effective):
         """ Make agents on ART virally suppressed (effective=True), or not """
         uids = ss.uids(uids)
         if effective:
-            self.move(uids[self.on_nonsuppressive_art[uids]], self.on_effective_art)
+            self.move(self.on_effective_art, uids=uids[self.on_nonsuppressive_art[uids]])
         else:
-            self.move(uids[self.on_effective_art[uids]], self.on_nonsuppressive_art)
+            self.move(self.on_nonsuppressive_art, uids=uids[self.on_effective_art[uids]])
         return
 
     def step_suppression(self):
@@ -1160,7 +1160,7 @@ class VMMC(ss.Intervention):
         # States
         self.define_states(
             ss.FloatArr('willingness', default=ss.random()),
-            ss.BoolArr('traditional_assessed', default=False, result=False),
+            ss.BoolArr('traditional_assessed', default=False),
         )
         return
 
