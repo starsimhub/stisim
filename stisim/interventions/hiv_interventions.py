@@ -132,7 +132,7 @@ class HIVTest(STITest):
         # Schedule ART start for those not already on ART
         to_schedule = pos_uids[~hiv.on_art[pos_uids]]
         if len(to_schedule):
-            delay = self.pars.dur_dx2tx.rvs(to_schedule, round=True)
+            delay = self.pars.dur_dx2tx.rvs(to_schedule, round='nearest')
             hiv.ti_art[to_schedule] = self.ti + delay
 
         # Schedule infant HIV test for unborn children of newly diagnosed mothers
@@ -661,7 +661,7 @@ class VMMC(ss.Intervention):
         """Top ``pool`` (a male BoolArr) up to ``target`` circumcised, choosing
         the highest-willingness uncircumcised men. Never removes (circumcision
         is irreversible). Returns the number of new circumcisions."""
-        n_add = int(target) - (pool & hiv.circumcised).count()
+        n_add = int(target) - (pool & hiv.circumcised).count_agents()
         if n_add <= 0:
             return 0
         candidates = (pool & ~hiv.circumcised).uids
@@ -843,7 +843,7 @@ class Prep(ss.Intervention):
         the highest-willingness people not already on any PrEP. Returns the
         number of new starts."""
         on_mine = hiv.on_prep & (hiv.prep_source == self._source_id)
-        n_add = int(target) - (pool & on_mine).count()
+        n_add = int(target) - (pool & on_mine).count_agents()
         if n_add <= 0:
             return 0
         candidates = (pool & ~hiv.on_prep).uids  # excludes ANY product -- mutual exclusivity
@@ -896,7 +896,7 @@ class Prep(ss.Intervention):
                     n_new += self._add_to_target(hiv, pool, total)
 
         self.results['new_prep'][self.ti] = n_new
-        self.results['n_on_prep'][self.ti] = (hiv.on_prep & (hiv.prep_source == self._source_id)).count()
+        self.results['n_on_prep'][self.ti] = (hiv.on_prep & (hiv.prep_source == self._source_id)).count_agents()
 
         return
 

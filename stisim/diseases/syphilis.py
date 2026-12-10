@@ -58,18 +58,18 @@ class SyphilisPlaceholder(ss.Disease):
         sim = self.sim
 
         # Get current prevalence
-        n_active = self.active.count()
+        n_active = self.active.count_agents()
         prev = n_active/len(sim.people)
         target = self._target_prevalence[sim.ti]
         change = target-prev
 
         if change > 0:
             # Add a proportion of people that are not infected
-            uids = self.active.false()
+            uids = (~self.active).uids
             self._prev_dist.set(p=change/(len(uids)/len(sim.people)))
             self.active[self._prev_dist.filter(uids)] = True
         elif change < 0:
-            uids = self.active.true()
+            uids = self.active.uids
             self._prev_dist.set(p=-change/(len(uids)/len(sim.people)))
             self.active[self._prev_dist.filter(uids)] = False
 
@@ -119,7 +119,7 @@ class Syphilis(ss.Disease, STIResults):
         include_care (bool): whether to define the results of care
         kwargs (dict): parameter values (e.g. ``beta_m2f=0.2``), `init_prev`, or `label`
     """
-    suggested_solver = ss.solvers.abm(step='wholestep') # As agents, rates over whole steps, as STIsim's diseases took them when written as code (faster; a sim's solver=ss.solvers.abm(step='midstep') overrides it)
+    suggested_solver = ss.solvers.abm(stepping='wholestep') # As agents, rates over whole steps, as STIsim's diseases took them when written as code (faster; a sim's solver=ss.solvers.abm(stepping='midstep') overrides it)
     def __init__(self, pars=None, name='syph', birth_outcomes=None, init_latent_prev=None, age_range=None,
                  age_bins=default_age_bins, sex_keys=default_sex_keys, include_care=True, **kwargs):
 
@@ -185,7 +185,7 @@ class Syphilis(ss.Disease, STIResults):
         # them [PROPOSAL ST-D], the times after an event (ss.on(delay=)), named above, whose values are set once it is built
         values = sc.mergedicts(dict(init_prev=0.0), pars, kwargs)
         code_pars = dict(
-            eff_condom = 0.0, # Read by the sexual networks (see sti.BaseNetwork.net_beta())
+            eff_condom = 0.0, # Condoms on the sexual networks (see sti.Sim.process_condoms())
             rel_trans_latent_half_life = ss.years(1),
             p_symp_primary = [0.3, 0.5], # [female, male]: primary chancres are internal in women (less visible), external in men; ~60% go unnoticed
             p_symp_secondary = [0.85, 0.85], # A disseminated rash, visible in both sexes

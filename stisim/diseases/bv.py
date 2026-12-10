@@ -27,9 +27,8 @@ class BV(ss.Disease, STIResults):
     (`colonized`) for `dur_male`.
 
     The CSTs and their transitions are declared; the risk factors are each person's own (arrays), and the
-    probabilities of a worse CST that they give are worked out by code (`p_worse()`), as agents. The values that
-    depend only on the stable CST, which each woman has from birth, are marked `ss.lifelong()`, so they are worked
-    out once for each woman.
+    probabilities of a worse CST that they give are worked out by code (`p_worse()`), as agents, as are the values
+    that depend on the stable CST, which each woman has from birth (`p_symp_now()`, `p_clear_to()`, `stable_is()`).
 
     States: `susceptible` (men; and girls, at birth, before they take their stable CST), `cst1`, `cst3`, the
     states of CST 4 (`presymptomatic`, `asymptomatic`, `symptomatic`), and `colonized` (men). `cst4` and
@@ -43,7 +42,7 @@ class BV(ss.Disease, STIResults):
         include_care (bool): whether to define the results of care
         kwargs (dict): parameter values, or `label`
     """
-    suggested_solver = ss.solvers.abm(step='wholestep') # As agents, rates over whole steps, as STIsim's diseases took them when written as code (faster; a sim's solver=ss.solvers.abm(step='midstep') overrides it)
+    suggested_solver = ss.solvers.abm(stepping='wholestep') # As agents, rates over whole steps, as STIsim's diseases took them when written as code (faster; a sim's solver=ss.solvers.abm(stepping='midstep') overrides it)
     def __init__(self, pars=None, name='bv', age_bins=default_age_bins, sex_keys=default_sex_keys, include_care=True, **kwargs):
 
         # Natural history
@@ -58,7 +57,6 @@ class BV(ss.Disease, STIResults):
 
         # States
         partial = functools.partial
-        lifelong = lambda func, **kw: ss.lifelong(partial(func, **kw)) # By the stable CST alone, which each woman has from birth, so worked out once for each
         susceptible, cst1, cst3, presymptomatic, asymptomatic, symptomatic, colonized = ss.states('susceptible cst1 cst3 presymptomatic asymptomatic symptomatic colonized')
         cst4 = presymptomatic + asymptomatic + symptomatic
         female = ss.person.female
@@ -68,24 +66,24 @@ class BV(ss.Disease, STIResults):
 
         # Women move to a worse CST, with a probability per month raised by their risk factors (see p_worse())
         worse1 = ss.Transition(cst1, cst3, rate=partial(self.p_worse, cst=1))
-        worse3 = ss.Transition(cst3, {presymptomatic: lifelong(self.p_symp_now), asymptomatic: None}, rate=partial(self.p_worse, cst=3))
-        recover3 = ss.Transition(cst3, cst1, dur=dur_cst3, who=lifelong(self.stable_is, cst=1)) # Only those whose stable CST is 1 leave CST 3 on their own
+        worse3 = ss.Transition(cst3, {presymptomatic: self.p_symp_now, asymptomatic: None}, rate=partial(self.p_worse, cst=3))
+        recover3 = ss.Transition(cst3, cst1, dur=dur_cst3, who=partial(self.stable_is, cst=1)) # Only those whose stable CST is 1 leave CST 3 on their own
 
         # CST 4: symptoms, and clearance to the CST that follows it (see p_clear_to())
         symptoms = presymptomatic >> symptomatic @ dur_presymp
-        clear_symp = ss.Transition(symptomatic, {cst1: lifelong(self.p_clear_to, cst=1), cst3: None}, dur=dur_cst4)
-        clear_asymp = ss.Transition(asymptomatic, {cst1: lifelong(self.p_clear_to, cst=1), cst3: None}, dur=dur_cst4)
+        clear_symp = ss.Transition(symptomatic, {cst1: partial(self.p_clear_to, cst=1), cst3: None}, dur=dur_cst4)
+        clear_asymp = ss.Transition(asymptomatic, {cst1: partial(self.p_clear_to, cst=1), cst3: None}, dur=dur_cst4)
 
         # Sexual transmission: men from women in CST 4, and women in CST 1 or 3 from men
         sexual = sexual_beta(beta_m2f, beta_m2f*rel_beta_f2m)
         male_infection = ss.Transition(susceptible, colonized, rate=sexual*cst4, who=~female)
-        female_infection = ss.Transition(cst1 + cst3, {presymptomatic: lifelong(self.p_symp_now), asymptomatic: None}, rate=sexual*colonized)
+        female_infection = ss.Transition(cst1 + cst3, {presymptomatic: self.p_symp_now, asymptomatic: None}, rate=sexual*colonized)
         male_clearance = colonized >> susceptible @ dur_male
 
         # Parameters read by its own code
         values = sc.mergedicts(dict(init_prev=0), pars, kwargs) # Nobody is seeded: women start in their stable CST
         code_pars = dict(
-            eff_condom = 0.45, # Read by the sexual networks (see sti.BaseNetwork.net_beta()); https://journals.lww.com/epidem/Fulltext/2007/11000/Condom_Use_and_its_Association_With_Bacterial.9.aspx
+            eff_condom = 0.45, # Condoms on the sexual networks (see sti.Sim.process_condoms()); https://journals.lww.com/epidem/Fulltext/2007/11000/Condom_Use_and_its_Association_With_Bacterial.9.aspx
             stable_cst_distribution = ss.choice([1, 3, 4], p=[0.10, 0.30, 0.60]), # https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-021-01096-9
             p_symp = sc.objdict(stable_cst1=0.8, stable_cst3=0.7, stable_cst4=0.1), # Probability that CST 4 is symptomatic, by stable CST
             spontaneous_clearance = sc.objdict(stable_cst1=1, stable_cst3=3, stable_cst4=3), # The CST reached when CST 4 clears, by stable CST: https://pmc.ncbi.nlm.nih.gov/articles/PMC9387550/

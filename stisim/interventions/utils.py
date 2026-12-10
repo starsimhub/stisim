@@ -447,7 +447,7 @@ def compute_coverage_target(coverage, coverage_format, age_bins, sex_keys,
                 cov_val = cov[ti] if len(cov) > ti else cov[-1]
 
                 # Count eligible agents and convert to a target number
-                n = (age_sex_mask(ab, sex, sim.people) & eligible_uids).count()
+                n = (age_sex_mask(ab, sex, sim.people) & eligible_uids).count_agents()
                 total += coverage_to_number(cov_val, fmt,
                                             pop_scale=sim.pop_scale, n_eligible=n)
         return total
@@ -487,7 +487,7 @@ def compute_stratum_targets(coverage, coverage_format, age_bins, sex_keys,
             cov = coverage.get(key, np.zeros(1))
             cov_val = cov[ti] if len(cov) > ti else cov[-1]
 
-            n = (age_sex_mask(ab, sex, sim.people) & eligible_uids).count()
+            n = (age_sex_mask(ab, sex, sim.people) & eligible_uids).count_agents()
             targets[key] = coverage_to_number(cov_val, fmt,
                                               pop_scale=sim.pop_scale, n_eligible=n)
     return targets

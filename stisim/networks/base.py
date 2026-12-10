@@ -109,7 +109,7 @@ class BaseNetwork(ss.DynamicNetwork):
 
     def agent_reasons(self, sim):
         """Partnerships are formed agent by agent, so ``solver='auto'`` runs as agents"""
-        return [ss.modules.Preference(f'"{self.name}" ({type(self).__name__}) forms partnerships between agents')]
+        return [ss.internals.modules.Preference(f'"{self.name}" ({type(self).__name__}) forms partnerships between agents')]
 
     @staticmethod
     def process_condom_data(condom_data):
@@ -178,14 +178,6 @@ class BaseNetwork(ss.DynamicNetwork):
         self.debut[f_uids] = self.pars.debut_f.rvs(f_uids)
         self.debut[m_uids] = self.pars.debut_m.rvs(m_uids)
         return
-
-    def net_beta(self, disease_beta=None, inds=None, disease=None):
-        if inds is None: inds = Ellipsis
-        p_condom = self.edges.condoms[inds]
-        eff_condom = float(disease.pars.eff_condom) if 'eff_condom' in disease.pars else 0.0 # No protection for a disease without it
-        p_trans_condom = (1 - disease_beta*(1-eff_condom))**(self.edges.acts[inds]*p_condom)
-        p_trans_no_condom = (1 - disease_beta)**(self.edges.acts[inds]*(1-p_condom))
-        return (1 - p_trans_condom * p_trans_no_condom) * self.edges.weight[inds]
 
     def step(self):
         self.end_pairs()

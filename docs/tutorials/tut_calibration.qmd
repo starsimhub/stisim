@@ -186,12 +186,12 @@ class CoinfectionPrev(ss.Analyzer):
     def step(self):
         ppl = self.sim.people                                                    # Get the people object
         target = ppl.female & (ppl.age >= 15) & (ppl.age < 25)                  # Boolean mask: alive females aged 15-24
-        n_target = target.count()                                                # Count how many match
+        n_target = target.count_agents()                                                # Count how many match
         if n_target > 0:
             hiv = self.sim.diseases.hiv.infected                                 # Boolean: who has HIV
             syph = self.sim.diseases.syph.infected                               # Boolean: who has syphilis
             has_both = hiv & syph & target                                       # Intersection: coinfected in target group
-            self.results['coinf_prev_f_15_24'][self.ti] = has_both.count() / n_target  # Store as prevalence
+            self.results['coinf_prev_f_15_24'][self.ti] = has_both.count_agents() / n_target  # Store as prevalence
 ```
 
 Now include this analyzer when creating your sim, and add the corresponding column to your data file:

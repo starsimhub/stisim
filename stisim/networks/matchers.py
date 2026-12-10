@@ -373,7 +373,7 @@ def closest_age_tapered_seeking(net):
     f_looking = net.pars.p_pair_form.filter(f_eligible_uids)
 
 
-    if len(f_looking) == 0 or m_eligible.count() == 0:
+    if len(f_looking) == 0 or m_eligible.count_agents() == 0:
         raise NoPartnersFound()
 
     loc, scale = net.get_age_risk_pars(f_looking, net.pars.age_diff_pars)

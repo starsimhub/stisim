@@ -40,7 +40,7 @@ class HIV(ss.Disease, STIResults):
         include_care (bool): whether to define the results of care
         kwargs (dict): parameter values (e.g. ``beta_m2f=0.02``), `init_prev`, or `label`
     """
-    suggested_solver = ss.solvers.abm(step='wholestep') # As agents, rates over whole steps, as STIsim's diseases took them when written as code (faster; a sim's solver=ss.solvers.abm(step='midstep') overrides it)
+    suggested_solver = ss.solvers.abm(stepping='wholestep') # As agents, rates over whole steps, as STIsim's diseases took them when written as code (faster; a sim's solver=ss.solvers.abm(stepping='midstep') overrides it)
     hetero_networks = hetero_networks # The sexual networks between men and women, by name, which a subclass can add to
 
     def __init__(self, pars=None, name='hiv', init_prev_data=None, age_bins=default_age_bins,
@@ -194,7 +194,7 @@ class HIV(ss.Disease, STIResults):
             art_cd4_pars = dict(cd4_max=1000, cd4_healthy=500),
 
             # Infectiousness and susceptibility
-            eff_condom = 0.9, # Read by the sexual networks (see sti.BaseNetwork.net_beta())
+            eff_condom = 0.9, # Condoms on the sexual networks (see sti.Sim.process_condoms())
             rel_trans_acute = ss.normal(mean=5.3, std=0.5), # Bellan 2015: RH=5.3, EHM≈7.3
             rel_trans_falling = ss.normal(mean=8, std=0.5), # Increase in late infection (a CD4 count below 200)
             rel_sus_age = None, # Age/sex-stratified rel_sus multipliers: (age_lo, age_hi, sex, multiplier) tuples; sex is 'f', 'm', or None for both. E.g. [(15, 25, 'f', 1.7), (25, 50, 'f', 1.0), (15, 50, 'm', 1.0)]

@@ -166,10 +166,10 @@ class YouthPrev(ss.Analyzer):
     def step(self):
         ppl = self.sim.people
         youth = (ppl.age >= 15) & (ppl.age < 25)       # Boolean mask for 15-24 year olds
-        n_youth = youth.count()                          # How many are in this group
+        n_youth = youth.count_agents()                          # How many are in this group
         if n_youth > 0:
             infected = self.sim.diseases.ng.infected     # Boolean: who is infected
-            prev = (infected & youth).count() / n_youth  # Prevalence = infected / total
+            prev = (infected & youth).count_agents() / n_youth  # Prevalence = infected / total
             self.results['ng_prev_15_24'][self.ti] = prev
 ```
 

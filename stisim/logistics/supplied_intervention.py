@@ -214,7 +214,7 @@ class SuppliedIntervention(ss.Intervention, metaclass=abc.ABCMeta):
                                                      cur_coverages=cur_coverages, target_coverages=target_coverages,
                                                      n_eligibles=n_eligibles, n_supply=n_supply)
 
-        all_selected = ss.arrays.uids()
+        all_selected = ss.uids()
         for i, offer_pool in enumerate(offer_pools):
             offer_pool = ss.uids(offer_pool)
             selected = ss.uids()

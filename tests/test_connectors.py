@@ -63,8 +63,9 @@ def test_single_connector_instance():
         n_agents=200, dur=2, verbose=0,
     )
     sim.run()
-    assert len(sim.pars['connectors']) == 1, \
-        f'Expected exactly one connector, got {len(sim.pars["connectors"])}'
+    coinfection = [key for key in sim.pars['connectors'] if not key.startswith('condoms_')] # Besides the condoms (see sti.Sim.process_condoms())
+    assert len(coinfection) == 1, \
+        f'Expected exactly one coinfection connector, got {len(coinfection)}'
     return sim
 
 

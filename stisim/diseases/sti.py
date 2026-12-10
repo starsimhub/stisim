@@ -322,7 +322,7 @@ class SEIS(ss.Disease, STIResults):
         sim = sti.Sim(diseases=ng, n_agents=5000)
         ```
     """
-    suggested_solver = ss.solvers.abm(step='wholestep') # As agents, rates over whole steps, as STIsim's diseases took them when written as code (faster; a sim's solver=ss.solvers.abm(step='midstep') overrides it)
+    suggested_solver = ss.solvers.abm(stepping='wholestep') # As agents, rates over whole steps, as STIsim's diseases took them when written as code (faster; a sim's solver=ss.solvers.abm(stepping='midstep') overrides it)
     def __init__(self, pars=None, name=None, age_range=None, age_bins=default_age_bins,
                  sex_keys=default_sex_keys, include_care=True, **kwargs):
 
@@ -369,7 +369,7 @@ class SEIS(ss.Disease, STIResults):
         seek_care_pid = ss.Transition(pid, {pid: p_pid_care, ss.stay: None}, when=ss.on(pid_onset, delay=dur_pid2care))
         clear_pid = pid >> susceptible @ dur_pid2clear
 
-        # The parameters that the transitions do not read: the condoms' efficacy, which the sexual networks read (see sti.BaseNetwork.net_beta());
+        # The parameters that the transitions do not read: the condoms' efficacy, a modifier of the transmission on the sexual networks (see sti.Sim.process_condoms());
         # and, as the graph does not yet register them [PROPOSAL ST-D], the times after an event (ss.on(delay=)), named above, whose values are set once it is built
         values = sc.mergedicts(dict(init_prev=0.01), pars, kwargs)
         delays = dict(dur_symp2care=dur_symp2care, dur_symp2clear=dur_symp2clear, dur_prepid=dur_prepid, dur_pid2care=dur_pid2care)

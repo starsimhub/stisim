@@ -180,8 +180,9 @@ class Sim(ss.Sim):
         connectors = self.process_connectors()
         self.pars['connectors'] = ss.ndict(sc.tolist(self.pars['connectors']) + sc.tolist(connectors))
 
-        # Process the network
+        # Process the network, and the condoms used on it
         self.pars['networks'] = self.process_networks()
+        self.pars['connectors'] = ss.ndict(sc.tolist(self.pars['connectors']) + self.process_condoms())
 
         # Process the demographics
         demographics, people, total_pop = self.process_demographics()
@@ -272,6 +273,24 @@ class Sim(ss.Sim):
             if has_pregnancy: # ss.Pregnancy makes the maternal network's edges
                 networks.append(ss.PrenatalNet())
         return networks
+
+    def process_condoms(self):
+        """
+        Condoms: for each disease with `eff_condom`, a modifier of its sexual transmission (`infection`) on every network that records condom use
+        (`edges.condoms`, e.g. `sti.StructuredSexual`), which removes a share `eff_condom` of the risk of the acts in which a condom is used
+        """
+        nets = self.pars['networks']
+        nets = nets.values() if isinstance(nets, dict) else sc.tolist(nets)
+        names = [net.name for net in nets if 'condoms' in getattr(net, 'meta', {})]
+        diseases = self.pars['diseases']
+        diseases = diseases.values() if isinstance(diseases, dict) else sc.tolist(diseases)
+        condoms = []
+        if names:
+            for dis in diseases:
+                if isinstance(dis, ss.Module) and 'eff_condom' in dis.pars and 'infection' in getattr(dis, 'transitions', {}):
+                    multiply = lambda sim, name=dis.name: 1 - float(sim.diseases[name].pars.eff_condom) # Read from the sim's own copy at each step, so a value set by name or fitted is used
+                    condoms.append(ss.modify(f'{dis.name}.infection', multiply=multiply, frac=lambda net: net.edges.condoms, network=names, name=f'condoms_{dis.name}'))
+        return condoms
 
     def process_demographics(self):
         """ Process the location to create people and demographics if not provided. """

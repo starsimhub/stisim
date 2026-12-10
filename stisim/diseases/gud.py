@@ -60,18 +60,18 @@ class Placeholder(ss.Disease):
         sim = self.sim
 
         # Get current prevalence
-        n_symptomatic = self.symptomatic.count()
+        n_symptomatic = self.symptomatic.count_agents()
         prev = n_symptomatic/len(sim.people)
         target = self._target_prevalence[sim.ti]
         change = target-prev
 
         if change > 0:
             # Add a proportion of people that are not infected
-            uids = self.symptomatic.false()
+            uids = (~self.symptomatic).uids
             self._prev_dist.set(p=change/(len(uids)/len(sim.people)))
             self.symptomatic[self._prev_dist.filter(uids)] = True
         elif change < 0:
-            uids = self.symptomatic.true()
+            uids = self.symptomatic.uids
             self._prev_dist.set(p=-change/(len(uids)/len(sim.people)))
             self.symptomatic[self._prev_dist.filter(uids)] = False
 
