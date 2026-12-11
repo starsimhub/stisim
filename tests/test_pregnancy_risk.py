@@ -17,13 +17,13 @@ import starsim as ss
 import stisim as sti
 
 
-def _make_sim(intervention_pars=None, n_agents=3_000, dur=15, rand_seed=1):
+def _make_sim(intervention_pars=None, n_agents=3_000, dur=3, rand_seed=1): # 3 years leaves about 50 pregnant and 180 postpartum agents
     return sti.Sim(
         diseases=[sti.HIV(init_prev=0.05, beta_m2f=0.05)],
-        networks=[sti.StructuredSexual(), ss.MaternalNet(), ss.BreastfeedingNet()],
+        networks=[sti.StructuredSexual(), ss.PrenatalNet(), ss.BreastfeedingNet()],
         demographics=[ss.Pregnancy(), ss.Deaths()],
         interventions=[sti.PregnancyRiskReduction(intervention_pars or {})],
-        n_agents=n_agents, dur=dur, start=2005, verbose=-1, rand_seed=rand_seed,
+        n_agents=n_agents, dur=dur, start=2005, verbose=0, rand_seed=rand_seed,
     )
 
 
@@ -35,10 +35,10 @@ def test_pregnant_agents_are_not_fsw():
     """
     sim = _make_sim()
     sim.run()
-    preg = sim.demographics.pregnancy.pregnant
+    preg = sim.demographics.pregnancy.P
     fsw  = sim.networks.structuredsexual.fsw
-    n_preg_fsw = (preg & fsw).count()
-    n_preg = preg.count()
+    n_preg_fsw = (preg & fsw).sum()
+    n_preg = preg.sum()
     # Allow a small one-step-lag residual but require the intervention
     # caught the vast majority — <5% of pregnant agents.
     assert n_preg == 0 or n_preg_fsw / n_preg < 0.05, \
@@ -50,9 +50,9 @@ def test_pregnant_agents_have_zero_concurrency():
     """Pregnant agents should have concurrency 0 when concurrency_redux=1.0."""
     sim = _make_sim()
     sim.run()
-    preg = sim.demographics.pregnancy.pregnant
+    preg = sim.demographics.pregnancy.P
     conc = sim.networks.structuredsexual.concurrency
-    if preg.count() == 0:
+    if preg.sum() == 0:
         return  # no pregnant agents in this run; nothing to assert
     assert np.all(conc[preg.uids] == 0), \
         f'Found pregnant agents with non-zero concurrency: max={conc[preg.uids].max()}'
@@ -63,10 +63,10 @@ def test_pregnant_agents_not_in_high_risk_group():
     """Pregnant agents should not be in high_risk_group when high_risk_redux=1.0."""
     sim = _make_sim()
     sim.run()
-    preg = sim.demographics.pregnancy.pregnant
+    preg = sim.demographics.pregnancy.P
     rg   = sim.networks.structuredsexual.risk_group
     high = sim.interventions.pregnancyriskreduction.pars.high_risk_group
-    assert (preg & (rg == high)).count() == 0, \
+    assert (preg & (rg == high)).sum() == 0, \
         f'Found pregnant agents still in risk group {high}'
 
 
@@ -79,10 +79,10 @@ def test_redux_zero_means_no_change():
         concurrency_redux=ss.bernoulli(p=0.0),
     ))
     sim_off.run()
-    preg = sim_off.demographics.pregnancy.pregnant
+    preg = sim_off.demographics.pregnancy.P
     nw = sim_off.networks.structuredsexual
     intv = sim_off.interventions.pregnancyriskreduction
-    if preg.count() == 0:
+    if preg.sum() == 0:
         return
     # ever_fsw / ever_high_risk are high-water marks that include "current"
     # status, so a pregnant agent who started high-risk should still be
@@ -113,8 +113,8 @@ def test_postpartum_restoration():
     nw = sim.networks.structuredsexual
     preg = sim.demographics.pregnancy
     intv = sim.interventions.pregnancyriskreduction
-    post = ~preg.pregnant & intv.ever_pregnant
-    if post.count() == 0:
+    post = ~preg.P & intv.ever_pregnant
+    if post.sum() == 0:
         return  # too few agents/years to observe a post-pregnancy window
     post_uids = post.uids
     # default_concurrency captures the per-agent high-water mark; restored
@@ -132,17 +132,17 @@ def test_runs_without_breastfeedingnet():
     sim = sti.Sim(
         diseases=[sti.HIV(init_prev=0.05, beta_m2f=0.05)],
         # Note: NO BreastfeedingNet here
-        networks=[sti.StructuredSexual(), ss.MaternalNet()],
+        networks=[sti.StructuredSexual(), ss.PrenatalNet()],
         demographics=[ss.Pregnancy(), ss.Deaths()],
         interventions=[sti.PregnancyRiskReduction()],
-        n_agents=3_000, dur=15, start=2005, verbose=-1, rand_seed=1,
+        n_agents=3_000, dur=3, start=2005, verbose=0, rand_seed=1,
     )
     sim.run()
     intv = sim.interventions.pregnancyriskreduction
     nw = sim.networks.structuredsexual
     preg = sim.demographics.pregnancy
-    post = ~preg.pregnant & intv.ever_pregnant
-    if post.count() == 0:
+    post = ~preg.P & intv.ever_pregnant
+    if post.sum() == 0:
         return
     post_uids = post.uids
     assert np.all(nw.concurrency[post_uids] == intv.default_concurrency[post_uids]), \

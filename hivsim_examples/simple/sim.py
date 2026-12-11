@@ -20,18 +20,19 @@ def make_sim(**kwargs):
     ``dur=10``), or sti pars (``init_prev=0.05``) directly.
     """
     kwargs.setdefault('n_agents', 2000)
-    kwargs.setdefault('dur', 20)
+    if not ('start' in kwargs and 'stop' in kwargs): # A start and a stop already define the duration
+        kwargs.setdefault('dur', 20)
     nw_kwargs = sti.route_pars(kwargs).nw
     for k in nw_kwargs: kwargs.pop(k)  # consumed here, don't re-route in sti.Sim
 
     if 'networks' not in kwargs:
-        nets = [sti.MFNetwork(**nw_kwargs), ss.MaternalNet()]
-        # BreastfeedingNet only makes sense if Pregnancy is in demographics.
+        nets = [sti.MFNetwork(**nw_kwargs)]
+        # PrenatalNet and BreastfeedingNet need Pregnancy in demographics.
         # User-supplied demographics: respect them. Otherwise hivsim.Sim defaults
-        # to Pregnancy + Deaths, so include BreastfeedingNet.
+        # to Pregnancy + Deaths, so include them.
         demog = kwargs.get('demographics')
         if demog is None or any(isinstance(m, ss.Pregnancy) for m in sc.tolist(demog)):
-            nets.append(ss.BreastfeedingNet())
+            nets += [ss.PrenatalNet(), ss.BreastfeedingNet()]
         kwargs['networks'] = nets
     kwargs.setdefault('interventions', [sti.HIVTest(), sti.ART(), sti.VMMC()])
     return hivsim.Sim(**kwargs)

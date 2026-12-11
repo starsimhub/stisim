@@ -183,7 +183,7 @@ fsw_test = sti.HIVTest(
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `test_prob_data` | 1.0 | Annual testing probability (converted via `ss.probperyear` when `dt_scale=True`) |
+| `test_prob_data` | 1.0 | Annual testing probability (converted via `ss.probperyear` when `dt_scale=True`), or a function `f(sim, uids)` giving one for each agent |
 | `eligibility` | undiagnosed | Function `f(sim) -> BoolArr` defining who can be tested |
 | `start` | sim start | Year testing begins |
 
@@ -224,9 +224,34 @@ art = sti.ART(coverage={'year': [2000, 2025], 'value': [0, 0.9]}, smoothness=5)
 |-----------|---------|-------------|
 | `coverage` | None (no target; treat all who initiate) | Coverage target: scalar, dict, DataFrame, or stratified DataFrame. Dict values are interpolated between years (controlled by `smoothness`). DataFrame requires index=years and a column named `n_art` (absolute numbers) or `p_art` (proportion of infected). Dual-column DataFrames with both `n_art` and `p_art` support mixed format (use `format_priority` to resolve). Stratified DataFrames need columns Year, Sex, AgeBin `[lo,hi)`, and a numeric value column. Sex accepts: 0/f/female, 1/m/male. |
 | `art_initiation` | bernoulli(0.9) | Probability a newly diagnosed person initiates ART. Set to 1 to treat all diagnosed. |
-| `pmtct_efficacy` | 0.96 | Efficacy of maternal ART in reducing infant susceptibility to HIV, applied to both prenatal (MaternalNet) and postnatal (BreastfeedingNet) transmission. |
+| `pmtct_efficacy` | 0.96 | Efficacy of maternal ART in reducing infant susceptibility to HIV, applied to both prenatal (PrenatalNet) and postnatal (BreastfeedingNet) transmission. |
 | `smoothness` | 0 | Interpolation smoothness for coverage data (0 = linear, higher = smoother S-curves). |
 | `format_priority` | 'n' | When both `n_art` and `p_art` are non-NaN, prefer this format (`'n'` or `'p'`). |
+| `art_priority` | None | Under a coverage target, a function `f(sim, uids)` giving each agent a priority: higher starts first, lower stops first. By default, the lowest CD4 count over care seeking. |
+| `rate_failure` | peryear(0) | Rate at which people suppressed on ART become unsuppressed (or a function `f(sim, uids)` giving a rate per year for each). |
+| `rate_regain` | peryear(0) | Rate at which people unsuppressed on ART become suppressed again (or a function, as above). |
+
+ART also holds the parameters of treatment itself (efficacy against transmission, time on ART and after it, CD4 recovery, and mortality on ART), listed with HIV's on the [HIV page](../diseases/hiv.md#treatment-art); they can be given to either. `rate_art_dropout` can also be a function `f(sim, uids)` giving a rate per year for each.
+
+### HIVCare
+
+`sti.HIVCare` adds being in care to the pipeline: people referred by testing are in care after `dur_link`, and can be lost to follow-up and return. With it, ART starts only for people in care. ART runs it at the start of its own step, so its place in the list doesn't matter. Its defaults reproduce the pipeline without it: people are in care as soon as they are referred, and stay.
+
+```python
+# A year to link to care on average, 10% a year lost before ART, 5% a year lost on ART (stopping it), 30% a year returning
+care = sti.HIVCare(dur_link=ss.expon(ss.years(1)), rate_loss=ss.peryear(0.1), rate_loss_art=ss.peryear(0.05), rate_return=ss.peryear(0.3))
+sim = sti.Sim(diseases='hiv', interventions=[sti.HIVTest(test_prob_data=0.2), care, sti.ART()])
+```
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `dur_link` | constant(0) | Time from referral to being in care, when ART can start |
+| `rate_loss` | peryear(0) | Loss to follow-up of people in care and not on ART |
+| `rate_loss_art` | peryear(0) | Loss to follow-up of people on ART, who stop it |
+| `rate_return` | peryear(0) | Return to care of people lost to follow-up, who are offered ART again |
+| `p_lost_at_stop` | bernoulli(0) | Probability of being lost to follow-up on stopping ART for any other reason (otherwise people stay in care, and a coverage target can restart them) |
+
+Each rate can also be a function of the sim and the agents, giving a rate per year for each (e.g. higher with AIDS). Its states are `in_care` and `lost`.
 
 ### VMMC
 
@@ -302,13 +327,12 @@ sm = sti.SyndromicManagement(
 | `diseases` | Disease names presenting as the syndrome (e.g. `['ng','ct']`). Passed as names, not module objects. |
 | `cervical_diseases` | Subset checked via the cervical-symptom path. |
 | `treatments` / `outcome_tx_map` | Treatment interventions and the syndrome → treatment routing. |
-| `treat_prob_data` | Probability a symptomatic care-seeker is managed. |
 
 > **Stub** — expand with the symptom-detection logic and a worked discharge example. See [`SymptomaticTesting`](#symptomatictesting) for the test-and-treat variant, and the API reference for [`interventions.base_interventions`](../../api/interventions.base_interventions.qmd).
 
 ## Antenatal and infant screening (PMTCT)
 
-STIsim supports single-visit antenatal care (ANC) screening that auto-schedules newborn/infant follow-up, used for preventing mother-to-child transmission (PMTCT) of HIV and congenital syphilis. Requires an `ss.Pregnancy` demographics module (and `ss.MaternalNet` — plus `ss.BreastfeedingNet` for postnatal protection — for infant scheduling).
+STIsim supports single-visit antenatal care (ANC) screening that auto-schedules newborn/infant follow-up, used for preventing mother-to-child transmission (PMTCT) of HIV and congenital syphilis. Requires an `ss.Pregnancy` demographics module (and `ss.PrenatalNet` — plus `ss.BreastfeedingNet` for postnatal protection — for infant scheduling).
 
 ```python
 infant_hiv = sti.InfantHIVTest(name='infant_hiv')   # HIV test for newborns
@@ -322,7 +346,7 @@ anc = sti.ANCTest(
 art = sti.ART(coverage=0.6)               # picks up ANC-diagnosed mothers automatically
 
 sim = sti.Sim(diseases=[sti.HIV()], demographics=[ss.Pregnancy(), ss.Deaths()],
-              networks=[sti.StructuredSexual(), ss.MaternalNet(), ss.BreastfeedingNet()],
+              networks=[sti.StructuredSexual(), ss.PrenatalNet(), ss.BreastfeedingNet()],
               interventions=[anc, infant_hiv, art])   # anc/infant_hiv before art
 ```
 
@@ -339,7 +363,7 @@ sim = sti.Sim(diseases=[sti.HIV()], demographics=[ss.Pregnancy(), ss.Deaths()],
 1. When a woman becomes pregnant, `ANCTest` schedules one ANC visit at a random gestational month (1–7); `visit_prob` gates whether she actually attends.
 2. At the visit, she is tested for every disease in `ANCTest.active_diseases` (HIV and syphilis auto-detected from `sim.diseases` unless `disease_names` is given explicitly), each with its own `test_sensitivity` (default 1.0).
 3. **HIV positives are handled specially**: `ANCTest` sets `hiv.diagnosed` and schedules `hiv.ti_art = ti` — immediate ART start, no delay — the same mechanism `HIVTest` uses via its `dur_dx2tx` parameter (default `ss.constant(0)`). Any `ART` intervention present in the sim's `interventions` list picks these agents up passively; HIV is **not** routed through `disease_treatment_map` (that map is only consulted for non-HIV diseases such as syphilis).
-4. If `newborn_tests` includes an entry for a disease the mother tested positive for, the corresponding test (e.g. `InfantHIVTest`) is scheduled for her unborn child at the modeled delivery timestep, via the `ss.MaternalNet` edge.
+4. If `newborn_tests` includes an entry for a disease the mother tested positive for, the corresponding test (e.g. `InfantHIVTest`) is scheduled for her unborn child at the modeled delivery timestep, via the `ss.PrenatalNet` edge.
 5. Once a mother is on ART, `maternal_care_scale` (default 2, see the [HIV disease page](../diseases/hiv.md#care-seeking)) doubles her care-seeking behaviour for the duration of pregnancy, making her much less likely to default off treatment before delivery.
 
 See the [PMTCT worked example](../../examples/pmtct_scenario.qmd) for a full runnable comparison of MTCT infections with and without ANC testing, and the API reference for [`interventions.hiv_interventions`](../../api/interventions.hiv_interventions.qmd) and [`interventions.syphilis_interventions`](../../api/interventions.syphilis_interventions.qmd).

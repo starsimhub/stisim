@@ -2,6 +2,37 @@
 
 All notable changes to the codebase are documented in this file.
 
+## Version 2.0.0 (2026-12-11)
+
+STIsim now runs on Starsim v4 (`starsim>=4.0.0`) and is about 1.4 times faster.
+
+### Declared diseases
+
+- Each disease's states and transitions are now Starsim v4 `ss.Disease` declarations; everything else (HIV's CD4 count, syphilis serology, BV risk factors) is code in the same class. Chlamydia, gonorrhea and trichomoniasis build on `sti.SEIS`. Other modules act on diseases through their states, transitions and parameters (e.g. `hiv.hiv_death.hazard(uids)`, `ss.modify(hiv.pars.beta_m2f, ...)`).
+- Betas are given per network by name (`sti.sexual_beta()`); `beta_m2c` and `beta_breastfeed` are now rates per month. HIV's `include_aids_deaths` is now `p_aids_death`; BV's `dur2clear` is now `dur_cst3`, `dur_cst4` and `dur_male`.
+- Results are named after the state they count: `infected` (was `n_infected`), `hiv.on_art` (was `n_on_art`), `sim.results.alive` (was `n_alive`). When agents have different weights, results now count each agent by its weight.
+- Diseases run by whole steps by default (`ss.solvers.abm(stepping='wholestep')`); pass `solver=ss.solvers.abm(stepping='midstep')` for Starsim's default.
+- Removed: `BaseSTI`, the `*Pars` classes, `ChlamydiaBL`, `sti.gud_syph` (it never had an effect), and HIV's `make_p_hiv_death()` and `get_art_mortality_hazard()`.
+- *Regression information*: v3's timing biases are gone. HIV's acute stage now lasts its full 1.7 months, so early transmission is about 50% higher at the same `beta_m2f`. BV CST 4 prevalence is about 11% lower, symptomatic trichomoniasis about 13% higher, and congenital syphilis about 19% lower. Refit calibrated HIV betas and BV parameters.
+
+### HIV treatment and care
+
+- **ART is its own module**, `sti.ART`, added with the interventions (`interventions=[sti.HIVTest(), sti.ART()]`). It holds treatment's states, parameters and methods, and modifies HIV with `ss.modify()`. HIV's own states are now its natural history only. ART parameters can still be given to HIV, and its states and methods can still be read through it (`hiv.on_effective_art`, `hiv.start_art()`). To change ART dropout or efficacy, modify `art.pars.rate_art_dropout` or `art.pars.effective_art_efficacy` (for some people too, with `who=`); `ss.modify(hiv.pars.rate_art_dropout, ...)` no longer applies. `sti.HIVTest` schedules ART in HIV's own steps, so ART starts when HIV runs on a finer step than the test (e.g. in HPVsim).
+- **HIV care** (`sti.HIVCare`): linkage after referral, loss to follow-up before and on ART, and return to care. The defaults change nothing.
+- New ART options: `art_priority`, `rate_failure`/`rate_regain` (loss and regain of suppression), `art_death_table` (mortality by time on ART and CD4 count at start; `sti.ART.emod_death_table` is EMOD's IeDEA-SA table), and `dur_reengage` (delay before restarting ART). All are off by default.
+- For your own care modules: `hiv.who_stage()`, `hiv.new_symptoms()`, `hiv.start_pmtct()`, `hiv.refer()`, and `art.start_art(uids, effective=)`. `HIVTest(test_prob_data=)` can be a function.
+
+### Calibration
+
+Calibration now uses Starsim's `sim.fit()`: give parameters as `ss.par(value, bounds=[low, high])`, attach data with `data=`, and call `sim.fit()`. `sti.Calibration` and its helpers (`make_calib_sims`, `set_sim_pars`, `compute_gof`, ...) are removed; see the calibration tutorial.
+
+### Other changes
+
+- Pregnancy is now Starsim's declared `ss.Pregnancy`. BV now raises the risk of preterm birth for women who acquire it while pregnant.
+- `sti.parse_age_range()` and `sti.apply_age_range()` moved here from Starsim.
+- Fixes: connectors are auto-added for each disease pair again (broken since 1.5.5; pass `connectors=False` for none); connectors given module objects now act on the sim's own copies, through the new `sti.Coinfection` base class; `sti.Sim(verbose=...)` reaches the sim; MSM networks now pair men with men; treatments write results at the disease's own timestep; BV no longer clears everyone previously cleared at every step; demographic rates given per decade are interpolated by year.
+
+
 ## Version 1.7.2 (2026-11-01)
 
 Require Starsim below 4 (`starsim<4`), since this version does not run on Starsim 4.

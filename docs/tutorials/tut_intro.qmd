@@ -48,7 +48,7 @@ print(f'Agents:   {sim.pars.n_agents}')
 Two networks are created automatically:
 
 - **StructuredSexual**: The main sexual contact network. Agents are assigned to risk groups (low, medium, high), form partnerships of different types (stable, casual, one-time, sex work), and have age-based partner preferences. See the [Networks](../user_guide/networks/structured_sexual.md) documentation for details.
-- **MaternalNet**: A mother-to-child transmission network (from Starsim).
+- **PrenatalNet**: A mother-to-child transmission network (from Starsim).
 
 ```{python}
 for name, nw in sim.networks.items():
@@ -118,8 +118,8 @@ import starsim as ss
 
 ng = sti.Gonorrhea(beta_m2f=0.08, init_prev=0.03)
 nw = sti.StructuredSexual()
-pregnancy = ss.Pregnancy(fertility_rate=20)
-deaths = ss.Deaths(death_rate=10)
+pregnancy = ss.Pregnancy(fertility_rate=ss.peryear(20), rate_per=1000) # Per 1,000 women
+deaths = ss.Deaths(death_rate=ss.peryear(10), rate_per=1000) # Per 1,000 people
 
 sim = sti.Sim(
     diseases=ng,

@@ -29,15 +29,15 @@ def test_hiv_syph():
         return hiv, syphilis, coinfection_analyzer
 
     hiv, syphilis, coinfection_analyzer = make_args()
-    pars = dict(analyzers=coinfection_analyzer, diseases=[hiv, syphilis], n_agents=500, dur=10)
+    pars = dict(analyzers=coinfection_analyzer, diseases=[hiv, syphilis], n_agents=1000, dur=3, connectors=False)
     s0 = sti.Sim(pars)
 
-    pars['connectors'] = sti.hiv_syph(hiv, syphilis, rel_sus_hiv_syph=20, rel_trans_hiv_syph=20)
     hiv, syphilis, coinfection_analyzer = make_args()
-    pars = dict(analyzers=coinfection_analyzer, diseases=[hiv, syphilis], n_agents=500, dur=10)
+    pars = dict(analyzers=coinfection_analyzer, diseases=[hiv, syphilis], n_agents=1000, dur=3)
+    pars['connectors'] = sti.hiv_syph(hiv, syphilis, rel_sus_hiv_syph=20, rel_trans_hiv_syph=20) # Was set before pars was made again, so s1 had no connector
     s1 = sti.Sim(pars)
 
-    ss.parallel(s0, s1, debug=debug)
+    ss.parallel(s0, s1, workers=1 if debug else None)
 
     r0 = s0.results.hiv.cum_infections[-1]
     r1 = s1.results.hiv.cum_infections[-1]
@@ -60,11 +60,34 @@ def test_single_connector_instance():
     sim = sti.Sim(
         diseases=[hiv, syph],
         connectors=sti.hiv_syph(hiv, syph),  # single instance, not a list
-        n_agents=200, dur=2, verbose=-1,
+        n_agents=200, dur=2, verbose=0,
     )
     sim.run()
-    assert len(sim.pars['connectors']) == 1, \
-        f'Expected exactly one connector, got {len(sim.pars["connectors"])}'
+    coinfection = [key for key in sim.pars['connectors'] if not key.startswith('condoms_')] # Besides the condoms (see sti.Sim.process_condoms())
+    assert len(coinfection) == 1, \
+        f'Expected exactly one coinfection connector, got {len(coinfection)}'
+    return sim
+
+
+def test_auto_connectors():
+    """
+    With no ``connectors=``, a connector is auto-added for each HIV-STI pair, and
+    ``SimpleBV`` (also named 'bv') gets ``hiv_simplebv``, not the CST-based ``hiv_bv``.
+    ``connectors=False`` turns auto-adding off.
+    """
+    def make_diseases():
+        return [sti.HIV(init_prev=0.05), sti.Syphilis(init_prev=0.05), sti.Gonorrhea(init_prev=0.05), sti.SimpleBV()]
+
+    sim = sti.Sim(diseases=make_diseases(), n_agents=200, dur=2, verbose=0)
+    sim.run()
+    conns = [key for key, conn in sim.connectors.items() if isinstance(conn, sti.Coinfection)] # Not the modifiers (e.g. the condoms; see sti.Sim.process_condoms())
+    assert set(conns) == {'hiv_syph', 'hiv_ng', 'hiv_simplebv'}, f'Got {conns}'
+    assert type(sim.connectors.hiv_simplebv) is sti.hiv_simplebv
+
+    sim = sti.Sim(diseases=make_diseases(), connectors=False, n_agents=200, dur=2, verbose=0)
+    sim.run()
+    conns = [key for key, conn in sim.connectors.items() if isinstance(conn, sti.Coinfection)]
+    assert len(conns) == 0, f'Got {conns}'
     return sim
 
 
@@ -75,6 +98,7 @@ if __name__ == '__main__':
 
     s0, s1 = test_hiv_syph()
     test_single_connector_instance()
+    test_auto_connectors()
 
     pl.plot(s0.results.hiv.timevec, s0.results.hiv.prevalence, label='No connector')
     pl.plot(s1.results.hiv.timevec, s1.results.hiv.prevalence, label='With connector')

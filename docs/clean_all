@@ -6,10 +6,6 @@ set -e
 
 start=$SECONDS
 
-# Tidy up
-echo "Tidying tutorials..."
-./clean_outputs.py
-
 echo "Removing build files..."
 rm -rvf .quarto
 rm -rvf api

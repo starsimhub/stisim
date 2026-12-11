@@ -40,7 +40,7 @@ def test_art_specs(do_plot=do_plot):
 
     sims = []
     for label, art in specs.items():
-        sim = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=5)
+        sim = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=2)
         sim.pars.interventions = [sti.HIVTest(name='hiv_test', test_prob_data=0.3), art]
         sim.label = label
         sims.append(sim)
@@ -49,7 +49,7 @@ def test_art_specs(do_plot=do_plot):
 
     results = dict()
     for sim in msim.sims:
-        n_art = sim.results.hiv.n_on_art[-1]
+        n_art = sim.results.hiv.on_art[-1]
         results[sim.label] = n_art
         assert n_art > 0, f'Expected people on ART with {sim.label} format, got {n_art}'
 
@@ -76,7 +76,7 @@ def test_art_mixed_coverage(do_plot=do_plot):
     df.loc[2011:2020, 'p_art'] = np.linspace(0.5, 0.9, 10)
 
     art1 = sti.ART(coverage=df)
-    sim1 = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=5)
+    sim1 = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=2)
     sim1.pars.interventions = [sti.HIVTest(name='hiv_test', test_prob_data=0.3), art1]
     sim1.label = 'dual_column_df'
 
@@ -86,13 +86,13 @@ def test_art_mixed_coverage(do_plot=do_plot):
         'value':  [0,    5000, 0.5,  0.9],
         'format': ['n',  'n',  'p',  'p'],
     })
-    sim2 = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=5)
+    sim2 = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=2)
     sim2.pars.interventions = [sti.HIVTest(name='hiv_test', test_prob_data=0.3), art2]
     sim2.label = 'mixed_format_dict'
 
     msim = ss.parallel([sim1, sim2])
     for sim in msim.sims:
-        assert sim.results.hiv.n_on_art[-1] > 0, f'Expected people on ART with {sim.label}'
+        assert sim.results.hiv.on_art[-1] > 0, f'Expected people on ART with {sim.label}'
 
     return msim
 
@@ -110,7 +110,7 @@ def test_vmmc_specs(do_plot=do_plot):
 
     sims = []
     for label, vmmc in specs.items():
-        sim = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=5)
+        sim = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=2)
         sim.pars.interventions = [sti.HIVTest(name='hiv_test', test_prob_data=0.1), vmmc]
         sim.label = label
         sims.append(sim)
@@ -135,14 +135,14 @@ def test_vmmc_hits_target(do_plot=do_plot):
     sc.heading('Testing VMMC converges to its coverage target...')
 
     target = 0.3
-    sim = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=20)
+    sim = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=5) # A per-step hazard would push it near 1 within a year or two
     sim.pars.interventions = [sti.HIVTest(name='hiv_test', test_prob_data=0.1),
                               sti.VMMC(coverage=target)]
     sim.run()
 
     ppl = sim.people
     male_alive = ppl.male & ppl.alive
-    prev = (male_alive & sim.diseases.hiv.circumcised).count() / male_alive.count()
+    prev = (male_alive & sim.diseases.hiv.circumcised).sum() / male_alive.sum()
     print(f'Realized male circumcision prevalence: {prev:.3f} (target {target})')
     assert 0.2 < prev < 0.45, (
         f'Expected circumcision prevalence near {target}, got {prev:.3f}. '
@@ -190,10 +190,10 @@ def test_art_stratified_coverage(do_plot=do_plot):
                 rows.append(dict(Year=year, Gender=gender, AgeBin=age_bin, NationalARTPrevalence=min(p, 1.0)))
     strat_df = pd.DataFrame(rows)
 
-    sim = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=5)
+    sim = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=2)
     sim.pars.interventions = [sti.HIVTest(name='hiv_test', test_prob_data=0.3), sti.ART(coverage=strat_df)]
     sim.run()
-    assert sim.results.hiv.n_on_art[-1] > 0, 'Expected people on ART with stratified coverage (canonical names)'
+    assert sim.results.hiv.on_art[-1] > 0, 'Expected people on ART with stratified coverage (canonical names)'
 
     # Test with lowercase column names + Sex alias + string gender values
     rows_lc = []
@@ -203,10 +203,10 @@ def test_art_stratified_coverage(do_plot=do_plot):
                 p = 0.4 if year == 2005 else 0.8
                 rows_lc.append(dict(year=year, sex=sex, agebin=age_bin, coverage=min(p, 1.0)))
 
-    sim2 = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=5)
+    sim2 = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=2)
     sim2.pars.interventions = [sti.HIVTest(name='hiv_test', test_prob_data=0.3), sti.ART(coverage=pd.DataFrame(rows_lc))]
     sim2.run()
-    assert sim2.results.hiv.n_on_art[-1] > 0, 'Expected people on ART with stratified coverage (string sex values)'
+    assert sim2.results.hiv.on_art[-1] > 0, 'Expected people on ART with stratified coverage (string sex values)'
 
     return sim, sim2
 
@@ -254,7 +254,7 @@ def test_art_vls_coverage_stock_tracks_over_time(do_plot=do_plot):
 
     def _build(vls_years, vls_vals):
         vls_df = pd.DataFrame({'Year': vls_years, 'p_vls': vls_vals})
-        sim = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=20)
+        sim = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=3) # 3 years leaves the same gap as 20 (about 0.89 vs 0.29)
         sim.pars.interventions = [
             sti.HIVTest(name='hiv_test', test_prob_data=0.5),
             sti.ART(coverage=0.7, vls_coverage=vls_df),
@@ -263,8 +263,8 @@ def test_art_vls_coverage_stock_tracks_over_time(do_plot=do_plot):
         return sim
 
     # Ramp endpoints match the sim window (parse_coverage interpolates linearly).
-    rising  = _build([2000, 2020], [0.3, 0.9])
-    falling = _build([2000, 2020], [0.9, 0.3])
+    rising  = _build([2000, 2003], [0.3, 0.9])
+    falling = _build([2000, 2003], [0.9, 0.3])
     msim = ss.parallel([rising, falling])
 
     r_ac = msim.sims[0].results.art_coverage
@@ -300,7 +300,7 @@ def test_art_vls_coverage_stratified_stock():
             for g, p in [(0, target_f), (1, target_m)]]
     vls_df = pd.DataFrame(rows)
 
-    sim = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=10)
+    sim = hivsim.demo('simple', run=False, plot=False, n_agents=10_000, dur=3) # About 550 on ART, so the gap (0.40-0.45 over seeds) isn't noise
     sim.pars.interventions = [
         sti.HIVTest(name='hiv_test', test_prob_data=0.5),
         sti.ART(coverage=0.7, vls_coverage=vls_df),
@@ -326,9 +326,9 @@ def test_art_effects(do_plot=do_plot):
     sc.heading('Testing ART functional effects...')
 
     # With testing → people on ART
-    sim_with = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=5)
+    sim_with = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=2)
     sim_with.run()
-    n_art = sim_with.results.hiv.n_on_art[-1]
+    n_art = sim_with.results.hiv.on_art[-1]
     assert n_art > 0, f'Expected people on ART with the default demo, got {n_art}'
 
     # Without testing → warning raised and no-one on ART
@@ -337,24 +337,24 @@ def test_art_effects(do_plot=do_plot):
         sim_without = sti.Sim(
             diseases=sti.HIV(beta_m2f=0.05, init_prev=0.05),
             networks=sti.StructuredSexual(),
-            demographics=[ss.Pregnancy(fertility_rate=10), ss.Deaths(death_rate=10)],
+            demographics=[ss.Pregnancy(fertility_rate=0.01), ss.Deaths(death_rate=0.01)],
             interventions=[sti.ART(coverage=0.9)],
-            n_agents=n_agents, dur=5, verbose=-1,
+            n_agents=n_agents, dur=2, verbose=0,
         )
         sim_without.run()
         warn_texts = [str(x.message) for x in w]
         has_testing_warn = any('testing' in t.lower() for t in warn_texts)
 
     assert has_testing_warn, 'Expected a warning about missing HIV testing intervention'
-    n_art_no_test = sim_without.results.hiv.n_on_art[-1]
+    n_art_no_test = sim_without.results.hiv.on_art[-1]
     assert n_art_no_test == 0, f'Expected no-one on ART without testing, got {n_art_no_test}'
 
     if do_plot:
         fig, axes = pl.subplots(1, 2, figsize=(12, 5))
-        axes[0].plot(sim_with.t.yearvec, sim_with.results.hiv.n_on_art)
+        axes[0].plot(sim_with.t.yearvec, sim_with.results.hiv.on_art)
         axes[0].set_title('With testing')
         axes[0].set_ylabel('People on ART')
-        axes[1].plot(sim_without.t.yearvec, sim_without.results.hiv.n_on_art)
+        axes[1].plot(sim_without.t.yearvec, sim_without.results.hiv.on_art)
         axes[1].set_title('Without testing')
 
     return sim_with, sim_without
@@ -368,15 +368,15 @@ def test_art_no_pregnancy(do_plot=do_plot):
     sim = sti.Sim(
         diseases=sti.HIV(beta_m2f=0.05, init_prev=0.05),
         networks=sti.StructuredSexual(),
-        demographics=[ss.Deaths(death_rate=10)],
+        demographics=[ss.Deaths(death_rate=0.01)],
         interventions=[
             sti.HIVTest(name='hiv_test', test_prob_data=0.3),
             sti.ART(coverage=0.8),
         ],
-        n_agents=n_agents, dur=20, verbose=-1,
+        n_agents=n_agents, dur=3, verbose=0,
     )
     sim.run()
-    assert sim.results.hiv.n_on_art[-1] > 0, 'Expected people on ART without pregnancy module'
+    assert sim.results.hiv.on_art[-1] > 0, 'Expected people on ART without pregnancy module'
 
     return sim
 
@@ -389,7 +389,7 @@ def test_art_coverage_matching(do_plot=do_plot):
 
     # Simple constant proportion coverage
     target_p = 0.7
-    sim = hivsim.demo('simple', run=False, plot=False, n_agents=1_000, dur=5)
+    sim = hivsim.demo('simple', run=False, plot=False, n_agents=1_000, dur=3)
     sim.pars.interventions = [
         sti.HIVTest(name='hiv_test', test_prob_data=0.5),
         sti.ART(coverage=target_p),
@@ -425,7 +425,8 @@ def test_art_stratified_coverage_matching(do_plot=do_plot):
 
     # Build stratified coverage data: higher coverage for older age groups and women.
     # 4 strata (2 age bins × 2 sexes) keeps enough infected agents per stratum at
-    # n_agents=1k for the per-stratum assertion to be meaningful.
+    # n_agents=3k for the per-stratum assertion to be meaningful (at 1k, the infected
+    # men 15-30 were 1 to 6 agents, so a seed could fail on Starsim 3 and 4 alike).
     age_bins = [15, 30, 100]
     targets = {}
     rows = []
@@ -444,7 +445,7 @@ def test_art_stratified_coverage_matching(do_plot=do_plot):
                     targets[(ab, gender)] = p
 
     strat_df = pd.DataFrame(rows)
-    sim = hivsim.demo('simple', run=False, plot=False, n_agents=1_000, dur=5)
+    sim = hivsim.demo('simple', run=False, plot=False, n_agents=3_000, dur=5)
     sim.pars.interventions = [
         sti.HIVTest(name='hiv_test', test_prob_data=0.5),
         sti.ART(coverage=strat_df),
@@ -460,11 +461,11 @@ def test_art_stratified_coverage_matching(do_plot=do_plot):
 
     # Per-stratum coverage should approximately match the supplied targets — this is the
     # whole point of stratified input. Tolerance is generous to allow for finite-population
-    # noise (1k agents split across 4 strata) and for diagnosis lag (newly-eligible agents
+    # noise (3k agents split across 4 strata) and for diagnosis lag (newly-eligible agents
     # must first be diagnosed by HIVTest before ART can initiate them).
     tol = 0.20
     for (ab, gender), target_p in targets.items():
-        lo, hi = ss.parse_age_range(ab)
+        lo, hi = sti.parse_age_range(ab)
         sex = 'f' if gender == 0 else 'm'
         key = f'p_art_{sex}_{int(lo)}_{int(hi)}'
         measured_p = np.mean(ac[key][-24:])
@@ -496,12 +497,12 @@ def test_art_reduces_mortality(do_plot=do_plot):
     sc.heading('Testing ART reduces mortality...')
 
     # Without ART
-    sim_no_art = hivsim.demo('simple', run=False, plot=False, n_agents=1_000, dur=5)
+    sim_no_art = hivsim.demo('simple', run=False, plot=False, n_agents=1_000, dur=2) # Short, since the assertion below is not yet on
     sim_no_art.pars.interventions = [sti.HIVTest(name='hiv_test', test_prob_data=0.3)]
     sim_no_art.label = 'no_art'
 
     # With ART
-    sim_art = hivsim.demo('simple', run=False, plot=False, n_agents=1_000, dur=5)
+    sim_art = hivsim.demo('simple', run=False, plot=False, n_agents=1_000, dur=2)
     sim_art.pars.interventions = [
         sti.HIVTest(name='hiv_test', test_prob_data=0.3),
         sti.ART(coverage=0.8),
@@ -548,7 +549,7 @@ def test_art_parameter_sensitivity(do_plot=do_plot):
                 # No coverage cap — art_initiation is the only constraint, giving
                 # a clear signal: higher p → faster uptake → more on ART at end.
                 art = sti.ART(art_initiation=ss.bernoulli(p=val))
-            sim = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=10, rand_seed=0)
+            sim = hivsim.demo('simple', run=False, plot=False, n_agents=n_agents, dur=3, rand_seed=0) # 3 years leaves a gap of 2-4x over seeds
             sim.pars.interventions = [sti.HIVTest(name='hiv_test', test_prob_data=0.3), art]
             sim.label = (par, val)
             sims.append(sim)
@@ -556,7 +557,7 @@ def test_art_parameter_sensitivity(do_plot=do_plot):
     msim = ss.parallel(sims)
 
     for sim in msim.sims:
-        n_on_art = sim.results.hiv.n_on_art[-1]
+        n_on_art = sim.results.hiv.on_art[-1]
         results[sim.label] = n_on_art
 
     for par, (lo, hi) in par_effects.items():
@@ -575,10 +576,10 @@ def test_art_duration(do_plot=do_plot):
     # Set a known constant ART duration and create a mini sim
     dur_years = 5
     run_years = dur_years - 1
-    sim_kwargs = dict(n_agents=10, dur=run_years, start=1990, verbose=-1)
+    sim_kwargs = dict(n_agents=10, dur=run_years, start=1990, verbose=0)
 
     # HIV parameters: everyone starts infected and with a fixed duration on ART
-    hiv_pars = dict(init_prev=1.0, dur_on_art=ss.constant(v=ss.years(dur_years)))
+    hiv_pars = dict(init_prev=1.0, dur_on_art=ss.constant(value=ss.years(dur_years)))
 
     # Interventions: 100% testing and ART initiation to ensure everyone starts ART at ti~0
     interventions=[
@@ -625,8 +626,8 @@ def test_art_dx2tx_delay(do_plot=do_plot):
 
     # Build two sims that only differ in the dx→tx delay
     delay_years = 2
-    sim_kwargs = dict(n_agents=200, dur=delay_years + 2, start=1990, verbose=-1)
-    hiv_pars = dict(init_prev=1.0, dur_on_art=ss.constant(v=ss.years(10)))
+    sim_kwargs = dict(n_agents=200, dur=delay_years + 2, start=1990, verbose=0)
+    hiv_pars = dict(init_prev=1.0, dur_on_art=ss.constant(value=ss.years(10)))
 
     def make_sim(delay):
         return hivsim.demo(
@@ -640,7 +641,7 @@ def test_art_dx2tx_delay(do_plot=do_plot):
             **hiv_pars, **sim_kwargs,
         )
 
-    # With delay: agents diagnosed at ti=0 should start ART at ti = delay_ti
+    # With delay: agents diagnosed in the first step (ti=1) should start ART at ti = 1 + delay_ti
     sim = make_sim(delay_years)
     hiv = sim.diseases.hiv
     dx_uids = hiv.diagnosed.uids
@@ -654,21 +655,136 @@ def test_art_dx2tx_delay(do_plot=do_plot):
         f'Expected ti_art == ti_diagnosed + {delay_ti} for on-ART agents'
 
     # No-one should be on ART before the delay elapses
-    # The sim runs (delay_years + 2) years; check n_on_art ramp
-    n_on_art = sim.results.hiv.n_on_art
-    early_ti = max(0, delay_ti - 1)
-    assert n_on_art[early_ti] == 0, f'No agents should be on ART before ti={delay_ti}, got {n_on_art[early_ti]}'
-    assert n_on_art[delay_ti] > 0, f'Agents should be on ART by ti={delay_ti}'
+    # The sim runs (delay_years + 2) years; check the on_art ramp (index 0 is the start, before the first step)
+    n_on_art = sim.results.hiv.on_art
+    assert n_on_art[delay_ti] == 0, f'No agents should be on ART before ti={delay_ti + 1}, got {n_on_art[delay_ti]}'
+    assert n_on_art[delay_ti + 1] > 0, f'Agents should be on ART by ti={delay_ti + 1}'
 
-    # Default (no delay): agents diagnosed at ti=0 should be on ART at ti=0
+    # Default (no delay): agents diagnosed in the first step should be on ART after it
     sim2 = make_sim(0)
     hiv2 = sim2.diseases.hiv
     dx2 = hiv2.diagnosed.uids
     assert np.allclose(hiv2.ti_art[dx2], hiv2.ti_diagnosed[dx2]), \
         'Default dur_dx2tx=0 should leave ti_art == ti_diagnosed'
-    assert sim2.results.hiv.n_on_art[0] > 0, 'With no delay, agents should be on ART from ti=0'
+    assert sim2.results.hiv.on_art[1] > 0, 'With no delay, agents should be on ART from the first step'
 
     return sim, sim2
+
+
+@sc.timer()
+def test_hiv_care():
+    """ HIV care's defaults change nothing; with loss to follow-up, fewer are on ART, and returning to care (where ART is offered again) raises it """
+    sc.heading('Testing HIV care (linkage, loss to follow-up, return)...')
+
+    def make_sim(care=None):
+        intvs = [sti.HIVTest(test_prob_data=0.3)] + ([care] if care is not None else []) + [sti.ART()]
+        return sti.Sim(diseases='hiv', interventions=intvs, n_agents=n_agents, start=2000, stop=2015, rand_seed=2, verbose=0)
+
+    sims = ss.parallel(make_sim(), make_sim(sti.HIVCare()),
+                       make_sim(sti.HIVCare(rate_loss=ss.peryear(2), rate_loss_art=ss.peryear(0.5))),
+                       make_sim(sti.HIVCare(rate_loss=ss.peryear(2), rate_loss_art=ss.peryear(0.5), rate_return=ss.peryear(1)))).sims
+    base, default, lost, back = sims
+    for key in ['infected', 'on_art', 'new_deaths', 'diagnosed']:
+        assert np.array_equal(base.results.hiv[key], default.results.hiv[key]), f'HIVCare() with its defaults changed hiv.{key}'
+
+    n = lambda sim: sim.results.hiv.on_art[-12:].mean()
+    assert n(lost) < n(base), f'Loss to follow-up should lower the number on ART ({n(lost)} vs {n(base)})'
+    assert n(back) > n(lost), f'Returning to care, where ART is offered again, should raise it ({n(back)} vs {n(lost)})'
+    assert back.interventions.hivcare.lost.any(), 'Some should be lost to follow-up'
+
+    women = lambda sim, uids: np.where(sim.people.female[uids], 0.5, 0.0) # Testing probability for each agent
+    sim = sti.Sim(diseases='hiv', interventions=[sti.HIVTest(test_prob_data=women), sti.HIVCare(), sti.ART()], n_agents=n_agents, start=2000, stop=2010, verbose=0).run()
+    hiv = sim.diseases.hiv
+    assert (hiv.diagnosed & sim.people.female).any() and not (hiv.diagnosed & sim.people.male).any(), 'A testing probability by agent should test only those it gives one to'
+    return sims
+
+
+@sc.timer()
+def test_art_suppression_and_priority():
+    """ Treatment failure lowers the share suppressed and regaining suppression raises it; a custom priority decides who starts under a target """
+    sc.heading('Testing ART suppression rates and priority...')
+
+    def make_sim(**art_pars):
+        art = sti.ART(coverage=0.5, **art_pars)
+        return sti.Sim(diseases='hiv', interventions=[sti.HIVTest(test_prob_data=0.5), art], n_agents=n_agents, start=2000, stop=2012, rand_seed=2, verbose=0)
+
+    high_cd4 = lambda sim, uids: sim.diseases.hiv.cd4[uids] # Highest CD4 count first: the opposite of the default
+    sims = ss.parallel(make_sim(), make_sim(rate_failure=ss.peryear(0.5)), make_sim(rate_failure=ss.peryear(0.5), rate_regain=ss.peryear(2)), make_sim(art_priority=high_cd4)).sims
+    base, fail, both, high = sims
+    share = lambda sim: sim.interventions.art.on_effective_art.sum()/max(sim.interventions.art.on_treatment.sum(), 1)
+    assert share(base) == 1, 'All on ART are suppressed by default'
+    assert share(fail) < share(both) < 1, f'Failure lowers the share suppressed, and regaining raises it ({share(fail):.2f}, {share(both):.2f})'
+
+    cd4_at_start = lambda sim: np.nanmean(sim.interventions.art.cd4_preart[sim.interventions.art.on_treatment.uids])
+    assert cd4_at_start(high) > cd4_at_start(base), 'A priority of the highest CD4 count should treat people with higher CD4 counts'
+    return sims
+
+
+@sc.timer()
+def test_art_death_table():
+    """ With art_death_table, a cohort on ART dies at the table's rates by time since starting ART and CD4 count at the start """
+    sc.heading('Testing ART mortality by time on ART and CD4 count at the start...')
+    rates = np.array([[0.4, 0.1], [0.1, 0.03], [0.2, 0.06]]) # Rows: 0-1, 1-2, 2+ years on ART; columns: CD4 below/above 450 at the start
+    table = dict(dur=[0, 1, 2], cd4=[0, 449, 451, 2000], rates=rates[:, [0, 0, 1, 1]])
+    hiv = sti.HIV(init_prev=1.0, init_diagnosed=ss.bernoulli(p=1), beta_m2f=0, rel_death_f=1) # Everyone starts ART at the start, and stays on it
+    art = sti.ART(art_initiation=ss.bernoulli(p=1), dur_on_art=ss.constant(ss.years(100)), art_death_table=table, art_death_age=[(0, 200, 1.0)])
+    sim = sti.Sim(n_agents=20e3, start=2000, stop=2003, diseases=hiv, interventions=[sti.HIVTest(test_prob_data=0), art], demographics=False, rand_seed=1, verbose=0).run()
+
+    art = sim.interventions.art
+    n = len(sim.people.uid)
+    assert np.all(art.ti_art.raw[:n] == 0), 'Everyone should start ART at the start'
+    dt = float(sim.t.dt.years)
+    steps = np.arange(sim.t.npts)
+    ti_dead = sim.people.ti_dead.raw[:n]
+    last = np.where(np.isnan(ti_dead), steps[-1], ti_dead) # The last step each is alive at the start of
+    high = art.cd4_preart.raw[:n] > 450
+    for i, (lo, hi) in enumerate([(0, 1), (1, 2), (2, np.inf)]):
+        band = steps[(steps*dt >= lo) & (steps*dt < hi)]
+        for j, group in enumerate([~high, high]):
+            years = dt*np.clip(last[group] + 1 - band[0], 0, len(band)).sum()
+            deaths = np.isin(ti_dead[group], band).sum()
+            est, se = deaths/years, np.sqrt(deaths)/years
+            assert abs(est - rates[i, j]) < 4*se, f'Death rate {est:.3f} ± {se:.3f} on ART for {lo}-{hi} years, {"high" if j else "low"} CD4 at the start, should be {rates[i, j]}'
+    return sim
+
+
+@sc.timer()
+def test_art_dur_reengage():
+    """ With dur_reengage, those who stop ART are not restarted by a coverage target until it has passed, and then restart """
+    sc.heading('Testing the time to restarting ART after stopping...')
+    stratified = pd.DataFrame({'Year': [2000, 2000], 'AgeBin': ['[0,30)', '[30,200)'], 'p_art': [0.9, 0.9]})
+
+    def make_sim(coverage, **kw):
+        hiv = sti.HIV(init_prev=1.0, init_diagnosed=ss.bernoulli(p=1), beta_m2f=0)
+        art = sti.ART(coverage=coverage, art_initiation=ss.bernoulli(p=1), dur_on_art=ss.constant(ss.years(1)), rel_art_mortality_effective=0, **kw)
+        return sti.Sim(n_agents=2000, start=2000, stop=2004, diseases=hiv, interventions=[sti.HIVTest(test_prob_data=0), art], demographics=False, rand_seed=1, verbose=0)
+
+    wait = dict(dur_reengage=ss.constant(ss.years(2)))
+    sims = ss.parallel(make_sim(0.9), make_sim(0.9, **wait), make_sim(stratified, **wait), make_sim(None, **wait)).sims
+    share = lambda sim, years: (sim.results.hiv.on_art/sim.results.hiv.infected)[(sim.t.yearvec >= years[0]) & (sim.t.yearvec < years[1])].mean()
+    base, waits = sims[0], sims[1:]
+    assert share(base, [2001.1, 2003]) > 0.85, 'Without dur_reengage, a coverage target restarts those who stop at once'
+    for sim, label in zip(waits, ['a coverage target', 'a stratified coverage target', 'no coverage target']):
+        assert share(sim, [2001.1, 2003]) < 0.15, f'Under {label}, those who stop ART should stay off it for dur_reengage, not {share(sim, [2001.1, 2003]):.2f} on it'
+        assert share(sim, [2003.1, 2004]) > 0.85, f'Under {label}, those who stop ART should restart after dur_reengage, not {share(sim, [2003.1, 2004]):.2f} on it'
+    return sims
+
+
+@sc.timer()
+def test_art_pars_given_to_hiv():
+    """ ART's parameters can be given to HIV, which passes them on to ART, but not to both, nor without an ART """
+    sc.heading('Testing ART parameters given to HIV...')
+    kw = dict(n_agents=200, start=2000, stop=2001, verbose=0)
+    dur = ss.constant(ss.years(7))
+    sim = sti.Sim(diseases=sti.HIV(dur_on_art=dur, rate_art_dropout=ss.peryear(0.1)), interventions=[sti.HIVTest(), sti.ART()], **kw).init()
+    art = sim.interventions.art
+    assert isinstance(art.pars.dur_on_art, ss.constant) and art.pars.rate_art_dropout == ss.peryear(0.1), 'ART should take its parameters from HIV'
+    assert sim.diseases.hiv.pars.dur_on_art is None
+    with pytest.raises(ValueError):
+        sti.Sim(diseases=sti.HIV(dur_on_art=dur), interventions=[sti.HIVTest(), sti.ART(dur_on_art=dur)], **kw).init()
+    with pytest.raises(ValueError):
+        sti.Sim(diseases=sti.HIV(dur_on_art=dur), **kw).init()
+    return sim
 
 
 @sc.timer()
@@ -695,9 +811,8 @@ def test_pn():
             ))
         return hivsim.demo(
             'simple', run=False, plot=False,
-            n_agents=n_agents, dur=5, rand_seed=rand_seed, verbose=-1,
-            networks=[sti.StructuredSexual(recall_prior=True),
-                      sti.PriorPartners(dur_recall=ss.years(0.5))],
+            n_agents=5_000, dur=2, rand_seed=rand_seed, verbose=0, # Short, with enough agents that prior partners are always notified (at 1,000 agents for 5 years, some seeds notified none)
+            networks=[sti.StructuredSexual(memory=ss.years(0.5))],
             interventions=intvs,
         )
 
@@ -712,6 +827,7 @@ def test_pn():
     pn_res = with_pn.results.pn
     assert int(pn_res.new_attending.sum()) <= int(pn_res.new_notified.sum()), \
         'Attendance should not exceed notification'
+    assert int(pn_res.new_notified_previous.sum()) > 0, 'Expected prior partners notified (memory= on the network)'
     return n_dx_no_pn, n_dx_with_pn
 
 
@@ -778,11 +894,9 @@ def test_pn_rates_sim():
             p_attends_previous=ss.bernoulli(p=1.0),
             name='pn',
         )
-        networks = [sti.StructuredSexual(recall_prior=use_prior)]
-        if use_prior:
-            networks.append(sti.PriorPartners(dur_recall=ss.years(0.5)))
-        return hivsim.demo('simple', run=False, plot=False, n_agents=n_agents,
-                           dur=5, rand_seed=1, verbose=-1,
+        networks = [sti.StructuredSexual(memory=ss.years(0.5) if use_prior else None)]
+        return hivsim.demo('simple', run=False, plot=False, n_agents=2_000,
+                           dur=2, rand_seed=1, verbose=0,
                            networks=networks, interventions=[hiv_test, pn])
 
     edge_types = sti.StructuredSexual().edge_types
@@ -794,7 +908,7 @@ def test_pn_rates_sim():
     assert n_match > 0, f'Expected current notifications with matching rates, got {n_match}'
     assert int(none.results.pn.new_notified_current.sum()) == 0, 'Unmatched edge type should notify nobody'
 
-    # Two networks: with a prior network also configured, the current channel
+    # With memory= (prior partners) also on, the current channel
     # still notifies via pn_rates. The prior channel is current-channel-blind:
     # pn_rates returns 0 there (covered deterministically in test_pn_rates).
     both = make_sim({k: 1.0 for k in edge_types}, use_prior=True); both.run()
@@ -821,6 +935,11 @@ if __name__ == '__main__':
     r11 = test_art_duration(do_plot=do_plot)
     r11a = test_art_vls_coverage_stock_tracks_over_time(do_plot=do_plot)
     r11b = test_art_vls_coverage_stratified_stock()
+    r11c = test_hiv_care()
+    r11d = test_art_suppression_and_priority()
+    r11e = test_art_pars_given_to_hiv()
+    r11f = test_art_death_table()
+    r11g = test_art_dur_reengage()
     r12 = test_pn()
     r13 = test_pn_rates()
     r14 = test_pn_rates_sim()

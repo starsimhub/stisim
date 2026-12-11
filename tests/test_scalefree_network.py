@@ -18,9 +18,9 @@ def _make_sim(net=None, n_agents=1_000, dur=2, rand_seed=1):
         net = _make_net()
     return sti.Sim(
         diseases=[sti.HIV(init_prev=0.05, beta_m2f=0.05)],
-        networks=[net, ss.MaternalNet()],
+        networks=[net, ss.PrenatalNet()],
         demographics=[ss.Pregnancy(), ss.Deaths()],
-        n_agents=n_agents, dur=dur, start=2010, verbose=-1, rand_seed=rand_seed,
+        n_agents=n_agents, dur=dur, start=2010, verbose=0, rand_seed=rand_seed,
     )
 
 
@@ -73,8 +73,8 @@ def test_p_msm_filters_pool():
     full = _make_sim(net=_make_net(p_msm=ss.bernoulli(p=1.0)), n_agents=2_000)
     part = _make_sim(net=_make_net(p_msm=ss.bernoulli(p=0.2)), n_agents=2_000)
     full.init(); part.init()
-    n_full = full.networks[0]._get_pool().count()
-    n_part = part.networks[0]._get_pool().count()
+    n_full = full.networks[0]._get_pool().sum()
+    n_part = part.networks[0]._get_pool().sum()
     assert n_full > 0, 'full-participation pool is empty — fixture failure'
     assert 0.1 < n_part / n_full < 0.35, \
         f'p_msm=0.2 pool fraction {n_part / n_full:.2f} not near 0.2 (full={n_full}, part={n_part})'
@@ -239,7 +239,7 @@ def test_target_mean_degree_honoured():
     sim = _make_sim(net=net, n_agents=2_500, dur=5)
     sim.run()
     sim_net = sim.networks[0]
-    n_pool = sim_net._get_pool().count()
+    n_pool = sim_net._get_pool().sum()
     assert n_pool > 0, 'empty pool — fixture failure'
     realised = 2.0 * len(sim_net.edges.p1) / n_pool
     assert abs(realised - target) / target < 0.30, \

@@ -102,7 +102,7 @@ def make_diseases():
         init_prev=0.10, beta_m2f=0.25,
         rel_trans_primary=5,
         eff_condom=0.5,
-        dur_primary=ss.constant(v=ss.years(2)),  # Extended for illustration
+        dur_primary=ss.constant(value=ss.years(2)),  # Extended for illustration
     )
     return hiv, syph
 
@@ -140,7 +140,6 @@ fig
 | `sti.hiv_ct` | HIV-Chlamydia | CT increases HIV susceptibility 1.0x (placeholder) |
 | `sti.hiv_tv` | HIV-Trichomonas | TV increases HIV susceptibility 1.5x |
 | `sti.hiv_bv` | HIV-BV | BV (CST4) increases HIV susceptibility and transmissibility 2x |
-| `sti.gud_syph` | GUD-Syphilis | Bidirectional: each increases susceptibility and transmissibility 2x |
 
 All connector parameters can be overridden at creation time, e.g.:
 ```python

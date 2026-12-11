@@ -8,7 +8,7 @@ STIsim is an agent-based modeling framework in which users can design and config
 
 ## Requirements
 
-Python 3.9-3.14 or R.
+Python 3.12-3.14 or R.
 
 We recommend, but do not require, installing STIsim in a virtual environment, such as [Miniconda](https://docs.anaconda.com/miniconda/).
 
@@ -108,7 +108,3 @@ The following repositories contain end-to-end analyses built with STIsim, and ar
 We welcome all contributions to STIsim! Please refer to our [code of conduct](https://github.com/starsimhub/stisim/blob/main/CODE_OF_CONDUCT.md) and [contributors's guide](https://github.com/starsimhub/stisim/blob/main/CONTRIBUTING.md). You'll find information there about our style guide, which is essential reading prior to contributing. Questions or comments can be directed to [info@starsim.org](mailto:info@starsim.org), or on this project's [GitHub](https://github.com/starsimhub/stisim) page. 
 
 See `.github/workflows/README.md` for details on publishing new releases of STIsim.
-
-## Disclaimer
-
-The code in this repository was developed by IDM, the Burnet Institute, and other collaborators to support our joint research on flexible agent-based modeling. We've made it publicly available under the MIT License to provide others with a better understanding of our research and an opportunity to build upon it for their own work. We make no representations that the code works as intended or that we will provide support, address issues that are found, or accept pull requests. You are welcome to create your own fork and modify the code to suit your own modeling needs as permitted under the MIT License.
