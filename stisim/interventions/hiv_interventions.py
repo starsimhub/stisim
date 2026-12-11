@@ -964,7 +964,7 @@ class ART(ss.Disease):
         self.vls_stock_correction(sim)
 
         # PMTCT: reduce susceptibility of infants whose mothers are on ART.
-        # This applies to both prenatal (MaternalNet) and postnatal (BreastfeedingNet)
+        # This applies to both prenatal (PrenatalNet) and postnatal (BreastfeedingNet)
         # transmission. Conceptually, maternal ART acts like infant PrEP — viral
         # suppression in the mother reduces the infant's exposure to HIV.
         # Note: the mother's own rel_trans is also reduced by ART (in update_transmission),

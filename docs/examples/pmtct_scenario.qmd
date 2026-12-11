@@ -15,7 +15,7 @@ protected. STIsim models this with three cooperating pieces:
   no diagnosis-to-treatment delay.
 - **`sti.ART`** — passive; picks up anyone scheduled (`ti_art == ti`) and,
   once on treatment, reduces both maternal infectivity and (via
-  `pmtct_efficacy`) the child's susceptibility over `MaternalNet` and
+  `pmtct_efficacy`) the child's susceptibility over `PrenatalNet` and
   `BreastfeedingNet`.
 - **`sti.InfantHIVTest`** — scheduled by `ANCTest` for the newborn of any
   mother who tested positive, firing at the modeled delivery timestep.
@@ -59,7 +59,7 @@ def make_sim(use_anc, rand_seed=1):
     sim = sti.Sim(
         diseases=[hiv],
         demographics=[ss.Pregnancy(), ss.Deaths()],
-        networks=[sti.StructuredSexual(), ss.MaternalNet(), ss.BreastfeedingNet()],
+        networks=[sti.StructuredSexual(), ss.PrenatalNet(), ss.BreastfeedingNet()],
         interventions=interventions,
         n_agents=5_000, dur=15, start=2005, verbose=0, rand_seed=rand_seed,
     )
@@ -137,7 +137,7 @@ likely to default off treatment before delivery — see the
 [HIV disease page](../user_guide/diseases/hiv.md#care-seeking) for details.
 `pmtct_efficacy` (default 0.96, on `ART`) then determines how much her
 being on treatment reduces her child's susceptibility, applied via both
-`MaternalNet` (prenatal) and `BreastfeedingNet` (postnatal).
+`PrenatalNet` (prenatal) and `BreastfeedingNet` (postnatal).
 
 ## Key takeaways
 
@@ -150,5 +150,5 @@ being on treatment reduces her child's susceptibility, applied via both
   standalone via `HIVTest.newborn_test=`) must appear before `ART` in the
   `interventions` list so same-step diagnoses can start treatment
   immediately.
-- `ANCTest` requires `ss.Pregnancy` and `ss.MaternalNet` in the sim (add
+- `ANCTest` requires `ss.Pregnancy` and `ss.PrenatalNet` in the sim (add
   `ss.BreastfeedingNet` too if you want postnatal protection modeled).

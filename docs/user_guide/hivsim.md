@@ -15,7 +15,7 @@ When you create `hivsim.Sim()` with no arguments, you get an HIV-focused simulat
 
 - **Disease**: `sti.HIV` (inserted as the first disease)
 - **Demographics**: `ss.Pregnancy()`, `ss.Deaths()`
-- **Networks**: `sti.StructuredSexual()`, `ss.MaternalNet()`, and `ss.BreastfeedingNet()` (only when pregnancy is present, to support breastfeeding-mediated MTCT)
+- **Networks**: `sti.StructuredSexual()`, `ss.PrenatalNet()`, and `ss.BreastfeedingNet()` (only when pregnancy is present, to support breastfeeding-mediated MTCT)
 - **Interventions**: `sti.HIVTest()`, `sti.ART()`, `sti.VMMC()`, `sti.Prep()`
 
 Compared to `sti.Sim`, HIVsim:

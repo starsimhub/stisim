@@ -16,7 +16,7 @@ For each trial, Optuna proposes a set of parameter values, the model runs, and a
 
 ## Setup: generate synthetic data
 
-To demonstrate calibration without external data files, we'll generate synthetic targets from a simulation with known "true" parameters, with `sim.to_data()`. In practice, you'd load survey data (e.g., DHS, PHIA) instead.
+To demonstrate calibration without external data files, we'll generate synthetic targets from a simulation with known "true" parameters, with `sim.to_synthetic_data()`. In practice, you'd load survey data (e.g., DHS, PHIA) instead.
 
 ```{python}
 import numpy as np
@@ -37,7 +37,7 @@ true_sim = sti.Sim(
 true_sim.run()
 
 # Extract yearly prevalence and new infections as our "data"
-data = true_sim.to_data(['ng.prevalence', 'ng.new_infections'], resample='year', noise=None)
+data = true_sim.to_synthetic_data(['ng.prevalence', 'ng.new_infections'], resample='year', noise=None)
 print(f'Generated {len(data)} data points')
 data.head()
 ```

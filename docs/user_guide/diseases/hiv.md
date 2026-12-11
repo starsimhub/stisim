@@ -325,9 +325,9 @@ ANC testing is not included in `hivsim.Sim` defaults (which use a single general
 
 Pregnant women on ART are less likely to drop out thanks to the `maternal_care_scale` parameter (default 2), which doubles care-seeking behavior during pregnancy. This makes it much less likely that pregnant women stop ART, keeping them on treatment through delivery and breastfeeding.
 
-### 3. Prenatal protection (MaternalNet)
+### 3. Prenatal protection (PrenatalNet)
 
-When a pregnant woman is on ART, her unborn infant's susceptibility is reduced by the `pmtct_efficacy` parameter on the ART intervention (default 0.96). This is applied each timestep via the MaternalNet.
+When a pregnant woman is on ART, her unborn infant's susceptibility is reduced by the `pmtct_efficacy` parameter on the ART intervention (default 0.96). This is applied each timestep via the PrenatalNet.
 
 ### 4. Postnatal protection (BreastfeedingNet)
 

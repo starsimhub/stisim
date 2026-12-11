@@ -373,7 +373,7 @@ class SEIS(ss.Disease, STIResults):
         # and, as the graph does not yet register them [PROPOSAL ST-D], the times after an event (ss.on(delay=)), named above, whose values are set once it is built
         values = sc.mergedicts(dict(init_prev=0.01), pars, kwargs)
         delays = dict(dur_symp2care=dur_symp2care, dur_symp2clear=dur_symp2clear, dur_prepid=dur_prepid, dur_pid2care=dur_pid2care)
-        given = {key:values.pop(key) for key in list(delays) + ['eff_condom'] if key in values}
+        given = {key:values.pop(key) for key in list(values) if key in list(delays) + ['eff_condom'] or isinstance(values[key], ss.par)} # One given as ss.par (e.g. with bounds, to fit) replaces the one declared here once the module is made
 
         # [PROPOSAL ST-A] Declared here rather than in the class body, since when= a sibling transition does not yet work there
         super().__init__(

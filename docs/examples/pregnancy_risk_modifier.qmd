@@ -67,7 +67,7 @@ included.
 ```{python}
 sim_kwargs = dict(
     n_agents=10_000, dur=20, start=2005, verbose=0, rand_seed=1,
-    networks=[sti.StructuredSexual(), ss.MaternalNet(), ss.BreastfeedingNet()],
+    networks=[sti.StructuredSexual(), ss.PrenatalNet(), ss.BreastfeedingNet()],
     demographics=[ss.Pregnancy(), ss.Deaths()],
 )
 

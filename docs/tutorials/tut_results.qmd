@@ -160,7 +160,7 @@ class YouthPrev(ss.Analyzer):
         # After sim.run(), it appears in sim.results.youthprev.ng_prev_15_24
         # and in sim.to_df() as 'youthprev.ng_prev_15_24'.
         self.define_results(
-            ss.Result('ng_prev_15_24', dtype=float, scale=False, label='NG prev (15-24)'),
+            ss.Result('ng_prev_15_24', kind='ratio', dtype=float, label='NG prev (15-24)'),
         )
 
     def step(self):
@@ -190,8 +190,9 @@ The most commonly used arguments to `ss.Result`:
 | Argument | Default | Description |
 |----------|---------|-------------|
 | `name` | (required) | Key used to access the result, e.g. `'ng_prev_15_24'` |
+| `kind` | `'auto'` | What the result is: `'flow'` (events in each step, e.g. new infections), `'stock'` (a quantity at each time, e.g. the number infected), or `'ratio'` (e.g. prevalence). It decides how the result is summarized and resampled (e.g. by year in `to_df(resample='year')`), and whether it scales. By default it comes from the name (`new_...` is a flow, `...prevalence` a ratio); a result with no kind can't be resampled |
 | `dtype` | `float` | Data type (`float` for rates, `int` for counts) |
-| `scale` | `True` | Whether to scale the result when changing `n_agents`. Set `True` for counts (e.g., new infections), `False` for rates/proportions (e.g., prevalence) |
+| `scale` | `'auto'` | Whether to scale the result by the number of people each agent represents. By default, counts scale and ratios don't |
 | `auto_plot` | `True` | Whether to include in `sim.plot()` by default. Set `False` for results you only need in `to_df()` |
 | `label` | `None` | Human-readable label for plot axes |
 
@@ -207,7 +208,7 @@ print(sim.results.youthprev.ng_prev_15_24)
 
 # And it shows up in to_df()
 df = sim.to_df(resample='year', use_years=True, sep='.')
-print(df[['timevec', 'youthprev.ng_prev_15_24']].head())
+print(df[['time', 'youthprev.ng_prev_15_24']].head())
 ```
 
 ## Summary

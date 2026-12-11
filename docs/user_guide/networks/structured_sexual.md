@@ -152,5 +152,5 @@ Pars of `sti.StructuredSexual`, including those inherited from `sti.MFNetwork`, 
 STIsim also includes:
 
 - **`sti.MFNetwork`** / **`sti.SWNetwork`**: the heterosexual and sex-work layers, usable standalone (see [Architecture](#architecture)).
-- **`ss.MaternalNet`**: Mother-to-child transmission network (created automatically).
+- **`ss.PrenatalNet`**: Mother-to-child transmission network (created automatically).
 - **MSM networks**: men-who-have-sex-with-men contact, with several matching strategies — see [MSM networks](msm.md).
