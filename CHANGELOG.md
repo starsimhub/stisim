@@ -2,7 +2,7 @@
 
 All notable changes to the codebase are documented in this file.
 
-## Version 2.0.0 (2026-12-10)
+## Version 2.0.0 (2026-12-11)
 
 STIsim now runs on Starsim v4 (`starsim>=4.0.0`) and is about 1.4 times faster.
 
@@ -31,6 +31,7 @@ Calibration now uses Starsim's `sim.fit()`: give parameters as `ss.par(value, bo
 - Pregnancy is now Starsim's declared `ss.Pregnancy`. BV now raises the risk of preterm birth for women who acquire it while pregnant.
 - `sti.parse_age_range()` and `sti.apply_age_range()` moved here from Starsim.
 - Fixes: connectors are auto-added for each disease pair again (broken since 1.5.5; pass `connectors=False` for none); connectors given module objects now act on the sim's own copies, through the new `sti.Coinfection` base class; `sti.Sim(verbose=...)` reaches the sim; MSM networks now pair men with men; treatments write results at the disease's own timestep; BV no longer clears everyone previously cleared at every step; demographic rates given per decade are interpolated by year.
+
 
 ## Version 1.7.2 (2026-11-01)
 
