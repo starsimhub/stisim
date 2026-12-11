@@ -132,12 +132,12 @@ class HIVTest(STITest):
         pos_uids = outcomes['positive']
         hiv = sim.diseases.hiv
         hiv.diagnosed[pos_uids] = True
-        hiv.ti_diagnosed[pos_uids] = self.ti
+        hiv.ti_diagnosed[pos_uids] = hiv.ti # In HIV's own steps, which may differ from this intervention's (e.g. a sim by half-years and HIV by quarters)
         # Schedule ART start for those not already on ART
         to_schedule = pos_uids[~hiv.on_art[pos_uids]]
         if len(to_schedule):
-            delay = self.pars.dur_dx2tx.rvs(to_schedule, round='nearest')
-            hiv.refer(to_schedule, self.ti + delay)
+            delay = np.round(self.pars.dur_dx2tx.rvs(to_schedule)*self.t.dt_year/hiv.t.dt_year) # In HIV's steps, as ART counts them
+            hiv.refer(to_schedule, hiv.ti + delay)
 
         # Schedule infant HIV test for unborn children of newly diagnosed mothers
         if self.newborn_test is not None and len(pos_uids):
@@ -418,6 +418,8 @@ class ART(ss.Disease):
             (0.0135, 0.0135, 0.0092, 0.0074, 0.0037, 0.0037, 0.0037), # 3 years or more
         ),
     )
+
+    allow_modifiers = ('effective_art_efficacy', 'rate_art_dropout') # Read for each person with current_value(), so ss.modify() of them can differ between people (e.g. by adherence)
 
     def __init__(self, pars=None, coverage=None, vls_coverage=None, smoothness=0, format_priority='n', name='art', **kwargs):
         super().__init__(name=name, init_prev=0) # The same timestep as HIV's (see init_pre())
@@ -717,7 +719,8 @@ class ART(ss.Disease):
         rate = self.pars.rate_art_dropout
         if callable(rate) and not isinstance(rate, ss.Rate):
             return ss.peryear(np.asarray(rate(self.sim, uids), dtype=float))
-        return ss.peryear(np.full(len(uids), rate.to('year').value, dtype=float))
+        rate = self.current_value('rate_art_dropout', uids) # With its modifiers, which may differ between people
+        return ss.peryear(np.broadcast_to(np.asarray(rate.to('year').value, dtype=float), len(uids)).copy())
 
     def post_art_dwell(self, sim, uids):
         """
@@ -749,7 +752,7 @@ class ART(ss.Disease):
         time_to_art_efficacy (with an efficacy of 1, they do not transmit from the start)
         """
         p, hiv = self.pars, self.hiv
-        full_eff = np.where(self.on_effective_art[uids], p.effective_art_efficacy, p.nonsupp_art_efficacy)
+        full_eff = np.where(self.on_effective_art[uids], self.current_value('effective_art_efficacy', uids), p.nonsupp_art_efficacy)
         steps_on_art = hiv.ti - self.ti_art[uids]
         steps_to_full = p.time_to_art_efficacy / hiv.dt
         efficacy = full_eff*np.minimum(steps_on_art/steps_to_full, 1)
