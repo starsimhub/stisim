@@ -236,7 +236,7 @@ class STIResults:
         self.results.cum_infections[:] = np.cumsum(self.results.new_infections[:])
         return
 
-def init_prev_by_group(sim, uids, data, rel_init_prev=1, active=True):
+def init_prev_by_group(sim, uids, data, rel_init_prev=1, active=True, network='structuredsexual'):
     """
     The initial prevalence of each of some agents, by risk group, sex, and sex work, from data
 
@@ -246,12 +246,13 @@ def init_prev_by_group(sim, uids, data, rel_init_prev=1, active=True):
         data (float/DataFrame): a prevalence, or a DataFrame with columns risk_group, sex, sw, and init_prev
         rel_init_prev (float): a multiplier on it
         active (bool): only for the sexually active
+        network (str): the network with the risk groups and sex work (e.g. `sti.StructuredSexual`), by name
     """
     if sc.isnumber(data):
         init_prev = np.full(len(uids), data, dtype=ss_float_)
     elif isinstance(data, pd.DataFrame):
         init_prev = np.zeros(len(uids), dtype=ss_float_)
-        nw = sim.networks.structuredsexual
+        nw = sim.networks[network]
         nw.init_post() # A disease's init_post() comes before its networks', and this needs their risk groups and sex work
         for rg in range(nw.pars.n_risk_groups):
             for sex in ['female', 'male']:

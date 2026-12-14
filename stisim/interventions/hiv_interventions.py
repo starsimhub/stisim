@@ -301,7 +301,7 @@ class ART(ss.Disease):
 
     Requires HIVTest (or equivalent) to diagnose agents first — ART only
     initiates agents who have been referred (HIV's `refer()`) after a diagnosis.
-    A warning is raised if no HIVTest is found in the sim.
+    A warning is raised if no HIVTest is found in the sim and no one was referred to ART by other means.
 
     Processing flow each timestep:
         1. Care seeking is updated, and HIV care (`sti.HIVCare`, if any) and changes of suppression on ART are run
@@ -313,7 +313,8 @@ class ART(ss.Disease):
         5. If no coverage is specified: all who pass art_initiation go on ART
            (no capacity constraint)
         6. Mothers on ART reduce infant susceptibility (prenatal via PrenatalNet,
-           postnatal via BreastfeedingNet) by pmtct_efficacy
+           postnatal via BreastfeedingNet) by pmtct_efficacy; the mothers are those pregnant or
+           lactating in ss.Pregnancy, or without it, the first of each edge of these networks
 
     The scheduling (setting ti_art) is owned by the testing intervention that
     diagnoses the agent (HIVTest, ANCTest), through HIV's `refer()`. ART here is passive:
@@ -569,13 +570,12 @@ class ART(ss.Disease):
             errormsg = f"art_death_table needs a row of rates for each lower edge of time on ART in 'dur' (the first 0), and a rate for each CD4 count in 'cd4' in each row, not rates of shape {np.shape(table['rates'])}"
             raise ValueError(errormsg)
 
-        # Warn if no HIV testing intervention found, or if it comes after ART
+        # Warn if no HIV testing intervention is found (at the end of the run: see finalize()), or if it comes after ART
         intvs = list(sim.interventions())
         hiv_test_indices = [i for i, m in enumerate(intvs) if isinstance(m, HIVTest)]
         art_index = next((i for i, m in enumerate(intvs) if m is self), len(intvs))
-        if not hiv_test_indices:
-            ss.warn('ART intervention added without an HIV testing intervention; diagnosed agents may never be identified')
-        elif all(i > art_index for i in hiv_test_indices):
+        self.no_test = not hiv_test_indices # Warned at the end of the run, if no one was referred to ART by other means either (see finalize())
+        if hiv_test_indices and all(i > art_index for i in hiv_test_indices):
             ss.warn('HIVTest appears after ART in the intervention list; agents diagnosed this timestep will not initiate ART until the next step')
 
         # Parse coverage data
@@ -986,8 +986,20 @@ class ART(ss.Disease):
                 if len(art_breastfeeding):
                     breastfed = sim.networks.breastfeedingnet.find_contacts(art_breastfeeding)
                     hiv.rel_sus[ss.uids(breastfed)] *= 1 - pmtct_eff
+        else: # Without ss.Pregnancy (e.g. another demography's maternal networks): the mother is the first of each edge
+            for name in ['prenatalnet', 'breastfeedingnet']:
+                net = sim.networks.get(name)
+                if net is not None and len(net):
+                    on_art = hiv.on_art[ss.uids(net.edges.p1)]
+                    hiv.rel_sus[ss.uids(net.edges.p2[on_art])] *= 1 - pmtct_eff
 
         super().step() # The transitions of treatment: death on it, stopping it early, and death after it
+        return
+
+    def finalize(self):
+        super().finalize()
+        if self.no_test and np.isnan(self.ti_art.raw).all(): # Testing may be done by another module, which refers people with hiv.refer() or starts them with start_art()
+            ss.warn('ART intervention added without an HIV testing intervention, and no one was referred to ART; diagnosed agents may never be identified')
         return
 
     def prioritize_art(self, sim, n=None, awaiting_art_uids=None):

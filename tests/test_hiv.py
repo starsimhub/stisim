@@ -904,6 +904,42 @@ def test_art_efficacy_ramp_stays_in_bounds():
     )
 
 
+@sc.timer()
+def test_transmission_on_other_networks():
+    """ HIV transmits on a network between men and women that isn't one of hetero_networks, as on its own """
+    sc.heading("Testing HIV transmission on another model's sexual network")
+
+    class OtherNet(ss.SexualNet): # Named "othernet", which HIV's betas don't name
+        pass
+
+    def infections(net):
+        sim = ss.Sim(diseases=sti.HIV(beta_m2f=0.2, init_prev=0.2), networks=net, n_agents=medium_pop,
+                     start=2000, stop=2005, dt=ss.months(1), rand_seed=1, verbose=0)
+        sim.run()
+        return sim.results.hiv.new_infections_sex.sum()
+
+    n_other = infections(OtherNet())
+    n_own = infections(ss.SexualNet()) # Named "sexualnet", one of hetero_networks
+    assert n_other > 0.5*n_own, f'Expected HIV to transmit on a network between men and women not in hetero_networks as on ss.SexualNet, not {n_other} vs {n_own} infections'
+    return n_other
+
+
+@sc.timer()
+def test_init_prev_data_network():
+    """ init_prev_data is read from the network given by init_prev_network """
+    sc.heading("Testing init_prev_data on a network not called structuredsexual")
+    import pandas as pd
+    data = pd.DataFrame([dict(risk_group=rg, sex=sex, sw=sw, init_prev=0.5 if rg == 2 and not sw else 0)
+                         for rg in range(3) for sex in ['female', 'male'] for sw in [0, 1]])
+    sim = ss.Sim(diseases=sti.HIV(init_prev_data=data, init_prev_network='mynet'), networks=sti.StructuredSexual(name='mynet'),
+                 n_agents=medium_pop, start=2000, stop=2001, dt=ss.months(1), verbose=0)
+    sim.init()
+    infected, net = sim.diseases.hiv.infected.uids, sim.networks.mynet
+    assert len(infected), 'Expected infections from init_prev_data'
+    assert (net.risk_group[infected] == 2).all(), 'Expected infections only in risk group 2, as in init_prev_data'
+    return len(infected)
+
+
 if __name__ == '__main__':
     do_plot = True
     sc.options(interactive=do_plot)
@@ -917,6 +953,8 @@ if __name__ == '__main__':
     test_acute_transmission_higher_than_latent()
     test_aids_transmission_is_higher_than_latent()
     test_no_sexual_transmission_without_network()
+    test_transmission_on_other_networks()
+    test_init_prev_data_network()
     test_doubling_hiv_maternal_beta_doubles_transmissions()
     test_mtct()
     test_pmtct()
