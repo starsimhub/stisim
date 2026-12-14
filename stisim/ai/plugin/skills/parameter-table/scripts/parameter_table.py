@@ -227,7 +227,7 @@ def check_coverage(rows, exclude=()):
         documented = {r['name'] for r in rows if r['modname'] == modname}
         defined = {k for k, v in cls().pars.items() if not getattr(v, 'slot_named', False)} # Not those a declared model names after a slot (e.g. "dur" for a dur=0)
         if issubclass(cls, ss.Disease): # And the keywords of a declared disease, e.g. init_prev or birth_outcomes
-            not_pars = ['pars', 'name', 'label', 'kwargs', 'age_bins', 'age_range', 'sex_keys', 'include_care', 'init_prev_data'] # What a disease is made with that is not one of its parameters
+            not_pars = ['pars', 'name', 'label', 'kwargs', 'age_bins', 'age_range', 'sex_keys', 'include_care', 'init_prev_data', 'init_prev_network'] # What a disease is made with that is not one of its parameters
             defined |= {'init_prev'} | {k for k in list(inspect.signature(cls.__init__).parameters)[1:] if k not in not_pars}
         if cls is sti.HIV: # And sti.ART's, which are documented with HIV's, and which HIV takes and passes on
             defined |= set(sti.diseases.hiv.art_pars)

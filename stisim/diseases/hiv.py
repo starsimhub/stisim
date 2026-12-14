@@ -47,21 +47,23 @@ class HIV(ss.Disease, STIResults):
         pars (dict): parameter values, as for the keywords
         name (str): the name of the module (default ``'hiv'``)
         init_prev_data (DataFrame): initial prevalence by risk group, sex, and sex work, in place of `init_prev`
+        init_prev_network (str): the network whose risk groups and sex work `init_prev_data` is by (default ``'structuredsexual'``)
         age_bins (list): bin edges for age-stratified results; ``None`` skips them
         sex_keys (dict): sex strata for results; ``None`` skips sex-stratified results
         include_care (bool): whether to define the results of care
         kwargs (dict): parameter values (e.g. ``beta_m2f=0.02``), `init_prev`, or `label`
     """
     suggested_solver = ss.solvers.abm(stepping='wholestep') # As agents, rates over whole steps, as STIsim's diseases took them when written as code (faster; a sim's solver=ss.solvers.abm(stepping='midstep') overrides it)
-    hetero_networks = hetero_networks # The sexual networks between men and women, by name, which a subclass can add to
+    hetero_networks = hetero_networks # The sexual networks between men and women, by name, which a subclass can add to; any other network between men and women takes their beta too (see init_pre())
 
-    def __init__(self, pars=None, name='hiv', init_prev_data=None, age_bins=default_age_bins,
+    def __init__(self, pars=None, name='hiv', init_prev_data=None, init_prev_network='structuredsexual', age_bins=default_age_bins,
                  sex_keys=default_sex_keys, include_care=True, **kwargs):
         values = sc.mergedicts(dict(init_prev=0.05), pars, kwargs)
         code_pars = self.code_defaults()
         self.art_given = {key:values.pop(key) for key in art_pars if key in values} # Taken by sti.ART (see its init_pre())
         given = {key:values.pop(key) for key in code_pars if key in values}
         self.init_prev_data = init_prev_data
+        self.init_prev_network = init_prev_network
         if init_prev_data is not None:
             values['init_prev'] = self.init_prev_by_group
         super().__init__(name=name, **sc.mergedicts(dict(dt='month'), values)) # Monthly unless dt is given
@@ -91,6 +93,7 @@ class HIV(ss.Disease, STIResults):
 
         # Transmission
         sexual = sexual_beta(beta_m2f, beta_m2f*rel_beta_f2m, beta_m2m, hetero=self.hetero_networks)
+        self.sexual_betas = sexual # By network name; networks between men and women it does not name are added to it (see init_pre())
         self.define_transitions(
             infection = self.susceptible >> acute @ sexual*infectious,
             mtct_prenatal = self.susceptible >> acute @ beta_m2c*dict(prenatalnet=ss.permonth(1), default=0)*infectious,
@@ -255,7 +258,19 @@ class HIV(ss.Disease, STIResults):
 
     def init_prev_by_group(self, sim, uids):
         """ The initial prevalence of each agent, from init_prev_data """
-        return init_prev_by_group(sim, uids, self.init_prev_data, self.pars.rel_init_prev)
+        return init_prev_by_group(sim, uids, self.init_prev_data, self.pars.rel_init_prev, network=self.init_prev_network)
+
+    def init_pre(self, sim):
+        """ Give the beta between men and women (`beta_m2f`, `rel_beta_f2m`) to any network between men and women not in `hetero_networks` """
+        std = ss.networks.standardize_netkey
+        named = {std(k) for k in self.sexual_betas}
+        hetero = next((v for k,v in self.sexual_betas.items() if k in self.hetero_networks), None)
+        for name, net in sim.networks.items():
+            if hetero is not None and std(name) not in named and sorted(getattr(net, 'directions', [])) == ['f2m', 'm2f']:
+                self.sexual_betas[name] = hetero
+                ss.note(f'"{self.name}" transmits on "{name}" with beta_m2f, as a network between men and women', sim=sim)
+        super().init_pre(sim)
+        return
 
     def plot(self):
         """ Plot key HIV results """

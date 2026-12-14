@@ -2,6 +2,17 @@
 
 All notable changes to the codebase are documented in this file.
 
+## Unreleased
+
+### HIV on other models' networks and demography
+
+Four silent failures fixed. Default results are unchanged.
+
+- `sti.HIV` now gives its beta between men and women (`beta_m2f`, `rel_beta_f2m`) to any network between men and women (directions `m2f` and `f2m`), not only to those named in `hetero_networks`. Before, any other such network silently had a beta of 0.
+- `sti.init_prev_by_group()` takes `network=`, and `sti.HIV` takes `init_prev_network=`, to name the network whose risk groups and sex work `init_prev_data` is given by (default `'structuredsexual'`).
+- Without `ss.Pregnancy`, `sti.ART` now applies `pmtct_efficacy` to the children of mothers on ART on the `prenatalnet` and `breastfeedingnet` networks, with the mother the first of each edge. Before, PMTCT silently did nothing.
+- The warning that ART has no HIV testing intervention is now given at the end of the run, and only if no one was referred to ART. Testing done by another module (through `hiv.refer()` or `art.start_art()`) no longer triggers it.
+
 ## Version 2.0.0 (2026-12-11)
 
 STIsim now runs on Starsim v4 (`starsim>=4.0.0`) and is about 1.4 times faster.

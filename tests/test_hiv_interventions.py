@@ -381,6 +381,72 @@ def test_art_no_pregnancy(do_plot=do_plot):
     return sim
 
 
+@sc.timer()
+def test_art_pmtct_without_pregnancy():
+    """ ART's PMTCT protects children on maternal networks made without ss.Pregnancy """
+    sc.heading('Testing PMTCT without ss.Pregnancy...')
+
+    class Prenatal(ss.PrenatalNet):
+        """ Edges from each woman on ART to someone susceptible, each step, with no ss.Pregnancy """
+        def init_pre(self, sim):
+            ss.Network.init_pre(self, sim)
+            return
+
+        def step(self):
+            if len(self):
+                self.remove_edges(np.ones(len(self), bool))
+            hiv, ppl = self.sim.diseases.hiv, self.sim.people
+            mothers = (hiv.on_art & ppl.female & ppl.alive).uids
+            children = (hiv.susceptible & ppl.alive).uids[:len(mothers)]
+            self.append(p1=mothers[:len(children)], p2=children)
+            return
+
+    def mtct(pmtct_efficacy):
+        sim = ss.Sim(
+            diseases=sti.HIV(init_prev=0.3, beta_m2f=0, beta_m2c=0.5, init_diagnosed=ss.bernoulli(p=1)),
+            networks=Prenatal(name='prenatalnet'),
+            interventions=sti.ART(pmtct_efficacy=pmtct_efficacy, effective_art_efficacy=0, nonsupp_art_efficacy=0, dur_on_art=ss.constant(ss.years(10))),
+            n_agents=n_agents, start=2000, stop=2001, dt=ss.months(1), verbose=0,
+        )
+        sim.run()
+        assert sim.results.hiv.on_art[1] > 0
+        return sim.results.hiv.new_infections_prenatal.sum()
+
+    n_none, n_full = mtct(0), mtct(1)
+    assert n_none > 0, 'Expected transmission from mothers on ART without PMTCT'
+    assert n_full == 0, f'Expected no transmission from mothers on ART with full PMTCT, not {n_full}'
+    return n_none, n_full
+
+
+@sc.timer()
+def test_art_no_testing_warning_with_other_testing():
+    """ No warning about a missing HIV test when another module refers people to ART """
+    sc.heading('Testing the missing-test warning with testing done by another module...')
+
+    class OtherTesting(ss.Intervention):
+        def step(self):
+            hiv = self.sim.diseases.hiv
+            new = (hiv.infected & ~hiv.diagnosed).uids
+            hiv.diagnosed[new] = True
+            hiv.refer(new)
+            return
+
+    with warnings.catch_warnings(record=True) as w:
+        warnings.simplefilter('always')
+        sim = sti.Sim(
+            diseases=sti.HIV(beta_m2f=0.05, init_prev=0.05),
+            networks=sti.StructuredSexual(),
+            demographics=[ss.Deaths(death_rate=0.01)],
+            interventions=[OtherTesting(), sti.ART()],
+            n_agents=n_agents, dur=2, verbose=0,
+        )
+        sim.run()
+    assert sim.results.hiv.on_art[-1] > 0, 'Expected people on ART'
+    warned = [str(x.message) for x in w if 'testing intervention' in str(x.message)]
+    assert not warned, f'Expected no warning about a missing HIV test, got {warned}'
+    return sim
+
+
 # %% Coverage matching tests
 @sc.timer()
 def test_art_coverage_matching(do_plot=do_plot):
@@ -928,6 +994,8 @@ if __name__ == '__main__':
     r4  = test_art_stratified_coverage(do_plot=do_plot)
     r5  = test_art_effects(do_plot=do_plot)
     r6  = test_art_no_pregnancy(do_plot=do_plot)
+    r6a = test_art_pmtct_without_pregnancy()
+    r6b = test_art_no_testing_warning_with_other_testing()
     r7  = test_art_coverage_matching(do_plot=do_plot)
     r8  = test_art_stratified_coverage_matching(do_plot=do_plot)
     r9  = test_art_reduces_mortality(do_plot=do_plot)
