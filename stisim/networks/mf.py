@@ -111,11 +111,12 @@ class MFNetwork(BaseNetwork):
         pars (dict): Parameter overrides (see :class:`MFPars` for defaults).
         condom_data: Optional condom-use data (DataFrame or dict).
         name (str): Network name (default: auto-assigned).
+        record_expired (bool): Record the partnerships that end each step in ``expired_this_loop`` (default False).
         **kwargs: Additional parameter overrides forwarded to ``update_pars``.
     """
 
-    def __init__(self, pars=None, condom_data=None, name=None, between='mf', **kwargs):
-        super().__init__(name=name, between=between)
+    def __init__(self, pars=None, condom_data=None, name=None, between='mf', record_expired=False, **kwargs):
+        super().__init__(name=name, between=between, record_expired=record_expired)
         self.define_pars(**MFPars())
         self.update_pars(pars, **kwargs)
         self.edge_types = {'stable': 0, 'casual': 1, 'onetime': 2}
@@ -195,7 +196,7 @@ class MFNetwork(BaseNetwork):
         """ Assign each person a preferred number of simultaneous partners """
         people = self.sim.people
         if upper_age is None: upper_age = 1000
-        in_age_lim = (people.age < upper_age)
+        in_age_lim = (people.age < upper_age) | ~self.states_set # As in _get_uids()
         uids = in_age_lim.uids
 
         mu = np.full(uids.shape, fill_value=np.nan, dtype=ss_float)

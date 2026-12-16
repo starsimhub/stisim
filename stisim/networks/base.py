@@ -85,6 +85,7 @@ class BaseNetwork(ss.DynamicNetwork):
             # fraction of males via set_msm(), and gate the pool/matching on it.
             ss.BoolArr('participant', default=True),
             ss.FloatArr('debut', default=0),
+            ss.BoolArr('states_set', default=False), # Whether set_network_states() has drawn this agent's network states
             reset=True,
         )
         self.record_expired = record_expired
@@ -145,6 +146,7 @@ class BaseNetwork(ss.DynamicNetwork):
         if not self.initialized:
             super().init_post(add_pairs=False)
             self.set_network_states()
+            self.states_set[self.sim.people.auids] = True
         return
 
     def set_network_states(self, upper_age=None):
@@ -163,7 +165,7 @@ class BaseNetwork(ss.DynamicNetwork):
     def _get_uids(self, upper_age=None, by_sex=True):
         people = self.sim.people
         if upper_age is None: upper_age = 1000
-        within_age = people.age <= upper_age
+        within_age = (people.age <= upper_age) | ~self.states_set # Also agents added at older ages, e.g. immigrants
         if by_sex:
             f_uids = (within_age & people.female).uids
             m_uids = (within_age & people.male).uids
@@ -182,6 +184,7 @@ class BaseNetwork(ss.DynamicNetwork):
     def step(self):
         self.end_pairs()
         self.set_network_states(upper_age=self.t.dt_year)
+        self.states_set[self.sim.people.auids] = True
         self.add_pairs()
         self.set_condom_use()
         return
@@ -290,10 +293,11 @@ class BaseNetwork(ss.DynamicNetwork):
         ``Network.remove_uids`` (called from ``People.remove_dead`` at loop step
         15, after analyzers have run) slices dead/removed agents' edges out of
         ``self.edges`` directly, bypassing ``end_pairs`` / ``_on_edge_dissolution``.
-        When ``record_expired`` is True we append those edges to
-        ``expired_this_loop`` first, so analyzers capture death/removal expirations
-        (consumed on the next step, hence ``ti_expired = T+1``); with ``memory=``,
-        they are also remembered. Upstream behavior is otherwise unchanged.
+        So those edges go through ``_on_edge_dissolution`` here first: the
+        surviving partners' partner counts are decremented (``MFNetwork``); when
+        ``record_expired`` is True the edges are appended to ``expired_this_loop``,
+        so analyzers capture death/removal expirations (consumed on the next step,
+        hence ``ti_expired = T+1``); and with ``memory=``, they are remembered.
 
         The ``super().remove_uids(uids)`` call is required and must be at the end. it performs
         the actual edge removal (slicing the dead/removed agents out of
@@ -302,7 +306,7 @@ class BaseNetwork(ss.DynamicNetwork):
         dead agents' edges in the network, corrupting every downstream step, and putting it first would prevent
         proper accounting of death-terminated relationships.
         """
-        if (self.record_expired or self.pars.memory is not None) and len(self.edges.p1) > 0:
+        if len(self.edges.p1) > 0:
             removing = np.isin(self.edges.p1, uids) | np.isin(self.edges.p2, uids)
             self._on_edge_dissolution(~removing)
         super().remove_uids(uids)

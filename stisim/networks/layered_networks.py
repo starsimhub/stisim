@@ -29,12 +29,13 @@ class StructuredSexual(MFNetwork):
         pars (dict): Parameter overrides (see :class:`NetworkPars` for defaults).
         condom_data: Optional condom-use data (DataFrame or dict).
         name (str): Network name (default: auto-assigned).
+        record_expired (bool): Record the partnerships that end each step in ``expired_this_loop`` (default False).
         **kwargs: Additional parameter overrides forwarded to ``update_pars``.
     """
 
-    def __init__(self, pars=None, condom_data=None, name=None, **kwargs):
+    def __init__(self, pars=None, condom_data=None, name=None, record_expired=False, **kwargs):
         # MF layer (defaults only — no user pars/kwargs yet)
-        super().__init__(name=name)
+        super().__init__(name=name, record_expired=record_expired)
         # SW layer
         self.define_pars(**SWPars())
         # Multiplier on FSW non-sex-work (MF) concurrency: values <1 mean

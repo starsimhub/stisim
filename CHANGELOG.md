@@ -2,6 +2,12 @@
 
 All notable changes to the codebase are documented in this file.
 
+## Unreleased
+
+- **Partner counts are decremented when a partner dies or emigrates.** Previously this happened only with `memory=` or `record_expired` set, so the surviving partner kept the count and, once at their concurrency, could never form another partnership. *Regression information*: in the baseline (`hivsim.demo('zimbabwe')`) there are about 14% more partnerships at the end of the run (mean of 10 seeds), and in the baseline itself about 25% more new HIV infections, most of the increase at ages 35+. Refit calibrated network or transmission parameters. (#624)
+- **Agents added at older ages (e.g. immigrants from `sti.Migration`) are given network states** (debut, risk group, concurrency, sex work, MSM participation), as newborns are. Previously their risk group and concurrency stayed NaN, so they never formed partnerships. No change without migration. (#625)
+- `record_expired` can be passed to the `StructuredSexual`, `MFNetwork` and `SWNetwork` constructors. (#626)
+
 ## Version 2.0.0 (2026-12-11)
 
 STIsim now runs on Starsim v4 (`starsim>=4.0.0`) and is about 1.4 times faster.
