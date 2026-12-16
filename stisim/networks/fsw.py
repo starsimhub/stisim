@@ -69,11 +69,12 @@ class SWNetwork(BaseNetwork):
         pars (dict): Parameter overrides (see :class:`SWPars` for defaults).
         condom_data: Optional condom-use data (DataFrame, dict, or scalar).
         name (str): Network name (default: auto-assigned).
+        record_expired (bool): Record the partnerships that end each step in ``expired_this_loop`` (default False).
         **kwargs: Additional parameter overrides forwarded to ``update_pars``.
     """
 
-    def __init__(self, pars=None, condom_data=None, name=None, **kwargs):
-        super().__init__(name=name)
+    def __init__(self, pars=None, condom_data=None, name=None, record_expired=False, **kwargs):
+        super().__init__(name=name, record_expired=record_expired)
         self.define_pars(**SWPars())
         self.update_pars(pars, **kwargs)
         self.edge_types = {'sw': 0}

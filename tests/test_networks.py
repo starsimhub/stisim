@@ -284,10 +284,12 @@ def test_partner_counts_match_active_degree():
     Exercises both the increment (add_pairs) and decrement (_decrement_partners)
     paths under high concurrency, where an agent can form or end multiple edges
     of the same type in one step. Before the np.unique fix this drifted and
-    partner counts went negative.
+    partner counts went negative. With deaths, so that partnerships also end
+    when a partner dies (``remove_uids``): the survivor's count must go down too.
     """
     net = sti.MFNetwork(pars={'f1_conc': 0.5, 'f2_conc': 0.9, 'm1_conc': 0.7, 'm2_conc': 0.95})
-    sim = sti.Sim(n_agents=1000, networks=[net], dur=5, rand_seed=1)
+    deaths = ss.Deaths(death_rate=20, rate_per=1000)
+    sim = sti.Sim(n_agents=1000, networks=[net], demographics=deaths, dur=5, rand_seed=1)
     sim.run(verbose=0)
     net = sim.networks.mfnetwork
 
@@ -295,7 +297,8 @@ def test_partner_counts_match_active_degree():
     mask = np.ones(len(p1), dtype=bool)
     if 'sw' in net.edge_types:
         mask = et != net.edge_types['sw']
-    degree = np.zeros(len(net.partners))
+    assert sim.results.new_deaths.sum() > 0, "No deaths, so the test does not cover partnerships ended by death"
+    degree = np.zeros(len(net.partners.raw))
     np.add.at(degree, np.asarray(p1[mask]), 1)
     np.add.at(degree, np.asarray(p2[mask]), 1)
 
@@ -305,6 +308,31 @@ def test_partner_counts_match_active_degree():
         f"partners went negative (min={np.nanmin(net.partners.values)})"
     assert np.abs(mismatch).max() == 0, \
         f"partners disagrees with active edge degree for {int((np.abs(mismatch) > 0).sum())} agents"
+
+
+def test_immigrants_get_network_states():
+    """Agents added at adult ages (here by sti.Migration) are given network states and form partnerships, as newborns are"""
+    import pandas as pd
+    n_agents = 2000
+    mig = sti.Migration(migration_data=pd.DataFrame(dict(Time=[2000, 2010], Value=[200, 200])))
+    sim = ss.Sim(n_agents=n_agents, start=2000, stop=2010, dt=ss.years(0.25), networks=sti.StructuredSexual(),
+                 demographics=mig, rand_seed=1, verbose=0)
+    sim.run()
+    net = sim.networks.structuredsexual
+    uids = sim.people.auids
+    imm = uids[(uids >= n_agents) & (np.asarray(sim.people.age[uids]) > 25)] # No births, so every new agent is an immigrant
+    assert len(imm) > 100, f"Expected adult immigrants, got {len(imm)}"
+    assert not np.isnan(net.risk_group[imm]).any(), "Immigrants were not assigned a risk group"
+    assert not np.isnan(net.concurrency[imm]).any(), "Immigrants were not assigned a concurrency"
+    assert (net.lifetime_partners[imm] > 0).mean() > 0.2, "Too few adult immigrants formed a partnership"
+
+
+def test_record_expired_constructor():
+    """record_expired can be given to the network constructors (it was rejected as an unknown parameter)"""
+    for cls in [sti.StructuredSexual, sti.MFNetwork, sti.SWNetwork]:
+        sim = ss.Sim(n_agents=500, dur=1, networks=cls(record_expired=True), verbose=0)
+        sim.init()
+        assert sim.networks[0].record_expired, f"record_expired was not set on {cls.__name__}"
 
 
 def test_single_network_module_is_used():
@@ -330,4 +358,6 @@ if __name__ == '__main__':
     test_match_pairs_refactor_preserves_output()
     test_decrement_partners_duplicate_edges()
     test_partner_counts_match_active_degree()
+    test_immigrants_get_network_states()
+    test_record_expired_constructor()
     test_single_network_module_is_used()
