@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -76,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="..//assets/favicon.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-5a1953863e1f72ef3b996ef827f01ca7.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f147ff0edcba14fc1363cea39731a244.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-9d73b2f327211b430cd3ecc299e40db5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-f147ff0edcba14fc1363cea39731a244.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-1c599723a77879a8fd317e9cdd20ce79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -131,7 +132,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -154,6 +155,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -183,13 +185,19 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -283,6 +291,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -297,7 +306,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
@@ -305,8 +314,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <img src="../assets/starsim-logo.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -343,6 +351,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <a class="nav-link" href="../api/index.html"> 
 <span class="menu-text">API reference</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../parameters.html"> 
+<span class="menu-text">Parameters</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools tools-wide">
@@ -350,17 +362,18 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <a href="mailto:info@starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope-at-fill"></i></a>
     <a href="https://starsim-idm.slack.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-slack"></i></a>
     <a href="https://starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tut_results.html">Results and plotting</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tut_results.html">Results and plotting</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -368,7 +381,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -389,15 +402,18 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
  <span class="menu-text"><strong>API reference</strong></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parameters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><strong>Parameters</strong></span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Tutorials</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Tutorials</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/index.html" class="sidebar-item-text sidebar-link">
@@ -438,13 +454,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>User guide</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>User guide</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user_guide/index.html" class="sidebar-item-text sidebar-link">
@@ -459,13 +472,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Diseases</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Diseases</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user_guide/diseases/index.html" class="sidebar-item-text sidebar-link">
@@ -518,13 +528,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Networks</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Networks</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user_guide/networks/structured_sexual.html" class="sidebar-item-text sidebar-link">
@@ -547,13 +554,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Interventions</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Interventions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user_guide/interventions/interventions.html" class="sidebar-item-text sidebar-link">
@@ -596,13 +600,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Examples</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label"><strong>Examples</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../examples/index.html" class="sidebar-item-text sidebar-link">
@@ -659,7 +660,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -685,10 +686,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <div class="toc-actions"><ul><li><a href="https://github.com/starsimhub/stisim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tut_results.html">Results and plotting</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tut_results.html">Results and plotting</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Results and plotting</h1>
 </div>
@@ -711,62 +712,56 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <p>Let’s run a simple gonorrhea simulation to work with:</p>
-<div id="aad5f772" class="cell" data-execution_count="1">
+<div id="e2c5d8ce" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> stisim <span class="im">as</span> sti</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(diseases<span class="op">=</span><span class="st">'ng'</span>, n_agents<span class="op">=</span><span class="dv">2000</span>, start<span class="op">=</span><span class="dv">2010</span>, stop<span class="op">=</span><span class="dv">2030</span>)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>sim.run(verbose<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Initializing sim with 2000 agents</code></pre>
-</div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>Sim(n=2000; 2010—2030; networks=structuredsexual, maternalnet; diseases=ng)</code></pre>
+<pre><code>Sim(n=2000; years(2010)—years(2030); networks=structuredsexual; diseases=ng; connectors=condoms_ng, where_ng_persist)</code></pre>
 </div>
 </div>
 </section>
 <section id="browsing-available-results" class="level2">
 <h2 class="anchored" data-anchor-id="browsing-available-results">Browsing available results</h2>
 <p>After running a sim, all results are stored in <code>sim.results</code>. Each disease has its own results object. You can list all available keys with <code>sim.results.ng.keys()</code>, or access individual results directly. STIsim stores results at multiple levels of detail: overall, by sex, and by age group.</p>
-<div id="c28e34df" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Access individual results</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>prev <span class="op">=</span> sim.results.ng.prevalence</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>prev<span class="sc">.</span>label<span class="sc">}</span><span class="ss">: min=</span><span class="sc">{</span>prev<span class="sc">.</span>values<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.3f}</span><span class="ss">, mean=</span><span class="sc">{</span>prev<span class="sc">.</span>values<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">, max=</span><span class="sc">{</span>prev<span class="sc">.</span>values<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.3f}</span><span class="ss">'</span>)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>new_inf <span class="op">=</span> sim.results.ng.new_infections</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>new_inf<span class="sc">.</span>label<span class="sc">}</span><span class="ss">: min=</span><span class="sc">{</span>new_inf<span class="sc">.</span>values<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.0f}</span><span class="ss">, mean=</span><span class="sc">{</span>new_inf<span class="sc">.</span>values<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">, max=</span><span class="sc">{</span>new_inf<span class="sc">.</span>values<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.0f}</span><span class="ss">'</span>)</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co"># There are many more -- including by sex and age group</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="ch">\n</span><span class="ss">Total result keys: </span><span class="sc">{</span><span class="bu">len</span>(sim.results.ng.keys())<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="a30c9199" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Access individual results</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>prev <span class="op">=</span> sim.results.ng.prevalence</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>prev<span class="sc">.</span>label<span class="sc">}</span><span class="ss">: min=</span><span class="sc">{</span>prev<span class="sc">.</span>values<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.3f}</span><span class="ss">, mean=</span><span class="sc">{</span>prev<span class="sc">.</span>values<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">, max=</span><span class="sc">{</span>prev<span class="sc">.</span>values<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.3f}</span><span class="ss">'</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>new_inf <span class="op">=</span> sim.results.ng.new_infections</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>new_inf<span class="sc">.</span>label<span class="sc">}</span><span class="ss">: min=</span><span class="sc">{</span>new_inf<span class="sc">.</span>values<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.0f}</span><span class="ss">, mean=</span><span class="sc">{</span>new_inf<span class="sc">.</span>values<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">, max=</span><span class="sc">{</span>new_inf<span class="sc">.</span>values<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.0f}</span><span class="ss">'</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># There are many more -- including by sex and age group</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="ch">\n</span><span class="ss">Total result keys: </span><span class="sc">{</span><span class="bu">len</span>(sim.results.ng.keys())<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Prevalence: min=0.009, mean=0.018, max=0.033
-New infections: min=0, mean=3.8, max=28
+<pre><code>prevalence: min=0.000, mean=0.001, max=0.013
+New infections: min=0, mean=0.1, max=3
 
-Total result keys: 205</code></pre>
+Total result keys: 218</code></pre>
 </div>
 </div>
 <p>Each result is an <a href="https://docs.starsim.org/api/results.html#starsim.results.Result" title="0"><code>ss.Result</code></a> object. The raw data is in <code>.values</code> (a NumPy array) and the time axis is in <code>.timevec</code>:</p>
-<div id="1dd9ecb4" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Values (first 5): </span><span class="sc">{</span>prev<span class="sc">.</span>values[:<span class="dv">5</span>]<span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Timevec:          </span><span class="sc">{</span>prev<span class="sc">.</span>timevec[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> to </span><span class="sc">{</span>prev<span class="sc">.</span>timevec[<span class="op">-</span><span class="dv">1</span>]<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span><span class="bu">len</span>(prev.values)<span class="sc">}</span><span class="ss"> timesteps)'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="72e0c00d" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Values (first 5): </span><span class="sc">{</span>prev<span class="sc">.</span>values[:<span class="dv">5</span>]<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Timevec:          </span><span class="sc">{</span>prev<span class="sc">.</span>timevec[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> to </span><span class="sc">{</span>prev<span class="sc">.</span>timevec[<span class="op">-</span><span class="dv">1</span>]<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span><span class="bu">len</span>(prev.values)<span class="sc">}</span><span class="ss"> timesteps)'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Values (first 5): [0.01676338 0.02122186 0.02312139 0.02564103 0.02818706]
-Timevec:          2010.01.01 to 2030.01.01 (241 timesteps)</code></pre>
+<pre><code>Values (first 5): [0.01   0.01   0.01   0.0115 0.0125]
+Timevec:          2010-01-01 to 2030-01-01 (241 timesteps)</code></pre>
 </div>
 </div>
 </section>
 <section id="automatic-plotting" class="level2">
 <h2 class="anchored" data-anchor-id="automatic-plotting">Automatic plotting</h2>
 <p>The simplest way to visualize results is <code>sim.plot()</code>. By default, it shows only the high-level results (not every age/sex subgroup):</p>
-<div id="47d829b2" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>sim.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Figure(896x672)</code></pre>
-</div>
+<div id="e64d781c" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>sim.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tut_results_files/figure-html/cell-5-output-2.png" width="899" height="662" class="figure-img"></p>
+<p><img src="tut_results_files/figure-html/cell-5-output-1.png" width="878" height="662" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -774,30 +769,24 @@ Timevec:          2010.01.01 to 2030.01.01 (241 timesteps)</code></pre>
 <section id="plotting-specific-results" class="level3">
 <h3 class="anchored" data-anchor-id="plotting-specific-results">Plotting specific results</h3>
 <p>To plot specific results, pass the <code>key</code> argument. You can use a single key or a list:</p>
-<div id="326fb838" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot just prevalence and new infections</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>sim.plot(key<span class="op">=</span>[<span class="st">'ng.prevalence'</span>, <span class="st">'ng.new_infections'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Figure(768x576)</code></pre>
-</div>
+<div id="37af5a9b" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot just prevalence and new infections</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>sim.plot(key<span class="op">=</span>[<span class="st">'ng.prevalence'</span>, <span class="st">'ng.new_infections'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tut_results_files/figure-html/cell-6-output-2.png" width="758" height="566" class="figure-img"></p>
+<p><img src="tut_results_files/figure-html/cell-6-output-1.png" width="758" height="566" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>You can also plot results that are hidden from the default view. For example, sex-stratified prevalence:</p>
-<div id="ac36549d" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>sim.plot(key<span class="op">=</span>[<span class="st">'ng.prevalence_f'</span>, <span class="st">'ng.prevalence_m'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Figure(768x576)</code></pre>
-</div>
+<div id="cd618a29" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>sim.plot(key<span class="op">=</span>[<span class="st">'ng.prevalence_f'</span>, <span class="st">'ng.prevalence_m'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tut_results_files/figure-html/cell-7-output-2.png" width="758" height="566" class="figure-img"></p>
+<p><img src="tut_results_files/figure-html/cell-7-output-1.png" width="758" height="566" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -809,12 +798,12 @@ Timevec:          2010.01.01 to 2030.01.01 (241 timesteps)</code></pre>
 <section id="as-a-dataframe" class="level3">
 <h3 class="anchored" data-anchor-id="as-a-dataframe">As a DataFrame</h3>
 <p>Export all results to a Pandas DataFrame with <code>sim.to_df()</code>:</p>
-<div id="c8db7693" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> sim.to_df()</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Shape: </span><span class="sc">{</span>df<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>df.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="5e94c3a6" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> sim.to_df()</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Shape: </span><span class="sc">{</span>df<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>df.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Shape: (241, 212)</code></pre>
+<pre><code>Shape: (241, 224)</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <div>
@@ -824,24 +813,24 @@ Timevec:          2010.01.01 to 2030.01.01 (241 timesteps)</code></pre>
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">timevec</th>
+<th data-quarto-table-cell-role="th">time</th>
 <th data-quarto-table-cell-role="th">structuredsexual_n_edges</th>
-<th data-quarto-table-cell-role="th">maternalnet_n_edges</th>
-<th data-quarto-table-cell-role="th">ng_n_susceptible</th>
-<th data-quarto-table-cell-role="th">ng_n_exposed</th>
-<th data-quarto-table-cell-role="th">ng_n_infectious</th>
-<th data-quarto-table-cell-role="th">ng_n_asymptomatic</th>
-<th data-quarto-table-cell-role="th">ng_n_symptomatic</th>
-<th data-quarto-table-cell-role="th">ng_n_pid</th>
-<th data-quarto-table-cell-role="th">ng_n_seeking_care</th>
+<th data-quarto-table-cell-role="th">ng_susceptible</th>
+<th data-quarto-table-cell-role="th">ng_exposed</th>
+<th data-quarto-table-cell-role="th">ng_presymptomatic</th>
+<th data-quarto-table-cell-role="th">ng_asymptomatic</th>
+<th data-quarto-table-cell-role="th">ng_symptomatic</th>
+<th data-quarto-table-cell-role="th">ng_pid</th>
+<th data-quarto-table-cell-role="th">ng_infectious</th>
+<th data-quarto-table-cell-role="th">ng_incidence</th>
 <th data-quarto-table-cell-role="th">...</th>
-<th data-quarto-table-cell-role="th">ng_new_symptomatic_m_50_65</th>
-<th data-quarto-table-cell-role="th">ng_symp_prevalence_m_50_65</th>
-<th data-quarto-table-cell-role="th">ng_new_symptomatic_m_65_100</th>
-<th data-quarto-table-cell-role="th">ng_symp_prevalence_m_65_100</th>
-<th data-quarto-table-cell-role="th">ng_rel_treat</th>
-<th data-quarto-table-cell-role="th">n_alive</th>
-<th data-quarto-table-cell-role="th">n_female</th>
+<th data-quarto-table-cell-role="th">ng_clear_pid</th>
+<th data-quarto-table-cell-role="th">ng_prevalence</th>
+<th data-quarto-table-cell-role="th">ng_new_infections_sex</th>
+<th data-quarto-table-cell-role="th">ng_new_infections_prenatal</th>
+<th data-quarto-table-cell-role="th">ng_new_infections_mtct</th>
+<th data-quarto-table-cell-role="th">alive</th>
+<th data-quarto-table-cell-role="th">female</th>
 <th data-quarto-table-cell-role="th">new_deaths</th>
 <th data-quarto-table-cell-role="th">new_emigrants</th>
 <th data-quarto-table-cell-role="th">cum_deaths</th>
@@ -851,23 +840,23 @@ Timevec:          2010.01.01 to 2030.01.01 (241 timesteps)</code></pre>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0</th>
 <td>2010-01-01</td>
-<td>237.0</td>
+<td>245.0</td>
+<td>1980.0</td>
 <td>0.0</td>
-<td>1972.0</td>
-<td>5.0</td>
-<td>23.0</td>
-<td>28.0</td>
-<td>0.0</td>
+<td>10.0</td>
+<td>10.0</td>
 <td>0.0</td>
 <td>0.0</td>
+<td>20.0</td>
+<td>0.000000</td>
 <td>...</td>
 <td>0.0</td>
-<td>0.000000</td>
+<td>0.0100</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>2000.0</td>
-<td>980.0</td>
+<td>1013.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
@@ -875,23 +864,23 @@ Timevec:          2010.01.01 to 2030.01.01 (241 timesteps)</code></pre>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
 <td>2010-01-31</td>
-<td>313.0</td>
+<td>290.0</td>
+<td>1980.0</td>
 <td>0.0</td>
-<td>1965.0</td>
-<td>7.0</td>
-<td>28.0</td>
-<td>26.0</td>
-<td>9.0</td>
+<td>10.0</td>
+<td>10.0</td>
 <td>0.0</td>
-<td>5.0</td>
+<td>0.0</td>
+<td>20.0</td>
+<td>0.000000</td>
 <td>...</td>
-<td>2.0</td>
-<td>0.010989</td>
+<td>0.0</td>
+<td>0.0100</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>2000.0</td>
-<td>980.0</td>
+<td>1013.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
@@ -899,23 +888,23 @@ Timevec:          2010.01.01 to 2030.01.01 (241 timesteps)</code></pre>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">2</th>
 <td>2010-03-03</td>
-<td>394.0</td>
+<td>308.0</td>
+<td>1980.0</td>
 <td>0.0</td>
-<td>1962.0</td>
-<td>3.0</td>
-<td>35.0</td>
-<td>29.0</td>
+<td>1.0</td>
+<td>10.0</td>
 <td>9.0</td>
 <td>0.0</td>
-<td>0.0</td>
+<td>20.0</td>
+<td>0.001515</td>
 <td>...</td>
 <td>0.0</td>
-<td>0.010929</td>
-<td>0.0</td>
+<td>0.0100</td>
+<td>3.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>2000.0</td>
-<td>980.0</td>
+<td>1013.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
@@ -923,23 +912,23 @@ Timevec:          2010.01.01 to 2030.01.01 (241 timesteps)</code></pre>
 <tr class="even">
 <th data-quarto-table-cell-role="th">3</th>
 <td>2010-04-02</td>
-<td>427.0</td>
+<td>370.0</td>
+<td>1977.0</td>
 <td>0.0</td>
-<td>1958.0</td>
-<td>5.0</td>
-<td>37.0</td>
-<td>33.0</td>
-<td>9.0</td>
+<td>1.0</td>
+<td>12.0</td>
+<td>10.0</td>
 <td>0.0</td>
-<td>0.0</td>
+<td>23.0</td>
+<td>0.001012</td>
 <td>...</td>
 <td>0.0</td>
-<td>0.010929</td>
-<td>0.0</td>
+<td>0.0115</td>
+<td>2.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>2000.0</td>
-<td>980.0</td>
+<td>1013.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
@@ -947,23 +936,23 @@ Timevec:          2010.01.01 to 2030.01.01 (241 timesteps)</code></pre>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">4</th>
 <td>2010-05-03</td>
-<td>421.0</td>
+<td>353.0</td>
+<td>1975.0</td>
 <td>0.0</td>
-<td>1955.0</td>
-<td>5.0</td>
-<td>40.0</td>
-<td>33.0</td>
-<td>12.0</td>
+<td>1.0</td>
+<td>14.0</td>
+<td>10.0</td>
 <td>0.0</td>
-<td>2.0</td>
+<td>25.0</td>
+<td>0.000000</td>
 <td>...</td>
 <td>0.0</td>
-<td>0.010870</td>
+<td>0.0125</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>2000.0</td>
-<td>980.0</td>
+<td>1013.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
@@ -971,14 +960,14 @@ Timevec:          2010.01.01 to 2030.01.01 (241 timesteps)</code></pre>
 </tbody>
 </table>
 
-<p>5 rows × 212 columns</p>
+<p>5 rows × 224 columns</p>
 </div>
 </div>
 </div>
 <p>You can also export a single result:</p>
-<div id="0239a70e" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>prev_df <span class="op">=</span> sim.results.ng.prevalence.to_df()</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>prev_df.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="0f8dcc14" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>prev_df <span class="op">=</span> sim.results.ng.prevalence.to_df()</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>prev_df.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
 <div>
 
@@ -987,7 +976,7 @@ Timevec:          2010.01.01 to 2030.01.01 (241 timesteps)</code></pre>
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">timevec</th>
+<th data-quarto-table-cell-role="th">time</th>
 <th data-quarto-table-cell-role="th">value</th>
 </tr>
 </thead>
@@ -995,27 +984,27 @@ Timevec:          2010.01.01 to 2030.01.01 (241 timesteps)</code></pre>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0</th>
 <td>2010-01-01</td>
-<td>0.016763</td>
+<td>0.0100</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
 <td>2010-01-31</td>
-<td>0.021222</td>
+<td>0.0100</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">2</th>
 <td>2010-03-03</td>
-<td>0.023121</td>
+<td>0.0100</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">3</th>
 <td>2010-04-02</td>
-<td>0.025641</td>
+<td>0.0115</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">4</th>
 <td>2010-05-03</td>
-<td>0.028187</td>
+<td>0.0125</td>
 </tr>
 </tbody>
 </table>
@@ -1028,35 +1017,35 @@ Timevec:          2010.01.01 to 2030.01.01 (241 timesteps)</code></pre>
 <section id="resampling-to-annual-results" class="level2">
 <h2 class="anchored" data-anchor-id="resampling-to-annual-results">Resampling to annual results</h2>
 <p>STIsim runs with monthly timesteps by default, but you’ll often want annual results for reporting or comparison with data. Use the <code>resample()</code> method on any result:</p>
-<div id="79e6aabc" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Monthly new infections (raw)</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>monthly <span class="op">=</span> sim.results.ng.new_infections</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Monthly: </span><span class="sc">{</span><span class="bu">len</span>(monthly.values)<span class="sc">}</span><span class="ss"> timesteps'</span>)</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Resample to annual (sums monthly counts)</span></span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>annual <span class="op">=</span> monthly.resample(<span class="st">'year'</span>)</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Annual:  </span><span class="sc">{</span><span class="bu">len</span>(annual)<span class="sc">}</span><span class="ss"> years'</span>)</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(annual)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="afcd9517" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Monthly new infections (raw)</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>monthly <span class="op">=</span> sim.results.ng.new_infections</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Monthly: </span><span class="sc">{</span><span class="bu">len</span>(monthly.values)<span class="sc">}</span><span class="ss"> timesteps'</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Resample to annual (sums monthly counts)</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>annual <span class="op">=</span> monthly.resample(<span class="st">'year'</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Annual:  </span><span class="sc">{</span><span class="bu">len</span>(annual)<span class="sc">}</span><span class="ss"> years'</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(annual)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Monthly: 241 timesteps
-Annual:  21 years
-Result(Gonorrhea.new_infections: min=3, mean=43.8571, max=90)</code></pre>
+Annual:  20 years
+Result(ng.new_infections: min=0, mean=1.35, max=13)</code></pre>
 </div>
 </div>
 <p>The <code>resample()</code> method automatically chooses the right aggregation: <strong>sum</strong> for counts (like <code>new_infections</code>) and <strong>mean</strong> for rates/proportions (like <code>prevalence</code>). You can also resample to a DataFrame:</p>
-<div id="2b00c590" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>annual_df <span class="op">=</span> sim.results.ng.new_infections.resample(<span class="st">'year'</span>)</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Annual result: </span><span class="sc">{</span><span class="bu">len</span>(annual_df.values)<span class="sc">}</span><span class="ss"> years'</span>)</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(annual_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="de85ca95" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>annual_df <span class="op">=</span> sim.results.ng.new_infections.resample(<span class="st">'year'</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Annual result: </span><span class="sc">{</span><span class="bu">len</span>(annual_df.values)<span class="sc">}</span><span class="ss"> years'</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(annual_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Annual result: 21 years
-Result(Gonorrhea.new_infections: min=3, mean=43.8571, max=90)</code></pre>
+<pre><code>Annual result: 20 years
+Result(ng.new_infections: min=0, mean=1.35, max=13)</code></pre>
 </div>
 </div>
 <p>You can also resample the entire sim’s results at once via <code>to_df()</code>:</p>
-<div id="6e70227d" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>annual_all <span class="op">=</span> sim.to_df(resample<span class="op">=</span><span class="st">'year'</span>, use_years<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>annual_all.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="66ced27a" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>annual_all <span class="op">=</span> sim.to_df(resample<span class="op">=</span><span class="st">'year'</span>, use_years<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>annual_all.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="11">
 <div>
 
@@ -1065,24 +1054,24 @@ Result(Gonorrhea.new_infections: min=3, mean=43.8571, max=90)</code></pre>
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">timevec</th>
+<th data-quarto-table-cell-role="th">time</th>
 <th data-quarto-table-cell-role="th">structuredsexual_n_edges</th>
-<th data-quarto-table-cell-role="th">maternalnet_n_edges</th>
-<th data-quarto-table-cell-role="th">ng_n_susceptible</th>
-<th data-quarto-table-cell-role="th">ng_n_exposed</th>
-<th data-quarto-table-cell-role="th">ng_n_infectious</th>
-<th data-quarto-table-cell-role="th">ng_n_asymptomatic</th>
-<th data-quarto-table-cell-role="th">ng_n_symptomatic</th>
-<th data-quarto-table-cell-role="th">ng_n_pid</th>
-<th data-quarto-table-cell-role="th">ng_n_seeking_care</th>
+<th data-quarto-table-cell-role="th">ng_susceptible</th>
+<th data-quarto-table-cell-role="th">ng_exposed</th>
+<th data-quarto-table-cell-role="th">ng_presymptomatic</th>
+<th data-quarto-table-cell-role="th">ng_asymptomatic</th>
+<th data-quarto-table-cell-role="th">ng_symptomatic</th>
+<th data-quarto-table-cell-role="th">ng_pid</th>
+<th data-quarto-table-cell-role="th">ng_infectious</th>
+<th data-quarto-table-cell-role="th">ng_incidence</th>
 <th data-quarto-table-cell-role="th">...</th>
-<th data-quarto-table-cell-role="th">ng_new_symptomatic_m_50_65</th>
-<th data-quarto-table-cell-role="th">ng_symp_prevalence_m_50_65</th>
-<th data-quarto-table-cell-role="th">ng_new_symptomatic_m_65_100</th>
-<th data-quarto-table-cell-role="th">ng_symp_prevalence_m_65_100</th>
-<th data-quarto-table-cell-role="th">ng_rel_treat</th>
-<th data-quarto-table-cell-role="th">n_alive</th>
-<th data-quarto-table-cell-role="th">n_female</th>
+<th data-quarto-table-cell-role="th">ng_clear_pid</th>
+<th data-quarto-table-cell-role="th">ng_prevalence</th>
+<th data-quarto-table-cell-role="th">ng_new_infections_sex</th>
+<th data-quarto-table-cell-role="th">ng_new_infections_prenatal</th>
+<th data-quarto-table-cell-role="th">ng_new_infections_mtct</th>
+<th data-quarto-table-cell-role="th">alive</th>
+<th data-quarto-table-cell-role="th">female</th>
 <th data-quarto-table-cell-role="th">new_deaths</th>
 <th data-quarto-table-cell-role="th">new_emigrants</th>
 <th data-quarto-table-cell-role="th">cum_deaths</th>
@@ -1092,23 +1081,23 @@ Result(Gonorrhea.new_infections: min=3, mean=43.8571, max=90)</code></pre>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0</th>
 <td>2010</td>
-<td>429.000000</td>
+<td>245.0</td>
+<td>1980.0</td>
 <td>0.0</td>
-<td>1956.750000</td>
-<td>5.583333</td>
-<td>37.666667</td>
-<td>30.666667</td>
-<td>12.583333</td>
+<td>10.0</td>
+<td>10.0</td>
 <td>0.0</td>
-<td>2.166667</td>
+<td>0.0</td>
+<td>20.0</td>
+<td>0.000548</td>
 <td>...</td>
-<td>2.0</td>
-<td>0.004537</td>
 <td>0.0</td>
+<td>0.010458</td>
+<td>13.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>2000.0</td>
-<td>980.0</td>
+<td>1013.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
@@ -1116,23 +1105,23 @@ Result(Gonorrhea.new_infections: min=3, mean=43.8571, max=90)</code></pre>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
 <td>2011</td>
-<td>518.750000</td>
+<td>421.0</td>
+<td>1987.0</td>
 <td>0.0</td>
-<td>1956.000000</td>
-<td>5.416667</td>
-<td>38.583333</td>
-<td>22.333333</td>
-<td>21.666667</td>
 <td>0.0</td>
-<td>2.166667</td>
+<td>9.0</td>
+<td>4.0</td>
+<td>0.0</td>
+<td>13.0</td>
+<td>0.000502</td>
 <td>...</td>
-<td>2.0</td>
-<td>0.002405</td>
 <td>0.0</td>
+<td>0.004500</td>
+<td>12.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>2000.0</td>
-<td>980.0</td>
+<td>1013.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
@@ -1140,23 +1129,23 @@ Result(Gonorrhea.new_infections: min=3, mean=43.8571, max=90)</code></pre>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">2</th>
 <td>2012</td>
-<td>533.750000</td>
+<td>467.0</td>
+<td>1993.0</td>
 <td>0.0</td>
-<td>1962.583333</td>
-<td>4.416667</td>
-<td>33.000000</td>
-<td>20.750000</td>
-<td>16.666667</td>
+<td>1.0</td>
+<td>2.0</td>
+<td>4.0</td>
 <td>0.0</td>
-<td>1.916667</td>
+<td>7.0</td>
+<td>0.000084</td>
 <td>...</td>
 <td>0.0</td>
-<td>0.002271</td>
-<td>0.0</td>
+<td>0.002375</td>
+<td>2.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>2000.0</td>
-<td>980.0</td>
+<td>1013.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
@@ -1164,15 +1153,15 @@ Result(Gonorrhea.new_infections: min=3, mean=43.8571, max=90)</code></pre>
 <tr class="even">
 <th data-quarto-table-cell-role="th">3</th>
 <td>2013</td>
-<td>550.250000</td>
+<td>484.0</td>
+<td>2000.0</td>
 <td>0.0</td>
-<td>1969.666667</td>
-<td>4.000000</td>
-<td>26.333333</td>
-<td>17.583333</td>
-<td>12.750000</td>
 <td>0.0</td>
-<td>1.666667</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.000000</td>
 <td>...</td>
 <td>0.0</td>
 <td>0.000000</td>
@@ -1180,7 +1169,7 @@ Result(Gonorrhea.new_infections: min=3, mean=43.8571, max=90)</code></pre>
 <td>0.0</td>
 <td>0.0</td>
 <td>2000.0</td>
-<td>980.0</td>
+<td>1013.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
@@ -1188,15 +1177,15 @@ Result(Gonorrhea.new_infections: min=3, mean=43.8571, max=90)</code></pre>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">4</th>
 <td>2014</td>
-<td>561.083333</td>
+<td>500.0</td>
+<td>2000.0</td>
 <td>0.0</td>
-<td>1973.666667</td>
-<td>3.500000</td>
-<td>22.833333</td>
-<td>15.250000</td>
-<td>11.083333</td>
 <td>0.0</td>
-<td>1.583333</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.000000</td>
 <td>...</td>
 <td>0.0</td>
 <td>0.000000</td>
@@ -1204,7 +1193,7 @@ Result(Gonorrhea.new_infections: min=3, mean=43.8571, max=90)</code></pre>
 <td>0.0</td>
 <td>0.0</td>
 <td>2000.0</td>
-<td>980.0</td>
+<td>1013.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
@@ -1212,7 +1201,7 @@ Result(Gonorrhea.new_infections: min=3, mean=43.8571, max=90)</code></pre>
 </tbody>
 </table>
 
-<p>5 rows × 212 columns</p>
+<p>5 rows × 224 columns</p>
 </div>
 </div>
 </div>
@@ -1220,37 +1209,37 @@ Result(Gonorrhea.new_infections: min=3, mean=43.8571, max=90)</code></pre>
 <section id="custom-plots-with-matplotlib" class="level2">
 <h2 class="anchored" data-anchor-id="custom-plots-with-matplotlib">Custom plots with Matplotlib</h2>
 <p>For publication-quality figures or custom layouts, use the result values directly with Matplotlib:</p>
-<div id="d6601233" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>))</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Left: prevalence by sex</span></span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(sim.timevec, sim.results.ng.prevalence_f, label<span class="op">=</span><span class="st">'Female'</span>)</span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(sim.timevec, sim.results.ng.prevalence_m, label<span class="op">=</span><span class="st">'Male'</span>)</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_xlabel(<span class="st">'Year'</span>)</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">'Prevalence'</span>)</span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_title(<span class="st">'NG prevalence by sex'</span>)</span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].legend()</span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Right: annual new infections (resampled)</span></span>
-<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>annual_inf <span class="op">=</span> sim.results.ng.new_infections.resample(<span class="st">'year'</span>, use_years<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].bar(annual_inf.timevec, annual_inf.values)</span>
-<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">'Year'</span>)</span>
-<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_ylabel(<span class="st">'New infections'</span>)</span>
-<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">'Annual NG infections'</span>)</span>
-<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="7a5d5538" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>))</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Left: prevalence by sex</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(sim.timevec, sim.results.ng.prevalence_f, label<span class="op">=</span><span class="st">'Female'</span>)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(sim.timevec, sim.results.ng.prevalence_m, label<span class="op">=</span><span class="st">'Male'</span>)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_xlabel(<span class="st">'Year'</span>)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">'Prevalence'</span>)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_title(<span class="st">'NG prevalence by sex'</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].legend()</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Right: annual new infections (resampled)</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>annual_inf <span class="op">=</span> sim.results.ng.new_infections.resample(<span class="st">'year'</span>, use_years<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].bar(annual_inf.timevec, annual_inf.values)</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">'Year'</span>)</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_ylabel(<span class="st">'New infections'</span>)</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">'Annual NG infections'</span>)</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="12">
 <div>
 <figure class="figure">
-<p><img src="tut_results_files/figure-html/cell-13-output-1.png" width="952" height="393" class="figure-img"></p>
+<p><img src="tut_results_files/figure-html/cell-13-output-1.png" width="959" height="374" class="figure-img"></p>
 </figure>
 </div>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tut_results_files/figure-html/cell-13-output-2.png" width="952" height="393" class="figure-img"></p>
+<p><img src="tut_results_files/figure-html/cell-13-output-2.png" width="959" height="374" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -1261,29 +1250,29 @@ Result(Gonorrhea.new_infections: min=3, mean=43.8571, max=90)</code></pre>
 <p>STIsim’s built-in results cover the most common quantities (prevalence, incidence, counts by sex and age group). But you’ll often need something specific to your analysis – coinfection prevalence in a subgroup, treatment coverage by pathway, network contact rates, etc.</p>
 <p>Any module can define custom results: <strong>analyzers</strong>, <strong>interventions</strong>, <strong>networks</strong>, <strong>connectors</strong>, and <strong>diseases</strong> all use the same <code>define_results</code> pattern. The result then automatically appears in <code>sim.results</code>, <code>sim.to_df()</code>, and <code>sim.plot()</code> – and can be used as a <a href="../tutorials/tut_calibration.html">calibration target</a>.</p>
 <p>Here’s a minimal example using an analyzer that tracks gonorrhea prevalence among people aged 15-24:</p>
-<div id="b62aaccf" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> YouthPrev(ss.Analyzer):</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Track gonorrhea prevalence among 15-24 year olds."""</span></span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> init_pre(<span class="va">self</span>, sim):</span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().init_pre(sim)</span>
-<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>        <span class="co"># define_results registers a result with the sim's results system.</span></span>
-<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>        <span class="co"># After sim.run(), it appears in sim.results.youthprev.ng_prev_15_24</span></span>
-<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>        <span class="co"># and in sim.to_df() as 'youthprev.ng_prev_15_24'.</span></span>
-<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.define_results(</span>
-<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>            ss.Result(<span class="st">'ng_prev_15_24'</span>, dtype<span class="op">=</span><span class="bu">float</span>, scale<span class="op">=</span><span class="va">False</span>, label<span class="op">=</span><span class="st">'NG prev (15-24)'</span>),</span>
-<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> step(<span class="va">self</span>):</span>
-<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>        ppl <span class="op">=</span> <span class="va">self</span>.sim.people</span>
-<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>        youth <span class="op">=</span> (ppl.age <span class="op">&gt;=</span> <span class="dv">15</span>) <span class="op">&amp;</span> (ppl.age <span class="op">&lt;</span> <span class="dv">25</span>)       <span class="co"># Boolean mask for 15-24 year olds</span></span>
-<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>        n_youth <span class="op">=</span> youth.count()                          <span class="co"># How many are in this group</span></span>
-<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> n_youth <span class="op">&gt;</span> <span class="dv">0</span>:</span>
-<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>            infected <span class="op">=</span> <span class="va">self</span>.sim.diseases.ng.infected     <span class="co"># Boolean: who is infected</span></span>
-<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>            prev <span class="op">=</span> (infected <span class="op">&amp;</span> youth).count() <span class="op">/</span> n_youth  <span class="co"># Prevalence = infected / total</span></span>
-<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.results[<span class="st">'ng_prev_15_24'</span>][<span class="va">self</span>.ti] <span class="op">=</span> prev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="45b8387f" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> YouthPrev(ss.Analyzer):</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Track gonorrhea prevalence among 15-24 year olds."""</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> init_pre(<span class="va">self</span>, sim):</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().init_pre(sim)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>        <span class="co"># define_results registers a result with the sim's results system.</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>        <span class="co"># After sim.run(), it appears in sim.results.youthprev.ng_prev_15_24</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>        <span class="co"># and in sim.to_df() as 'youthprev.ng_prev_15_24'.</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.define_results(</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>            ss.Result(<span class="st">'ng_prev_15_24'</span>, kind<span class="op">=</span><span class="st">'ratio'</span>, dtype<span class="op">=</span><span class="bu">float</span>, label<span class="op">=</span><span class="st">'NG prev (15-24)'</span>),</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> step(<span class="va">self</span>):</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>        ppl <span class="op">=</span> <span class="va">self</span>.sim.people</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>        youth <span class="op">=</span> (ppl.age <span class="op">&gt;=</span> <span class="dv">15</span>) <span class="op">&amp;</span> (ppl.age <span class="op">&lt;</span> <span class="dv">25</span>)       <span class="co"># Boolean mask for 15-24 year olds</span></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>        n_youth <span class="op">=</span> youth.<span class="bu">sum</span>()                          <span class="co"># How many are in this group</span></span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> n_youth <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>            infected <span class="op">=</span> <span class="va">self</span>.sim.diseases.ng.infected     <span class="co"># Boolean: who is infected</span></span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>            prev <span class="op">=</span> (infected <span class="op">&amp;</span> youth).<span class="bu">sum</span>() <span class="op">/</span> n_youth  <span class="co"># Prevalence = infected / total</span></span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.results[<span class="st">'ng_prev_15_24'</span>][<span class="va">self</span>.ti] <span class="op">=</span> prev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>How it works:</p>
 <ol type="1">
@@ -1310,21 +1299,26 @@ Result(Gonorrhea.new_infections: min=3, mean=43.8571, max=90)</code></pre>
 <td>Key used to access the result, e.g.&nbsp;<code>'ng_prev_15_24'</code></td>
 </tr>
 <tr class="even">
+<td><code>kind</code></td>
+<td><code>'auto'</code></td>
+<td>What the result is: <code>'flow'</code> (events in each step, e.g.&nbsp;new infections), <code>'stock'</code> (a quantity at each time, e.g.&nbsp;the number infected), or <code>'ratio'</code> (e.g.&nbsp;prevalence). It decides how the result is summarized and resampled (e.g.&nbsp;by year in <code>to_df(resample='year')</code>), and whether it scales. By default it comes from the name (<code>new_...</code> is a flow, <code>...prevalence</code> a ratio); a result with no kind can’t be resampled</td>
+</tr>
+<tr class="odd">
 <td><code>dtype</code></td>
 <td><a href="https://docs.python.org/3/builtins/functions.html#float" title="1"><code>float</code></a></td>
 <td>Data type (<a href="https://docs.python.org/3/builtins/functions.html#float" title="1"><code>float</code></a> for rates, <a href="https://docs.python.org/3/builtins/functions.html#int" title="1"><code>int</code></a> for counts)</td>
 </tr>
-<tr class="odd">
-<td><code>scale</code></td>
-<td><a href="https://docs.python.org/3/builtins/constants.html#True" title="1"><code>True</code></a></td>
-<td>Whether to scale the result when changing <code>n_agents</code>. Set <a href="https://docs.python.org/3/builtins/constants.html#True" title="1"><code>True</code></a> for counts (e.g., new infections), <a href="https://docs.python.org/3/builtins/constants.html#False" title="1"><code>False</code></a> for rates/proportions (e.g., prevalence)</td>
-</tr>
 <tr class="even">
+<td><code>scale</code></td>
+<td><code>'auto'</code></td>
+<td>Whether to scale the result by the number of people each agent represents. By default, counts scale and ratios don’t</td>
+</tr>
+<tr class="odd">
 <td><code>auto_plot</code></td>
 <td><a href="https://docs.python.org/3/builtins/constants.html#True" title="1"><code>True</code></a></td>
 <td>Whether to include in <code>sim.plot()</code> by default. Set <a href="https://docs.python.org/3/builtins/constants.html#False" title="1"><code>False</code></a> for results you only need in <code>to_df()</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>label</code></td>
 <td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
 <td>Human-readable label for plot axes</td>
@@ -1332,26 +1326,25 @@ Result(Gonorrhea.new_infections: min=3, mean=43.8571, max=90)</code></pre>
 </tbody>
 </table>
 <p>Let’s try it:</p>
-<div id="3583e2e8" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run a sim with our custom analyzer</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(diseases<span class="op">=</span><span class="st">'ng'</span>, n_agents<span class="op">=</span><span class="dv">2000</span>, start<span class="op">=</span><span class="dv">2010</span>, stop<span class="op">=</span><span class="dv">2030</span>, analyzers<span class="op">=</span>[YouthPrev()])</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>sim.run(verbose<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="co"># The result is now accessible like any built-in result</span></span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sim.results.youthprev.ng_prev_15_24)</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="co"># And it shows up in to_df()</span></span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> sim.to_df(resample<span class="op">=</span><span class="st">'year'</span>, use_years<span class="op">=</span><span class="va">True</span>, sep<span class="op">=</span><span class="st">'.'</span>)</span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[[<span class="st">'timevec'</span>, <span class="st">'youthprev.ng_prev_15_24'</span>]].head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="e3e72bee" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run a sim with our custom analyzer</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(diseases<span class="op">=</span><span class="st">'ng'</span>, n_agents<span class="op">=</span><span class="dv">2000</span>, start<span class="op">=</span><span class="dv">2010</span>, stop<span class="op">=</span><span class="dv">2030</span>, analyzers<span class="op">=</span>[YouthPrev()])</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>sim.run(verbose<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="co"># The result is now accessible like any built-in result</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sim.results.youthprev.ng_prev_15_24)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="co"># And it shows up in to_df()</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> sim.to_df(resample<span class="op">=</span><span class="st">'year'</span>, use_years<span class="op">=</span><span class="va">True</span>, sep<span class="op">=</span><span class="st">'.'</span>)</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[[<span class="st">'time'</span>, <span class="st">'youthprev.ng_prev_15_24'</span>]].head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Initializing sim with 2000 agents
-Result(YouthPrev.ng_prev_15_24: min=0.00664452, mean=0.0193955, max=0.0486486)
-   timevec  youthprev.ng_prev_15_24
-0     2010                 0.027843
-1     2011                 0.025152
-2     2012                 0.028666
-3     2013                 0.021565
-4     2014                 0.016833</code></pre>
+<pre><code>Result(YouthPrev.ng_prev_15_24: min=0, mean=0.00128589, max=0.021021)
+   time  youthprev.ng_prev_15_24
+0  2010                 0.015613
+1  2011                 0.005760
+2  2012                 0.004452
+3  2013                 0.000000
+4  2014                 0.000000</code></pre>
 </div>
 </div>
 </section>
@@ -1426,15 +1419,50 @@ Result(YouthPrev.ng_prev_15_24: min=0.00664452, mean=0.0193955, max=0.0486486)
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1513,7 +1541,8 @@ Result(YouthPrev.ng_prev_15_24: min=0.00664452, mean=0.0193955, max=0.0486486)
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1522,8 +1551,69 @@ Result(YouthPrev.ng_prev_15_24: min=0.00664452, mean=0.0193955, max=0.0486486)
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1537,6 +1627,7 @@ Result(YouthPrev.ng_prev_15_24: min=0.00664452, mean=0.0193955, max=0.0486486)
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1699,44 +1790,54 @@ Result(YouthPrev.ng_prev_15_24: min=0.00664452, mean=0.0193955, max=0.0486486)
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1835,7 +1936,10 @@ Result(YouthPrev.ng_prev_15_24: min=0.00664452, mean=0.0193955, max=0.0486486)
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../tutorials/tut_cotransmission.html" class="pagination-link" aria-label="Co-transmitting STIs">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Co-transmitting STIs</span>
@@ -1854,7 +1958,7 @@ Result(YouthPrev.ng_prev_15_24: min=0.00664452, mean=0.0193955, max=0.0486486)
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for STIsim v1.7.0 (2026-09-29).<br>© 2024–2026, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for STIsim v2.0.0 (2026-12-11).<br>© 2024–2026, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/stisim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

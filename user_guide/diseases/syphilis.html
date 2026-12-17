@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -41,18 +41,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="../..//assets/favicon.ico" rel="icon">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-5a1953863e1f72ef3b996ef827f01ca7.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-f147ff0edcba14fc1363cea39731a244.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-9d73b2f327211b430cd3ecc299e40db5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-f147ff0edcba14fc1363cea39731a244.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-1c599723a77879a8fd317e9cdd20ce79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -93,7 +94,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <link rel="stylesheet" href="../../assets/styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -116,6 +117,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -145,13 +147,19 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -245,6 +253,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -259,7 +268,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../../index.html" class="navbar-brand navbar-brand-logo">
@@ -267,8 +276,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <img src="../../assets/starsim-logo.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -305,6 +313,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <a class="nav-link" href="../../api/index.html"> 
 <span class="menu-text">API reference</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../parameters.html"> 
+<span class="menu-text">Parameters</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools tools-wide">
@@ -312,17 +324,18 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <a href="mailto:info@starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope-at-fill"></i></a>
     <a href="https://starsim-idm.slack.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-slack"></i></a>
     <a href="https://starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../user_guide/index.html"><strong>User guide</strong></a></li><li class="breadcrumb-item"><a href="../../user_guide/diseases/index.html">Diseases</a></li><li class="breadcrumb-item"><a href="../../user_guide/diseases/syphilis.html">Syphilis</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../user_guide/index.html"><strong>User guide</strong></a></li><li class="breadcrumb-item"><a href="../../user_guide/diseases/index.html">Diseases</a></li><li class="breadcrumb-item"><a href="../../user_guide/diseases/syphilis.html">Syphilis</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -330,7 +343,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -351,15 +364,18 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
  <span class="menu-text"><strong>API reference</strong></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../parameters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><strong>Parameters</strong></span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Tutorials</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Tutorials</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../tutorials/index.html" class="sidebar-item-text sidebar-link">
@@ -400,13 +416,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>User guide</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>User guide</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../user_guide/index.html" class="sidebar-item-text sidebar-link">
@@ -421,13 +434,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Diseases</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Diseases</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../user_guide/diseases/index.html" class="sidebar-item-text sidebar-link">
@@ -480,13 +490,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Networks</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Networks</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../user_guide/networks/structured_sexual.html" class="sidebar-item-text sidebar-link">
@@ -509,13 +516,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Interventions</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Interventions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../user_guide/interventions/interventions.html" class="sidebar-item-text sidebar-link">
@@ -558,13 +562,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Examples</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label"><strong>Examples</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../examples/index.html" class="sidebar-item-text sidebar-link">
@@ -621,7 +622,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -631,6 +632,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   <li><a href="#parameters" id="toc-parameters" class="nav-link" data-scroll-target="#parameters">Parameters</a>
   <ul>
   <li><a href="#natural-history" id="toc-natural-history" class="nav-link" data-scroll-target="#natural-history">Natural history</a></li>
+  <li><a href="#symptoms-and-serology" id="toc-symptoms-and-serology" class="nav-link" data-scroll-target="#symptoms-and-serology">Symptoms and serology</a></li>
   <li><a href="#transmission" id="toc-transmission" class="nav-link" data-scroll-target="#transmission">Transmission</a></li>
   <li><a href="#congenital-syphilis" id="toc-congenital-syphilis" class="nav-link" data-scroll-target="#congenital-syphilis">Congenital syphilis</a></li>
   <li><a href="#initialization" id="toc-initialization" class="nav-link" data-scroll-target="#initialization">Initialization</a></li>
@@ -640,7 +642,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <div class="toc-actions"><ul><li><a href="https://github.com/starsimhub/stisim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../user_guide/index.html"><strong>User guide</strong></a></li><li class="breadcrumb-item"><a href="../../user_guide/diseases/index.html">Diseases</a></li><li class="breadcrumb-item"><a href="../../user_guide/diseases/syphilis.html">Syphilis</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../user_guide/index.html"><strong>User guide</strong></a></li><li class="breadcrumb-item"><a href="../../user_guide/diseases/index.html">Diseases</a></li><li class="breadcrumb-item"><a href="../../user_guide/diseases/syphilis.html">Syphilis</a></li></ol></nav></header>
 
 
 
@@ -649,7 +651,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="syphilis" class="level1">
 <h1>Syphilis</h1>
 <p>Syphilis in STIsim progresses through exposed, primary, secondary, latent, and tertiary stages, with stage-dependent transmissibility and congenital syphilis outcomes. Treatment at any stage clears the infection but leaves the agent seropositive and susceptible to reinfection.</p>
-<p><strong>Class:</strong> <code>sti.Syphilis</code> | <strong>Alias:</strong> <code>'syphilis'</code> / <code>'syph'</code> | <strong>Base class:</strong> <code>BaseSTI</code></p>
+<p><strong>Class:</strong> <code>sti.Syphilis</code> | <strong>Alias:</strong> <code>'syphilis'</code> / <code>'syph'</code> | <strong>Base class:</strong> <a href="https://docs.starsim.org/api/diseases.html#starsim.diseases.Disease" title="0"><code>ss.Disease</code></a> (declared: its stages and transitions, with serology and visible symptoms as code)</p>
 <section id="states-and-transitions" class="level2">
 <h2 class="anchored" data-anchor-id="states-and-transitions">States and transitions</h2>
 <pre><code>                         ┌─────────────┐
@@ -694,30 +696,31 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
                      ┌─────────────┐
                      │ Death (5%)  │
                      └─────────────┘</code></pre>
-<p><strong>Treatment and reinfection:</strong> Treatment (via <code>SyphTx</code>) clears all stage states and returns the agent to susceptible. The <code>ever_exposed</code> flag persists – these agents are seropositive (detectable by treponemal tests) but can be reinfected. This reinfection cycle is a key driver of syphilis epidemics: symptomatic agents seek care, get treated, become susceptible again, and are reinfected by their partners.</p>
+<p>The stages are declared states (<code>exposed</code>, <code>primary</code>, <code>secondary</code>, <code>early</code>, <code>late</code>, <code>tertiary</code>), with the transitions <code>primary_onset</code>, <code>secondary_onset</code>, <code>latency</code>, <code>to_late</code>, <code>reactivation</code> and <code>tertiary_onset</code> (timed from the start of the latent stage, so moving from early to late latent does not restart them), and <code>death</code>. A fetus is infected at a rate <code>beta_m2c</code> per month while its mother is infectious (<code>mtct</code>), into a state by the outcome to come, which is decided by the mother’s stage: <code>fetus_miscarriage</code> and <code>fetus_stillborn</code> die at the delivery (<code>miscarriage</code>, <code>stillbirth</code>), <code>fetus_nnd</code> dies once born (<code>nnd</code>), <code>fetus_congenital</code> is born with congenital syphilis (<code>born_congenital</code>, to <code>congenital</code>), and <code>fetus_normal</code> is born susceptible (<code>born_normal</code>).</p>
+<p><strong>Treatment and reinfection:</strong> Treatment (via <code>SyphTx</code>) moves the agent back to <code>susceptible</code> from any stage. The <code>ever_exposed</code> flag persists – these agents are seropositive (detectable by treponemal tests) but can be reinfected. This reinfection cycle is a key driver of syphilis epidemics: symptomatic agents seek care, get treated, become susceptible again, and are reinfected by their partners. Treating a pregnant woman also moves an infected fetus to <code>fetus_normal</code>.</p>
+<p><strong>Not stages:</strong> serology (<code>trep</code>, <code>nontrep</code>, and their timers), whether the chancre and rash are visible (<code>chancre_visible</code>, <code>rash_visible</code>), and the decay of infectiousness in the latent stage are arrays of each person’s, updated by code at the events of the stages.</p>
 <p><strong>Key properties:</strong></p>
 <ul>
-<li><code>active</code> = primary | secondary (used by connectors for HIV susceptibility effects)</li>
-<li><code>infectious</code> = active | latent</li>
+<li><code>symptomatic</code> = primary | secondary (used by connectors for HIV susceptibility effects)</li>
+<li><code>latent</code> = early | late</li>
+<li><code>infectious</code> = symptomatic | latent</li>
+<li><code>infected</code> = exposed | infectious | tertiary</li>
 <li><code>naive</code> = never exposed (seronegative)</li>
 <li><code>sus_not_naive</code> = susceptible &amp; ever_exposed (seropositive but susceptible to reinfection)</li>
 </ul>
 </section>
 <section id="parameters" class="level2">
 <h2 class="anchored" data-anchor-id="parameters">Parameters</h2>
+<p>Pars of <code>sti.Syphilis</code>. The Source column follows the conventions of the <a href="../../parameters.html">parameter reference</a>.</p>
 <section id="natural-history" class="level3">
 <h3 class="anchored" data-anchor-id="natural-history">Natural history</h3>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 27%">
-<col style="width: 39%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Parameter</th>
 <th>Default</th>
 <th>Description</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody>
@@ -725,51 +728,118 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <td><code>dur_exposed</code></td>
 <td>normal(50 d, 10 d)</td>
 <td>Duration of incubation period</td>
+<td><a href="https://doi.org/10.1097/00007435-199704000-00002">Garnett 1997</a></td>
 </tr>
 <tr class="even">
 <td><code>dur_primary</code></td>
 <td>normal(6 wk, 1 wk)</td>
 <td>Duration of primary stage</td>
+<td><a href="https://doi.org/10.1097/00007435-199704000-00002">Garnett 1997</a></td>
 </tr>
 <tr class="odd">
 <td><code>dur_secondary</code></td>
 <td>lognorm(3.6 mo, 1.5 mo)</td>
 <td>Duration of secondary stage</td>
+<td><a href="https://doi.org/10.1097/00007435-199704000-00002">Garnett 1997</a></td>
 </tr>
 <tr class="even">
 <td><code>dur_early</code></td>
-<td>uniform(12 mo, 14 mo)</td>
-<td>Duration of early latent stage</td>
+<td>uniform(22 mo, 24 mo)</td>
+<td>Duration of the early latent stage</td>
+<td>WHO Europe definition of early latent syphilis (≤2 years after infection)</td>
 </tr>
 <tr class="odd">
 <td><code>p_reactivate</code></td>
 <td>0.35</td>
 <td>Probability of reactivation from latent to secondary</td>
+<td><a href="https://doi.org/10.1136/bmj.l4159">O’Byrne 2019</a></td>
 </tr>
 <tr class="even">
 <td><code>time_to_reactivate</code></td>
 <td>lognorm(1 yr, 1 yr)</td>
-<td>Time to reactivation</td>
+<td>Time from latent onset to reactivation</td>
+<td><a href="https://doi.org/10.1136/bmj.l4159">O’Byrne 2019</a></td>
 </tr>
 <tr class="odd">
 <td><code>p_tertiary</code></td>
 <td>0.35</td>
-<td>Probability of progressing to tertiary</td>
+<td>Probability of progressing from latent to tertiary</td>
+<td><a href="https://doi.org/10.3399/bjgp16X686065">Wolujewicz 2016</a>; <a href="https://doi.org/10.1136/bmj.l4159">O’Byrne 2019</a></td>
 </tr>
 <tr class="even">
 <td><code>time_to_tertiary</code></td>
 <td>normal(20 yr, 2 yr)</td>
-<td>Time to tertiary stage</td>
+<td>Time from latent onset to tertiary</td>
+<td><a href="https://doi.org/10.1136/bmj.l4159">O’Byrne 2019</a></td>
 </tr>
 <tr class="odd">
 <td><code>p_death</code></td>
 <td>0.05</td>
 <td>Probability of death from tertiary syphilis</td>
+<td>Assumption</td>
 </tr>
 <tr class="even">
 <td><code>time_to_death</code></td>
 <td>lognorm(5 yr, 5 yr)</td>
-<td>Time to death after tertiary</td>
+<td>Time from tertiary onset to death</td>
+<td>Assumption</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="symptoms-and-serology" class="level3">
+<h3 class="anchored" data-anchor-id="symptoms-and-serology">Symptoms and serology</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Default</th>
+<th>Description</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>p_symp_primary</code></td>
+<td>[0.3, 0.5]</td>
+<td>Probability that a primary chancre is noticed [F, M]</td>
+<td><a href="https://doi.org/10.1136/bmj.l4159">O’Byrne 2019</a></td>
+</tr>
+<tr class="even">
+<td><code>p_symp_secondary</code></td>
+<td>[0.85, 0.85]</td>
+<td>Probability that secondary symptoms are noticed [F, M]</td>
+<td>Not recorded</td>
+</tr>
+<tr class="odd">
+<td><code>time_to_undetectable</code></td>
+<td>lognorm(15 yr, 5 yr)</td>
+<td>Time from late-latent onset until the non-treponemal titre falls below detection</td>
+<td>Not recorded</td>
+</tr>
+<tr class="even">
+<td><code>dur_to_trep</code></td>
+<td>normal(3 wk, 1 wk)</td>
+<td>Time from infection to a positive treponemal test (window period)</td>
+<td>Not recorded</td>
+</tr>
+<tr class="odd">
+<td><code>p_trep_persists</code></td>
+<td>0.8</td>
+<td>Probability that a positive treponemal test persists for life</td>
+<td>Not recorded</td>
+</tr>
+<tr class="even">
+<td><code>time_to_trep_revert</code></td>
+<td>normal(10 yr, 5 yr)</td>
+<td>Time to treponemal sero-reversion, for those who revert</td>
+<td>Not recorded</td>
+</tr>
+<tr class="odd">
+<td><code>anc_detection</code></td>
+<td>0.8</td>
+<td>Proportion of prevalent infections in pregnant women counted in the <code>detected_pregnant_prevalence</code> result</td>
+<td>Not recorded</td>
 </tr>
 </tbody>
 </table>
@@ -778,54 +848,80 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <h3 class="anchored" data-anchor-id="transmission">Transmission</h3>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 27%">
-<col style="width: 39%">
+<col style="width: 26%">
+<col style="width: 21%">
+<col style="width: 31%">
+<col style="width: 19%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Parameter</th>
 <th>Default</th>
 <th>Description</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>beta_m2f</code></td>
 <td>0.1</td>
-<td>Per-act male-to-female transmission probability</td>
+<td>Per-act male-to-female transmission probability; usually calibrated</td>
+<td>Not recorded</td>
 </tr>
 <tr class="even">
+<td><code>rel_beta_f2m</code></td>
+<td>0.5</td>
+<td>Female-to-male per-act probability relative to <code>beta_m2f</code></td>
+<td>Not recorded</td>
+</tr>
+<tr class="odd">
+<td><code>beta_m2c</code></td>
+<td>0</td>
+<td>Mother-to-fetus transmission rate while the mother is infectious, per month</td>
+<td>Not applicable</td>
+</tr>
+<tr class="even">
+<td><code>beta_m2m</code></td>
+<td>0</td>
+<td>Per-act male-to-male transmission probability (used on an <code>msm</code> network)</td>
+<td>Not applicable</td>
+</tr>
+<tr class="odd">
 <td><code>eff_condom</code></td>
 <td>0.0</td>
-<td>Condom efficacy (syphilis transmits via skin contact)</td>
+<td>Condom efficacy against transmission</td>
+<td>Not recorded</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>rel_trans_primary</code></td>
 <td>1</td>
-<td>Relative transmissibility during primary stage</td>
-</tr>
-<tr class="even">
-<td><code>rel_trans_secondary</code></td>
-<td>1</td>
-<td>Relative transmissibility during secondary stage</td>
+<td>Relative transmissibility during the primary stage</td>
+<td>Assumption</td>
 </tr>
 <tr class="odd">
-<td><code>rel_trans_tertiary</code></td>
-<td>0.0</td>
-<td>Relative transmissibility during tertiary (non-infectious)</td>
+<td><code>rel_trans_secondary</code></td>
+<td>1</td>
+<td>Relative transmissibility during the secondary stage (reference)</td>
+<td>Assumption</td>
 </tr>
 <tr class="even">
+<td><code>rel_trans_tertiary</code></td>
+<td>0.0</td>
+<td>Relative transmissibility during the tertiary stage</td>
+<td>Assumption</td>
+</tr>
+<tr class="odd">
 <td><code>rel_trans_latent_half_life</code></td>
 <td>1 yr</td>
-<td>Half-life of latent-stage transmissibility decay (latent starts from the secondary value and decays)</td>
+<td>Half-life of latent-stage transmissibility, which decays from the secondary-stage value</td>
+<td>Assumption</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="congenital-syphilis" class="level3">
 <h3 class="anchored" data-anchor-id="congenital-syphilis">Congenital syphilis</h3>
-<p>Birth outcomes depend on maternal stage of infection (probabilities sum to 1 across 5 outcomes):</p>
+<p>Birth outcomes depend on the maternal stage of infection. Probabilities sum to 1 across the five outcomes:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 18%">
@@ -849,10 +945,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <tr class="odd">
 <td>Active (primary/secondary)</td>
 <td>0.00</td>
-<td>0.10</td>
-<td>0.20</td>
-<td>0.45</td>
 <td>0.25</td>
+<td>0.25</td>
+<td>0.45</td>
+<td>0.05</td>
 </tr>
 <tr class="even">
 <td>Early latent</td>
@@ -872,27 +968,66 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </tr>
 </tbody>
 </table>
-</section>
-<section id="initialization" class="level3">
-<h3 class="anchored" data-anchor-id="initialization">Initialization</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Parameter</th>
 <th>Default</th>
 <th>Description</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>birth_outcomes</code> (mat_active)</td>
+<td>[0.00, 0.25, 0.25, 0.45, 0.05]</td>
+<td>Outcome probabilities for an active (exposed, primary, or secondary) maternal infection</td>
+<td><a href="https://doi.org/10.2471/BLT.12.107623">Gomez 2013</a>; <a href="https://doi.org/10.1071/SH14174">Stoltey 2015</a>; <a href="https://doi.org/10.1093/pch/5.8.463">Arnold 2000</a></td>
+</tr>
+<tr class="even">
+<td><code>birth_outcomes</code> (early)</td>
+<td>[0.00, 0.05, 0.10, 0.40, 0.45]</td>
+<td>Outcome probabilities for an early latent maternal infection</td>
+<td><a href="https://doi.org/10.1071/SH14174">Stoltey 2015</a>; <a href="https://doi.org/10.1093/pch/5.8.463">Arnold 2000</a></td>
+</tr>
+<tr class="odd">
+<td><code>birth_outcomes</code> (late)</td>
+<td>[0.00, 0.00, 0.10, 0.10, 0.80]</td>
+<td>Outcome probabilities for a late latent maternal infection</td>
+<td><a href="https://doi.org/10.1071/SH14174">Stoltey 2015</a>; <a href="https://doi.org/10.1093/pch/5.8.463">Arnold 2000</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="initialization" class="level3">
+<h3 class="anchored" data-anchor-id="initialization">Initialization</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 21%">
+<col style="width: 31%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Default</th>
+<th>Description</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>init_prev</code></td>
 <td>0.0</td>
-<td>Initial active syphilis prevalence</td>
+<td>Initial prevalence, seeded into <code>exposed</code></td>
+<td>Not applicable</td>
 </tr>
 <tr class="even">
 <td><code>init_latent_prev</code></td>
 <td>0.0</td>
-<td>Initial latent syphilis prevalence</td>
+<td>Initial prevalence of early latent syphilis</td>
+<td>Not applicable</td>
 </tr>
 </tbody>
 </table>
@@ -907,15 +1042,50 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -994,7 +1164,8 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1003,8 +1174,69 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1018,6 +1250,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1180,44 +1413,54 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1316,7 +1559,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../../user_guide/diseases/hiv.html" class="pagination-link" aria-label="HIV">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">HIV</span>
@@ -1335,7 +1581,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for STIsim v1.7.0 (2026-09-29).<br>© 2024–2026, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for STIsim v2.0.0 (2026-12-11).<br>© 2024–2026, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/stisim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

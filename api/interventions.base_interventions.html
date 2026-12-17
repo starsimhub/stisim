@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -76,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="..//assets/favicon.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-5a1953863e1f72ef3b996ef827f01ca7.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f147ff0edcba14fc1363cea39731a244.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-9d73b2f327211b430cd3ecc299e40db5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-f147ff0edcba14fc1363cea39731a244.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-1c599723a77879a8fd317e9cdd20ce79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -128,7 +129,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -151,6 +152,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -180,13 +182,19 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -280,6 +288,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -294,7 +303,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
@@ -302,8 +311,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <img src="../assets/starsim-logo.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -340,6 +348,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <a class="nav-link" href="../api/index.html"> 
 <span class="menu-text">API reference</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../parameters.html"> 
+<span class="menu-text">Parameters</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools tools-wide">
@@ -347,17 +359,18 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <a href="mailto:info@starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope-at-fill"></i></a>
     <a href="https://starsim-idm.slack.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-slack"></i></a>
     <a href="https://starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../api/interventions.base_interventions.html"><strong>Interventions</strong></a></li><li class="breadcrumb-item"><a href="../api/interventions.base_interventions.html">base_interventions</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../api/interventions.base_interventions.html"><strong>Interventions</strong></a></li><li class="breadcrumb-item"><a href="../api/interventions.base_interventions.html">base_interventions</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -365,7 +378,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -382,13 +395,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Core</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Core</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/sim.html" class="sidebar-item-text sidebar-link">
@@ -421,12 +431,6 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../api/calibration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">calibration</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../api/care_seeking.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">care_seeking</span></a>
   </div>
@@ -441,13 +445,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Diseases</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>Diseases</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/diseases.sti.html" class="sidebar-item-text sidebar-link">
@@ -500,13 +501,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Interventions</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label"><strong>Interventions</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/interventions.base_interventions.html" class="sidebar-item-text sidebar-link active">
@@ -541,36 +539,24 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Connectors</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label"><strong>Connectors</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/connectors.hiv_sti.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">connectors.hiv_sti</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../api/connectors.gud_syph.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">connectors.gud_syph</span></a>
-  </div>
-</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>HIVsim</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label"><strong>HIVsim</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/hivsim/sim.html" class="sidebar-item-text sidebar-link">
@@ -585,7 +571,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -636,12 +622,13 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   <li><a href="#stisim.interventions.base_interventions.STITreatment" id="toc-stisim.interventions.base_interventions.STITreatment" class="nav-link" data-scroll-target="#stisim.interventions.base_interventions.STITreatment">STITreatment</a>
   <ul class="collapse">
   <li><a href="#parameters-3" id="toc-parameters-3" class="nav-link" data-scroll-target="#parameters-3">Parameters</a></li>
+  <li><a href="#attributes-1" id="toc-attributes-1" class="nav-link" data-scroll-target="#attributes-1">Attributes</a></li>
   <li><a href="#methods-4" id="toc-methods-4" class="nav-link" data-scroll-target="#methods-4">Methods</a>
   <ul class="collapse">
   <li><a href="#stisim.interventions.base_interventions.STITreatment.administer" id="toc-stisim.interventions.base_interventions.STITreatment.administer" class="nav-link" data-scroll-target="#stisim.interventions.base_interventions.STITreatment.administer">administer</a></li>
   <li><a href="#stisim.interventions.base_interventions.STITreatment.change_states" id="toc-stisim.interventions.base_interventions.STITreatment.change_states" class="nav-link" data-scroll-target="#stisim.interventions.base_interventions.STITreatment.change_states">change_states</a></li>
   <li><a href="#stisim.interventions.base_interventions.STITreatment.get_candidates" id="toc-stisim.interventions.base_interventions.STITreatment.get_candidates" class="nav-link" data-scroll-target="#stisim.interventions.base_interventions.STITreatment.get_candidates">get_candidates</a></li>
-  <li><a href="#stisim.interventions.base_interventions.STITreatment.set_treat_eff" id="toc-stisim.interventions.base_interventions.STITreatment.set_treat_eff" class="nav-link" data-scroll-target="#stisim.interventions.base_interventions.STITreatment.set_treat_eff">set_treat_eff</a></li>
+  <li><a href="#stisim.interventions.base_interventions.STITreatment.get_treat_eff" id="toc-stisim.interventions.base_interventions.STITreatment.get_treat_eff" class="nav-link" data-scroll-target="#stisim.interventions.base_interventions.STITreatment.get_treat_eff">get_treat_eff</a></li>
   <li><a href="#stisim.interventions.base_interventions.STITreatment.step" id="toc-stisim.interventions.base_interventions.STITreatment.step" class="nav-link" data-scroll-target="#stisim.interventions.base_interventions.STITreatment.step">step</a></li>
   </ul></li>
   </ul></li>
@@ -670,7 +657,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <div class="toc-actions"><ul><li><a href="https://github.com/starsimhub/stisim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../api/interventions.base_interventions.html"><strong>Interventions</strong></a></li><li class="breadcrumb-item"><a href="../api/interventions.base_interventions.html">base_interventions</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../api/interventions.base_interventions.html"><strong>Interventions</strong></a></li><li class="breadcrumb-item"><a href="../api/interventions.base_interventions.html">base_interventions</a></li></ol></nav></header>
 
 
 
@@ -740,7 +727,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Multi-disease ANC visit testing, scheduled once per pregnancy.</p>
 <p>When a woman becomes pregnant, schedules one ANC visit at a random gestational timepoint (months 1–7). At that visit she is tested for HIV and syphilis (auto-detected if present in the sim) plus any extra diseases listed in <code>disease_names</code>. <code>visit_prob</code> reflects ANC attendance: once she attends, all active disease tests are applied.</p>
-<p>HIV positives have <code>diagnosed</code> / <code>ti_diagnosed</code> set, so ART links up automatically. Other diseases route positives to <code>disease_treatment_map</code>. Newborn/infant tests, if provided in <code>newborn_tests</code>, are scheduled on the unborn via the maternal network (sim must include <a href="https://docs.starsim.org/api/networks.html#starsim.networks.MaternalNet" title="0"><code>ss.MaternalNet</code></a> and <a href="https://docs.starsim.org/api/demographics.html#starsim.demographics.Pregnancy" title="0"><code>ss.Pregnancy</code></a>).</p>
+<p>HIV positives have <code>diagnosed</code> / <code>ti_diagnosed</code> set, so ART links up automatically. Other diseases route positives to <code>disease_treatment_map</code>. Newborn/infant tests, if provided in <code>newborn_tests</code>, are scheduled on the unborn via the maternal network (sim must include <a href="https://docs.starsim.org/api/networks.html#starsim.networks.PrenatalNet" title="0"><code>ss.PrenatalNet</code></a> and <a href="https://docs.starsim.org/api/demographics.html#starsim.demographics.Pregnancy" title="0"><code>ss.Pregnancy</code></a>).</p>
 <section id="parameters" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters">Parameters</h4>
 <table class="caption-top table">
@@ -821,7 +808,7 @@ sim = ss.Sim(..., interventions=[anc, art, syph_tx, infant_hiv, newborn_syph])</
 <p>Each timestep, eligible index cases (e.g.&nbsp;newly diagnosed agents) have their partners identified across two channels:</p>
 <ul>
 <li><strong>Current partners</strong>: edges in the active sexual network.</li>
-<li><strong>Previous partners</strong>: edges in a :class:<code>stisim.PriorPartners</code> recall network — dissolved partnerships within the recall window.</li>
+<li><strong>Previous partners</strong>: partnerships of the same network that ended within its <code>memory=</code> (e.g.&nbsp;<code>sti.StructuredSexual(memory=ss.years(1))</code>).</li>
 </ul>
 <p>Each contact is offered notification with probability <code>p_notify_&lt;scope&gt;</code>; notified contacts attend follow-up with probability <code>p_attends_&lt;scope&gt;</code>. Attendees are scheduled for the supplied <a href="https://docs.python.org/3/library/test.html#module-test" title="1"><code>test</code></a> intervention on the next timestep. Index cases partnered with each other are not notified as partners — they are already in the cascade, so re-notifying is redundant. Partners reachable via both channels are not double-notified.</p>
 <section id="parameters-1" class="level4 doc-section doc-section-parameters">
@@ -862,12 +849,12 @@ sim = ss.Sim(..., interventions=[anc, art, syph_tx, infant_hiv, newborn_syph])</
 </tr>
 </tbody>
 </table>
-<p>Parameters (override via <code>pars=...</code> or kwargs): p_notify_current: <a href="https://docs.starsim.org/api/distributions.html#starsim.distributions.bernoulli" title="0"><code>ss.bernoulli</code></a> for notifying current partners (default p=0.5). p_attends_current: <a href="https://docs.starsim.org/api/distributions.html#starsim.distributions.bernoulli" title="0"><code>ss.bernoulli</code></a> for attendance given notification, current partners (default p=0.5). p_notify_previous: <a href="https://docs.starsim.org/api/distributions.html#starsim.distributions.bernoulli" title="0"><code>ss.bernoulli</code></a> for notifying prior partners (default p=0.05). Set p=0 to disable the prior-partner channel. p_attends_previous: <a href="https://docs.starsim.org/api/distributions.html#starsim.distributions.bernoulli" title="0"><code>ss.bernoulli</code></a> for attendance given notification, prior partners (default p=0.01). current_network: Name of the active sexual network (default <code>'structuredsexual'</code>). previous_network: Name of the prior-partner network (default <code>'priorpartners'</code>). Required if the prior channel is enabled.</p>
+<p>Parameters (override via <code>pars=...</code> or kwargs): p_notify_current: <a href="https://docs.starsim.org/api/distributions.html#starsim.distributions.bernoulli" title="0"><code>ss.bernoulli</code></a> for notifying current partners (default p=0.5). p_attends_current: <a href="https://docs.starsim.org/api/distributions.html#starsim.distributions.bernoulli" title="0"><code>ss.bernoulli</code></a> for attendance given notification, current partners (default p=0.5). p_notify_previous: <a href="https://docs.starsim.org/api/distributions.html#starsim.distributions.bernoulli" title="0"><code>ss.bernoulli</code></a> for notifying prior partners (default p=0.05). Set p=0 to disable the prior-partner channel. p_attends_previous: <a href="https://docs.starsim.org/api/distributions.html#starsim.distributions.bernoulli" title="0"><code>ss.bernoulli</code></a> for attendance given notification, prior partners (default p=0.01). current_network: Name of the active sexual network (default <code>'structuredsexual'</code>).</p>
 </section>
 <section id="notes" class="level4 doc-section doc-section-notes">
 <h4 class="doc-section doc-section-notes anchored" data-anchor-id="notes">Notes</h4>
 <ul>
-<li>To use the prior-partner channel, the active sexual network must have <code>recall_prior=True</code> so dissolved partnerships are pushed to <code>PriorPartners</code>.</li>
+<li>To use the prior-partner channel, the active sexual network must have <code>memory=</code> set, the time for which it remembers ended partnerships.</li>
 <li>For more elaborate downstream actions (e.g.&nbsp;setting treatment eligibility per partnership), subclass and override :meth:<code>step</code>.</li>
 </ul>
 </section>
@@ -883,7 +870,7 @@ sim = ss.Sim(..., interventions=[anc, art, syph_tx, infant_hiv, newborn_syph])</
 <tbody>
 <tr class="odd">
 <td><a href="#stisim.interventions.base_interventions.PartnerNotification.find_partners">find_partners</a></td>
-<td>Unique UIDs of partners of <code>index_uids</code> on network <code>nw</code>. Partner</td>
+<td>Unique UIDs of partners of <code>index_uids</code> in <code>nw</code>, anything with</td>
 </tr>
 <tr class="even">
 <td><a href="#stisim.interventions.base_interventions.PartnerNotification.notify_attendees">notify_attendees</a></td>
@@ -897,7 +884,7 @@ sim = ss.Sim(..., interventions=[anc, art, syph_tx, infant_hiv, newborn_syph])</
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    nw,</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    index_uids,</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Unique UIDs of partners of <code>index_uids</code> on network <code>nw</code>. Partner UIDs that are themselves index cases are dropped: index cases partnered with each other are not notified as partners (they are already in the cascade). Used for the prior-partner channel, which does not stratify by edge type.</p>
+<p>Unique UIDs of partners of <code>index_uids</code> in <code>nw</code>, anything with <code>p1</code> and <code>p2</code> (a network, or its <code>history</code> of ended partnerships). Partner UIDs that are themselves index cases are dropped: index cases partnered with each other are not notified as partners (they are already in the cascade). Used for the prior-partner channel, which does not stratify by edge type.</p>
 </section>
 <section id="stisim.interventions.base_interventions.PartnerNotification.notify_attendees" class="level5">
 <h5 class="anchored" data-anchor-id="stisim.interventions.base_interventions.PartnerNotification.notify_attendees">notify_attendees</h5>
@@ -999,7 +986,7 @@ sim = ss.Sim(..., interventions=[anc, art, syph_tx, infant_hiv, newborn_syph])</
 <tr class="even">
 <td>test_prob_data</td>
 <td></td>
-<td>annual testing probability (if dt_scale=True, the default) or per-timestep probability (if dt_scale=False). Accepts a scalar (constant probability), an array (one value per entry in <code>years</code>), or a DataFrame (subclass-specific, e.g.&nbsp;SymptomaticTesting accepts risk-group-stratified DataFrames). Default: 1.0 (test all eligible agents per year).</td>
+<td>annual testing probability (if dt_scale=True, the default): a number, an array by year (see years), or a function f(sim, uids) giving one for each agent or per-timestep probability (if dt_scale=False). Accepts a scalar (constant probability), an array (one value per entry in <code>years</code>), or a DataFrame (subclass-specific, e.g.&nbsp;SymptomaticTesting accepts risk-group-stratified DataFrames). Default: 1.0 (test all eligible agents per year).</td>
 <td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
 </tr>
 <tr class="odd">
@@ -1056,6 +1043,10 @@ sim = ss.Sim(..., interventions=[anc, art, syph_tx, infant_hiv, newborn_syph])</
 </thead>
 <tbody>
 <tr class="odd">
+<td><a href="#stisim.interventions.base_interventions.STITest.eligibility">eligibility</a></td>
+<td>Who it can reach: a function of the sim (or UIDs), kept as Starsim’s who= (self.who), which check_eligibility() reads</td>
+</tr>
+<tr class="even">
 <td><a href="#stisim.interventions.base_interventions.STITest.state_list">state_list</a></td>
 <td>Include products in the state list</td>
 </tr>
@@ -1110,11 +1101,9 @@ sim = ss.Sim(..., interventions=[anc, art, syph_tx, infant_hiv, newborn_syph])</
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    pars<span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    eligibility<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    max_capacity<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    years<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">*</span>args,</span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">*</span>args,</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Base class for treatment of STI infection. The majority of STI treatments will clear infection.</p>
 <section id="parameters-3" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-3">Parameters</h4>
@@ -1143,6 +1132,23 @@ sim = ss.Sim(..., interventions=[anc, art, syph_tx, infant_hiv, newborn_syph])</
 </tbody>
 </table>
 </section>
+<section id="attributes-1" class="level4">
+<h4 class="anchored" data-anchor-id="attributes-1">Attributes</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#stisim.interventions.base_interventions.STITreatment.eligibility">eligibility</a></td>
+<td>Who it can reach: a function of the sim (or UIDs), kept as Starsim’s who= (self.who), which check_eligibility() reads</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="methods-4" class="level4">
 <h4 class="anchored" data-anchor-id="methods-4">Methods</h4>
 <table class="caption-top table">
@@ -1159,19 +1165,19 @@ sim = ss.Sim(..., interventions=[anc, art, syph_tx, infant_hiv, newborn_syph])</
 </tr>
 <tr class="even">
 <td><a href="#stisim.interventions.base_interventions.STITreatment.change_states">change_states</a></td>
-<td>Change the states of people who are treated</td>
+<td>Cure the people successfully treated</td>
 </tr>
 <tr class="odd">
 <td><a href="#stisim.interventions.base_interventions.STITreatment.get_candidates">get_candidates</a></td>
 <td>Get people who are willing to accept treatment</td>
 </tr>
 <tr class="even">
-<td><a href="#stisim.interventions.base_interventions.STITreatment.set_treat_eff">set_treat_eff</a></td>
-<td>Can be changed by derived classes</td>
+<td><a href="#stisim.interventions.base_interventions.STITreatment.get_treat_eff">get_treat_eff</a></td>
+<td>Return the distribution of treatment success for these agents; can be changed by derived classes</td>
 </tr>
 <tr class="odd">
 <td><a href="#stisim.interventions.base_interventions.STITreatment.step">step</a></td>
-<td>Apply treatment. On each timestep, this method will add eligible people who are willing to accept treatment to a</td>
+<td>Apply treatment to eligible people who accept it.</td>
 </tr>
 </tbody>
 </table>
@@ -1188,22 +1194,22 @@ sim = ss.Sim(..., interventions=[anc, art, syph_tx, infant_hiv, newborn_syph])</
 <section id="stisim.interventions.base_interventions.STITreatment.change_states" class="level5">
 <h5 class="anchored" data-anchor-id="stisim.interventions.base_interventions.STITreatment.change_states">change_states</h5>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>interventions.base_interventions.STITreatment.change_states(disease, treat_succ)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Change the states of people who are treated</p>
+<p>Cure the people successfully treated</p>
 </section>
 <section id="stisim.interventions.base_interventions.STITreatment.get_candidates" class="level5">
 <h5 class="anchored" data-anchor-id="stisim.interventions.base_interventions.STITreatment.get_candidates">get_candidates</h5>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>interventions.base_interventions.STITreatment.get_candidates(sim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Get people who are willing to accept treatment</p>
 </section>
-<section id="stisim.interventions.base_interventions.STITreatment.set_treat_eff" class="level5">
-<h5 class="anchored" data-anchor-id="stisim.interventions.base_interventions.STITreatment.set_treat_eff">set_treat_eff</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>interventions.base_interventions.STITreatment.set_treat_eff(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Can be changed by derived classes</p>
+<section id="stisim.interventions.base_interventions.STITreatment.get_treat_eff" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.base_interventions.STITreatment.get_treat_eff">get_treat_eff</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>interventions.base_interventions.STITreatment.get_treat_eff(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Return the distribution of treatment success for these agents; can be changed by derived classes</p>
 </section>
 <section id="stisim.interventions.base_interventions.STITreatment.step" class="level5">
 <h5 class="anchored" data-anchor-id="stisim.interventions.base_interventions.STITreatment.step">step</h5>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>interventions.base_interventions.STITreatment.step()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Apply treatment. On each timestep, this method will add eligible people who are willing to accept treatment to a queue, and then will treat as many people in the queue as there is capacity for.</p>
+<p>Apply treatment to eligible people who accept it.</p>
 </section>
 </section>
 </section>
@@ -1215,15 +1221,14 @@ sim = ss.Sim(..., interventions=[anc, art, syph_tx, infant_hiv, newborn_syph])</
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    disease_treatment_map<span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    negative_treatments<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    treat_prob_data<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    years<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    start<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    stop<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>    eligibility<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
-<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    years<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    start<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    stop<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    eligibility<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Base class for symptomatic testing with multiple possible etiologies Unlike other test classes, this doesn’t return positive/negative outcomes, since syndromic management doesn’t involve reaching a diagnosis. Rather, the testing intervention itself contains a linked treatment intervention.</p>
 <p><code>diseases</code> is a list of disease names (e.g.&nbsp;<code>['ng', 'ct', 'tv']</code>), resolved against <code>sim.diseases</code> at init.</p>
 <section id="methods-5" class="level4">
@@ -1257,15 +1262,14 @@ sim = ss.Sim(..., interventions=[anc, art, syph_tx, infant_hiv, newborn_syph])</
 <span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    cervical_diseases<span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    outcome_tx_map<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    treat_prob_data<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    years<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>    start<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>    stop<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>    eligibility<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
-<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    years<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    start<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>    stop<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>    eligibility<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Syndromic management of vaginal/urethral discharge syndromes.</p>
 <p>When a symptomatic patient presents, they are probabilistically assigned one of four treatment outcomes based on whether they have a cervical infection (by default NG/CT) and their sex:</p>
 <pre><code>all3  — treated for cervical pathogens + TV/BV
@@ -1311,12 +1315,6 @@ none  — dismissed without treatment</code></pre>
 <td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
 </tr>
 <tr class="odd">
-<td>treat_prob_data</td>
-<td></td>
-<td>unused; reserved for future time-varying tx prob</td>
-<td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
-</tr>
-<tr class="even">
 <td>years, start, stop, eligibility, name, label</td>
 <td></td>
 <td>passed to STITest</td>
@@ -1357,6 +1355,12 @@ none  — dismissed without treatment</code></pre>
 <section id="parameters-5" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-5">Parameters</h4>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 0%">
+<col style="width: 0%">
+<col style="width: 96%">
+<col style="width: 1%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Name</th>
@@ -1369,7 +1373,7 @@ none  — dismissed without treatment</code></pre>
 <tr class="odd">
 <td>rates</td>
 <td></td>
-<td>dict mapping edge-type name to a probability OR to a per-sex dict. Two supported shapes: - <code>{edge_name: prob}</code> — notification or attendance rate that does not depend on partner sex. Example:: {‘stable’: 0.20, ‘casual’: 0.10} - <code>{edge_name: {'f': prob, 'm': prob}}</code> — rate that depends on partner sex. Example:: {‘stable’: {‘f’: 0.80, ‘m’: 0.50}, ‘casual’: {‘f’: 0.50, ‘m’: 0.25}} Edge names must match the active network’s <code>edge_types</code> keys. Edges whose type is not in <code>rates</code> get probability 0. Despite the name, these are plain per-notification-event probabilities in [0, 1], not per-unit-time rates: each is applied once to a partner reached on the step their index case is notified. Pass plain numbers, not <a href="https://docs.starsim.org/api/time.html#starsim.time.Rate" title="0"><code>ss.Rate</code></a> timepars — a timepar has no meaning here and will raise.</td>
+<td>dict mapping edge-type name to a probability OR to a per-sex dict. Two supported shapes: - <code>{edge_name: prob}</code> — notification or attendance rate that does not depend on partner sex. Example:: {‘stable’: 0.20, ‘casual’: 0.10} - <code>{edge_name: {'f': prob, 'm': prob}}</code> — rate that depends on partner sex. Example:: {‘stable’: {‘f’: 0.80, ‘m’: 0.50}, ‘casual’: {‘f’: 0.50, ‘m’: 0.25}} Edge names must match the active network’s <code>edge_types</code> keys. Edges whose type is not in <code>rates</code> get probability 0. Despite the name, these are plain per-notification-event probabilities in [0, 1], not per-unit-time rates: each is applied once to a partner reached on the step their index case is notified. Pass plain numbers, not <code>ss.Rate</code> timepars — a timepar has no meaning here and will raise.</td>
 <td><em>required</em></td>
 </tr>
 </tbody>
@@ -1426,15 +1430,50 @@ none  — dismissed without treatment</code></pre>
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1513,7 +1552,8 @@ none  — dismissed without treatment</code></pre>
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1522,8 +1562,69 @@ none  — dismissed without treatment</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1537,6 +1638,7 @@ none  — dismissed without treatment</code></pre>
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1699,44 +1801,54 @@ none  — dismissed without treatment</code></pre>
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1835,7 +1947,10 @@ none  — dismissed without treatment</code></pre>
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../api/diseases.gud.html" class="pagination-link" aria-label="gud">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">gud</span>
@@ -1854,7 +1969,7 @@ none  — dismissed without treatment</code></pre>
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for STIsim v1.7.0 (2026-09-29).<br>© 2024–2026, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for STIsim v2.0.0 (2026-12-11).<br>© 2024–2026, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/stisim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

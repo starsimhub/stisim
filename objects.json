@@ -1,8 +1,16 @@
 {
   "project": "stisim",
   "version": "0.0.9999",
-  "count": 241,
+  "count": 295,
   "items": [
+    {
+      "name": "stisim.sim.Sim.finalize_results",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/sim.html#stisim.sim.Sim.finalize_results",
+      "dispname": "-"
+    },
     {
       "name": "stisim.sim.Sim.init",
       "domain": "py",
@@ -12,11 +20,27 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.sim.Sim.init_results",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/sim.html#stisim.sim.Sim.init_results",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.sim.Sim.plot",
       "domain": "py",
       "role": "function",
       "priority": "1",
       "uri": "api/sim.html#stisim.sim.Sim.plot",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.sim.Sim.process_condoms",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/sim.html#stisim.sim.Sim.process_condoms",
       "dispname": "-"
     },
     {
@@ -444,126 +468,6 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.calibration.Calibration.calibrate",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration.calibrate",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.calibration.Calibration.get_pars",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration.get_pars",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.calibration.Calibration.load_results",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration.load_results",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.calibration.Calibration.parse_study",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration.parse_study",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.calibration.Calibration.run_trial",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration.run_trial",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.calibration.Calibration.save",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration.save",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.calibration.Calibration.shrink",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration.shrink",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.calibration.Calibration.worker",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration.worker",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.calibration.Calibration",
-      "domain": "py",
-      "role": "class",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.calibration.compute_gof",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.compute_gof",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.calibration.default_build_fn",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.default_build_fn",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.calibration.flatten_calib_pars",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.flatten_calib_pars",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.calibration.make_calib_sims",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.make_calib_sims",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.calibration.set_sim_pars",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.set_sim_pars",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.calibration",
-      "domain": "py",
-      "role": "module",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration",
-      "dispname": "-"
-    },
-    {
       "name": "stisim.care_seeking.CareSeeking.set_care_seeking_states",
       "domain": "py",
       "role": "function",
@@ -700,6 +604,30 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.utils.apply_age_range",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/utils.html#stisim.utils.apply_age_range",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.utils.count",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/utils.html#stisim.utils.count",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.utils.parse_age_range",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/utils.html#stisim.utils.parse_age_range",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.utils.route_pars",
       "domain": "py",
       "role": "function",
@@ -716,75 +644,27 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.sti.BaseSTI.agehist",
+      "name": "stisim.diseases.sti.SEIS.clear_infection",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTI.agehist",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.SEIS.clear_infection",
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.sti.BaseSTI.init_results",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTI.init_results",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.diseases.sti.BaseSTI.make_init_prev",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTI.make_init_prev",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.diseases.sti.BaseSTI.set_outcomes",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTI.set_outcomes",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.diseases.sti.BaseSTI.step",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTI.step",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.diseases.sti.BaseSTI.treatable",
+      "name": "stisim.diseases.sti.SEIS.infected",
       "domain": "py",
       "role": "attribute",
       "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTI.treatable",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.SEIS.infected",
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.sti.BaseSTI.validate_beta",
+      "name": "stisim.diseases.sti.SEIS.infectious",
       "domain": "py",
-      "role": "function",
+      "role": "attribute",
       "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTI.validate_beta",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.diseases.sti.BaseSTI",
-      "domain": "py",
-      "role": "class",
-      "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTI",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.diseases.sti.BaseSTIPars",
-      "domain": "py",
-      "role": "class",
-      "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTIPars",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.SEIS.infectious",
       "dispname": "-"
     },
     {
@@ -796,27 +676,19 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.sti.SEIS.set_prognoses",
+      "name": "stisim.diseases.sti.SEIS.new_infected",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.SEIS.set_prognoses",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.SEIS.new_infected",
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.sti.SEIS.step_state",
+      "name": "stisim.diseases.sti.SEIS.treatable",
       "domain": "py",
-      "role": "function",
+      "role": "attribute",
       "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.SEIS.step_state",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.diseases.sti.SEIS.wipe_dates",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.SEIS.wipe_dates",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.SEIS.treatable",
       "dispname": "-"
     },
     {
@@ -828,11 +700,139 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.sti.STIPars",
+      "name": "stisim.diseases.sti.STIResults.adults",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.adults",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.sti.STIResults.age_strata",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.age_strata",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.sti.STIResults.agehist",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.agehist",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.sti.STIResults.define_sti_results",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.define_sti_results",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.sti.STIResults.finalize_sti_results",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.finalize_sti_results",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.sti.STIResults.record_sti_flows",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.record_sti_flows",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.sti.STIResults.record_sti_stocks",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.record_sti_stocks",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.sti.STIResults.set_age_results",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.set_age_results",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.sti.STIResults.set_strata",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.set_strata",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.sti.STIResults.sex_strata",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.sex_strata",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.sti.STIResults.tally",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.tally",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.sti.STIResults.transmitters",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.transmitters",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.sti.STIResults",
       "domain": "py",
       "role": "class",
       "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIPars",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.sti.by_sex",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.by_sex",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.sti.init_prev_by_group",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.init_prev_by_group",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.sti.lognorm_by_sex",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.lognorm_by_sex",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.sti.sexual_beta",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.sexual_beta",
       "dispname": "-"
     },
     {
@@ -844,19 +844,35 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.hiv.HIV.acute_decline",
+      "name": "stisim.diseases.hiv.HIV.add_treatment",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.acute_decline",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.add_treatment",
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.hiv.HIV.cd4_increase",
+      "name": "stisim.diseases.hiv.HIV.apply_pmtct",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.cd4_increase",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.apply_pmtct",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.hiv.HIV.art",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.art",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.hiv.HIV.backdate_seeds",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.backdate_seeds",
       "dispname": "-"
     },
     {
@@ -868,27 +884,43 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.hiv.HIV.falling_decline",
+      "name": "stisim.diseases.hiv.HIV.code_defaults",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.falling_decline",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.code_defaults",
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.hiv.HIV.get_art_mortality_hazard",
+      "name": "stisim.diseases.hiv.HIV.death_rate",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.get_art_mortality_hazard",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.death_rate",
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.hiv.HIV.init_care_seeking",
+      "name": "stisim.diseases.hiv.HIV.given_art_pars",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.init_care_seeking",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.given_art_pars",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.hiv.HIV.infected",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.infected",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.hiv.HIV.infectiousness",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.infectiousness",
       "dispname": "-"
     },
     {
@@ -908,19 +940,43 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.hiv.HIV.init_results",
+      "name": "stisim.diseases.hiv.HIV.init_prev_by_group",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.init_results",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.init_prev_by_group",
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.hiv.HIV.make_p_hiv_death",
+      "name": "stisim.diseases.hiv.HIV.new_infected",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.make_p_hiv_death",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.new_infected",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.hiv.HIV.new_symptoms",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.new_symptoms",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.hiv.HIV.off_art_death_rate",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.off_art_death_rate",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.hiv.HIV.on_art",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.on_art",
       "dispname": "-"
     },
     {
@@ -932,27 +988,43 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.hiv.HIV.post_art_decline",
+      "name": "stisim.diseases.hiv.HIV.progress",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.post_art_decline",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.progress",
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.hiv.HIV.set_prognoses",
+      "name": "stisim.diseases.hiv.HIV.refer",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.set_prognoses",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.refer",
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.hiv.HIV.start_art",
+      "name": "stisim.diseases.hiv.HIV.set_infection",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.start_art",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.set_infection",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.hiv.HIV.stage_infectiousness",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.stage_infectiousness",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.hiv.HIV.start_pmtct",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.start_pmtct",
       "dispname": "-"
     },
     {
@@ -964,11 +1036,11 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.hiv.HIV.step_die",
+      "name": "stisim.diseases.hiv.HIV.step",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.step_die",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.step",
       "dispname": "-"
     },
     {
@@ -980,14 +1052,6 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.hiv.HIV.stop_art",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.stop_art",
-      "dispname": "-"
-    },
-    {
       "name": "stisim.diseases.hiv.HIV.stop_prep",
       "domain": "py",
       "role": "function",
@@ -996,11 +1060,19 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.hiv.HIV.update_results",
+      "name": "stisim.diseases.hiv.HIV.treatment",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.treatment",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.hiv.HIV.update_cd4",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.update_results",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.update_cd4",
       "dispname": "-"
     },
     {
@@ -1012,19 +1084,19 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.diseases.hiv.HIV.who_stage",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.who_stage",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.diseases.hiv.HIV",
       "domain": "py",
       "role": "class",
       "priority": "1",
       "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.diseases.hiv.HIVPars",
-      "domain": "py",
-      "role": "class",
-      "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIVPars",
       "dispname": "-"
     },
     {
@@ -1036,19 +1108,187 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.diseases.syphilis.Syphilis.after_moves",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.after_moves",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.by_sex",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.by_sex",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.clear_infection",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.clear_infection",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.fetal",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.fetal",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.infected",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.infected",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.infectious",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.infectious",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.init_post",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.init_post",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.init_results",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.init_results",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.latent",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.latent",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.mat_active",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.mat_active",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.naive",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.naive",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.new_infected",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.new_infected",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.set_infection",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.set_infection",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.sexually_transmissible",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.sexually_transmissible",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.step",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.step",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.step_state",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.step_state",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.sus_not_naive",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.sus_not_naive",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.symptomatic",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.symptomatic",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.treatable",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.treatable",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.ulcerative",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.ulcerative",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis.visibly_symptomatic",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.visibly_symptomatic",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.syphilis.Syphilis",
+      "domain": "py",
+      "role": "class",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.diseases.syphilis",
       "domain": "py",
       "role": "module",
       "priority": "1",
       "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.diseases.chlamydia.CTPars",
-      "domain": "py",
-      "role": "class",
-      "priority": "1",
-      "uri": "api/diseases.chlamydia.html#stisim.diseases.chlamydia.CTPars",
       "dispname": "-"
     },
     {
@@ -1060,43 +1300,19 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.chlamydia.ChlamydiaBL.set_ct_load",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.chlamydia.html#stisim.diseases.chlamydia.ChlamydiaBL.set_ct_load",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.diseases.chlamydia.ChlamydiaBL.set_prognoses",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.chlamydia.html#stisim.diseases.chlamydia.ChlamydiaBL.set_prognoses",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.diseases.chlamydia.ChlamydiaBL.update_pre",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.chlamydia.html#stisim.diseases.chlamydia.ChlamydiaBL.update_pre",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.diseases.chlamydia.ChlamydiaBL",
-      "domain": "py",
-      "role": "class",
-      "priority": "1",
-      "uri": "api/diseases.chlamydia.html#stisim.diseases.chlamydia.ChlamydiaBL",
-      "dispname": "-"
-    },
-    {
       "name": "stisim.diseases.chlamydia",
       "domain": "py",
       "role": "module",
       "priority": "1",
       "uri": "api/diseases.chlamydia.html#stisim.diseases.chlamydia",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.gonorrhea.Gonorrhea.step",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.gonorrhea.html#stisim.diseases.gonorrhea.Gonorrhea.step",
       "dispname": "-"
     },
     {
@@ -1108,27 +1324,11 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.gonorrhea.NGPars",
-      "domain": "py",
-      "role": "class",
-      "priority": "1",
-      "uri": "api/diseases.gonorrhea.html#stisim.diseases.gonorrhea.NGPars",
-      "dispname": "-"
-    },
-    {
       "name": "stisim.diseases.gonorrhea",
       "domain": "py",
       "role": "module",
       "priority": "1",
       "uri": "api/diseases.gonorrhea.html#stisim.diseases.gonorrhea",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.diseases.trichomoniasis.Trichomoniasis.set_duration",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.trichomoniasis.html#stisim.diseases.trichomoniasis.Trichomoniasis.set_duration",
       "dispname": "-"
     },
     {
@@ -1156,19 +1356,19 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.bv.BV.compute_circumcision_impact",
+      "name": "stisim.diseases.bv.BV.cst4",
       "domain": "py",
-      "role": "function",
+      "role": "attribute",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.compute_circumcision_impact",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.cst4",
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.bv.BV.init_post",
+      "name": "stisim.diseases.bv.BV.infected",
       "domain": "py",
-      "role": "function",
+      "role": "attribute",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.init_post",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.infected",
       "dispname": "-"
     },
     {
@@ -1180,51 +1380,75 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.bv.BV.set_circumcision",
+      "name": "stisim.diseases.bv.BV.new_infected",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.set_circumcision",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.new_infected",
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.bv.BV.set_hygiene_states",
+      "name": "stisim.diseases.bv.BV.p_assign",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.set_hygiene_states",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.p_assign",
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.bv.BV.set_male_prognoses",
+      "name": "stisim.diseases.bv.BV.p_clear_to",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.set_male_prognoses",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.p_clear_to",
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.bv.BV.set_prognoses",
+      "name": "stisim.diseases.bv.BV.p_symp_now",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.set_prognoses",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.p_symp_now",
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.bv.BV.sexual_transmission",
+      "name": "stisim.diseases.bv.BV.p_worse",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.sexual_transmission",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.p_worse",
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.bv.BV.spontaneous",
+      "name": "stisim.diseases.bv.BV.set_risk",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.spontaneous",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.set_risk",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.bv.BV.set_traits",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.set_traits",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.bv.BV.stable_is",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.stable_is",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.bv.BV.step",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.step",
       "dispname": "-"
     },
     {
@@ -1236,11 +1460,19 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.bv.BV.wipe_dates",
+      "name": "stisim.diseases.bv.BV.treatable",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.treatable",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.bv.BV.update_pregnancy",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.wipe_dates",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.update_pregnancy",
       "dispname": "-"
     },
     {
@@ -1252,11 +1484,19 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.bv.SimpleBV.init_post",
+      "name": "stisim.diseases.bv.SimpleBV.clear_infection",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.init_post",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.clear_infection",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.bv.SimpleBV.infected",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.infected",
       "dispname": "-"
     },
     {
@@ -1268,11 +1508,19 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.bv.SimpleBV.set_duration",
+      "name": "stisim.diseases.bv.SimpleBV.new_infected",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.set_duration",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.new_infected",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.diseases.bv.SimpleBV.p_onset",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.p_onset",
       "dispname": "-"
     },
     {
@@ -1281,22 +1529,6 @@
       "role": "function",
       "priority": "1",
       "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.set_hygiene_states",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.diseases.bv.SimpleBV.set_prognoses",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.set_prognoses",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.diseases.bv.SimpleBV.spontaneous",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.spontaneous",
       "dispname": "-"
     },
     {
@@ -1316,14 +1548,6 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.diseases.bv.SimpleBV.wipe_dates",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.wipe_dates",
-      "dispname": "-"
-    },
-    {
       "name": "stisim.diseases.bv.SimpleBV",
       "domain": "py",
       "role": "class",
@@ -1337,22 +1561,6 @@
       "role": "module",
       "priority": "1",
       "uri": "api/diseases.bv.html#stisim.diseases.bv",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.diseases.gud.GUD.set_prognoses",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.gud.html#stisim.diseases.gud.GUD.set_prognoses",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.diseases.gud.GUD.step_state",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.gud.html#stisim.diseases.gud.GUD.step_state",
       "dispname": "-"
     },
     {
@@ -1468,6 +1676,14 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.interventions.base_interventions.STITest.eligibility",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/interventions.base_interventions.html#stisim.interventions.base_interventions.STITest.eligibility",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.interventions.base_interventions.STITest.get_testers",
       "domain": "py",
       "role": "function",
@@ -1524,6 +1740,14 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.interventions.base_interventions.STITreatment.eligibility",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/interventions.base_interventions.html#stisim.interventions.base_interventions.STITreatment.eligibility",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.interventions.base_interventions.STITreatment.get_candidates",
       "domain": "py",
       "role": "function",
@@ -1532,11 +1756,11 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.interventions.base_interventions.STITreatment.set_treat_eff",
+      "name": "stisim.interventions.base_interventions.STITreatment.get_treat_eff",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/interventions.base_interventions.html#stisim.interventions.base_interventions.STITreatment.set_treat_eff",
+      "uri": "api/interventions.base_interventions.html#stisim.interventions.base_interventions.STITreatment.get_treat_eff",
       "dispname": "-"
     },
     {
@@ -1620,6 +1844,14 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.interventions.gonorrhea_interventions.GonorrheaTreatment.get_treat_eff",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.gonorrhea_interventions.html#stisim.interventions.gonorrhea_interventions.GonorrheaTreatment.get_treat_eff",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.interventions.gonorrhea_interventions.GonorrheaTreatment.step",
       "domain": "py",
       "role": "function",
@@ -1660,6 +1892,70 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.interventions.hiv_interventions.ART.art_death_rate",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.art_death_rate",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.ART.care",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.care",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.ART.cd4_increase",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.cd4_increase",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.ART.dropout_rate",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.dropout_rate",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.ART.init_care_seeking",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.init_care_seeking",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.ART.on_art_death_rate",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.on_art_death_rate",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.ART.on_treatment",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.on_treatment",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.ART.post_art_dwell",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.post_art_dwell",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.interventions.hiv_interventions.ART.prioritize_art",
       "domain": "py",
       "role": "function",
@@ -1668,11 +1964,99 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.interventions.hiv_interventions.ART.priority",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.priority",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.ART.ready",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.ready",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.ART.refer",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.refer",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.ART.rel_trans_multiplier",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.rel_trans_multiplier",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.ART.set_suppression",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.set_suppression",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.ART.start_art",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.start_art",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.interventions.hiv_interventions.ART.step",
       "domain": "py",
       "role": "function",
       "priority": "1",
       "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.step",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.ART.step_suppression",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.step_suppression",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.ART.stop_art",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.stop_art",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.ART.trans_multiplier",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.trans_multiplier",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.ART.update_care_seeking",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.update_care_seeking",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.ART.update_cd4",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.update_cd4",
       "dispname": "-"
     },
     {
@@ -1689,6 +2073,62 @@
       "role": "class",
       "priority": "1",
       "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.HIVCare.lose",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.HIVCare.lose",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.HIVCare.on_stop",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.HIVCare.on_stop",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.HIVCare.prob",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.HIVCare.prob",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.HIVCare.refer",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.HIVCare.refer",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.HIVCare.step",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.HIVCare.step",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.HIVCare.update",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.HIVCare.update",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.interventions.hiv_interventions.HIVCare",
+      "domain": "py",
+      "role": "class",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.HIVCare",
       "dispname": "-"
     },
     {
@@ -1860,6 +2300,14 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.connectors.hiv_sti.Coinfection",
+      "domain": "py",
+      "role": "class",
+      "priority": "1",
+      "uri": "api/connectors.hiv_sti.html#stisim.connectors.hiv_sti.Coinfection",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.connectors.hiv_sti.hiv_bv",
       "domain": "py",
       "role": "class",
@@ -1881,6 +2329,14 @@
       "role": "class",
       "priority": "1",
       "uri": "api/connectors.hiv_sti.html#stisim.connectors.hiv_sti.hiv_ng",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.connectors.hiv_sti.hiv_simplebv",
+      "domain": "py",
+      "role": "class",
+      "priority": "1",
+      "uri": "api/connectors.hiv_sti.html#stisim.connectors.hiv_sti.hiv_simplebv",
       "dispname": "-"
     },
     {
@@ -1908,27 +2364,11 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.connectors.gud_syph.gud_syph.update",
+      "name": "stisim.Sim.finalize_results",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/connectors.gud_syph.html#stisim.connectors.gud_syph.gud_syph.update",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.connectors.gud_syph.gud_syph",
-      "domain": "py",
-      "role": "class",
-      "priority": "1",
-      "uri": "api/connectors.gud_syph.html#stisim.connectors.gud_syph.gud_syph",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.connectors.gud_syph",
-      "domain": "py",
-      "role": "module",
-      "priority": "1",
-      "uri": "api/connectors.gud_syph.html#stisim.connectors.gud_syph",
+      "uri": "api/sim.html#stisim.sim.Sim.finalize_results",
       "dispname": "-"
     },
     {
@@ -1940,11 +2380,27 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.Sim.init_results",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/sim.html#stisim.sim.Sim.init_results",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.Sim.plot",
       "domain": "py",
       "role": "function",
       "priority": "1",
       "uri": "api/sim.html#stisim.sim.Sim.plot",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.Sim.process_condoms",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/sim.html#stisim.sim.Sim.process_condoms",
       "dispname": "-"
     },
     {
@@ -2332,118 +2788,6 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.Calibration.calibrate",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration.calibrate",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.Calibration.get_pars",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration.get_pars",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.Calibration.load_results",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration.load_results",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.Calibration.parse_study",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration.parse_study",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.Calibration.run_trial",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration.run_trial",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.Calibration.save",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration.save",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.Calibration.shrink",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration.shrink",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.Calibration.worker",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration.worker",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.Calibration",
-      "domain": "py",
-      "role": "class",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.Calibration",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.compute_gof",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.compute_gof",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.default_build_fn",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.default_build_fn",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.flatten_calib_pars",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.flatten_calib_pars",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.make_calib_sims",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.make_calib_sims",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.set_sim_pars",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/calibration.html#stisim.calibration.set_sim_pars",
-      "dispname": "-"
-    },
-    {
       "name": "stisim.CareSeeking.set_care_seeking_states",
       "domain": "py",
       "role": "function",
@@ -2572,6 +2916,30 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.apply_age_range",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/utils.html#stisim.utils.apply_age_range",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.count",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/utils.html#stisim.utils.count",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.parse_age_range",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/utils.html#stisim.utils.parse_age_range",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.route_pars",
       "domain": "py",
       "role": "function",
@@ -2580,75 +2948,27 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.sti.BaseSTI.agehist",
+      "name": "stisim.sti.SEIS.clear_infection",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTI.agehist",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.SEIS.clear_infection",
       "dispname": "-"
     },
     {
-      "name": "stisim.sti.BaseSTI.init_results",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTI.init_results",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.sti.BaseSTI.make_init_prev",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTI.make_init_prev",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.sti.BaseSTI.set_outcomes",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTI.set_outcomes",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.sti.BaseSTI.step",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTI.step",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.sti.BaseSTI.treatable",
+      "name": "stisim.sti.SEIS.infected",
       "domain": "py",
       "role": "attribute",
       "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTI.treatable",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.SEIS.infected",
       "dispname": "-"
     },
     {
-      "name": "stisim.sti.BaseSTI.validate_beta",
+      "name": "stisim.sti.SEIS.infectious",
       "domain": "py",
-      "role": "function",
+      "role": "attribute",
       "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTI.validate_beta",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.sti.BaseSTI",
-      "domain": "py",
-      "role": "class",
-      "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTI",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.sti.BaseSTIPars",
-      "domain": "py",
-      "role": "class",
-      "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.BaseSTIPars",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.SEIS.infectious",
       "dispname": "-"
     },
     {
@@ -2660,27 +2980,19 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.sti.SEIS.set_prognoses",
+      "name": "stisim.sti.SEIS.new_infected",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.SEIS.set_prognoses",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.SEIS.new_infected",
       "dispname": "-"
     },
     {
-      "name": "stisim.sti.SEIS.step_state",
+      "name": "stisim.sti.SEIS.treatable",
       "domain": "py",
-      "role": "function",
+      "role": "attribute",
       "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.SEIS.step_state",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.sti.SEIS.wipe_dates",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.SEIS.wipe_dates",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.SEIS.treatable",
       "dispname": "-"
     },
     {
@@ -2692,11 +3004,139 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.sti.STIPars",
+      "name": "stisim.sti.STIResults.adults",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.adults",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.sti.STIResults.age_strata",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.age_strata",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.sti.STIResults.agehist",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.agehist",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.sti.STIResults.define_sti_results",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.define_sti_results",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.sti.STIResults.finalize_sti_results",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.finalize_sti_results",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.sti.STIResults.record_sti_flows",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.record_sti_flows",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.sti.STIResults.record_sti_stocks",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.record_sti_stocks",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.sti.STIResults.set_age_results",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.set_age_results",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.sti.STIResults.set_strata",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.set_strata",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.sti.STIResults.sex_strata",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.sex_strata",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.sti.STIResults.tally",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.tally",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.sti.STIResults.transmitters",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults.transmitters",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.sti.STIResults",
       "domain": "py",
       "role": "class",
       "priority": "1",
-      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIPars",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.STIResults",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.sti.by_sex",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.by_sex",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.sti.init_prev_by_group",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.init_prev_by_group",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.sti.lognorm_by_sex",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.lognorm_by_sex",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.sti.sexual_beta",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.sti.html#stisim.diseases.sti.sexual_beta",
       "dispname": "-"
     },
     {
@@ -2708,19 +3148,35 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.hiv.HIV.acute_decline",
+      "name": "stisim.hiv.HIV.add_treatment",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.acute_decline",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.add_treatment",
       "dispname": "-"
     },
     {
-      "name": "stisim.hiv.HIV.cd4_increase",
+      "name": "stisim.hiv.HIV.apply_pmtct",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.cd4_increase",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.apply_pmtct",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv.HIV.art",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.art",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv.HIV.backdate_seeds",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.backdate_seeds",
       "dispname": "-"
     },
     {
@@ -2732,27 +3188,43 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.hiv.HIV.falling_decline",
+      "name": "stisim.hiv.HIV.code_defaults",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.falling_decline",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.code_defaults",
       "dispname": "-"
     },
     {
-      "name": "stisim.hiv.HIV.get_art_mortality_hazard",
+      "name": "stisim.hiv.HIV.death_rate",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.get_art_mortality_hazard",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.death_rate",
       "dispname": "-"
     },
     {
-      "name": "stisim.hiv.HIV.init_care_seeking",
+      "name": "stisim.hiv.HIV.given_art_pars",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.init_care_seeking",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.given_art_pars",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv.HIV.infected",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.infected",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv.HIV.infectiousness",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.infectiousness",
       "dispname": "-"
     },
     {
@@ -2772,19 +3244,43 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.hiv.HIV.init_results",
+      "name": "stisim.hiv.HIV.init_prev_by_group",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.init_results",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.init_prev_by_group",
       "dispname": "-"
     },
     {
-      "name": "stisim.hiv.HIV.make_p_hiv_death",
+      "name": "stisim.hiv.HIV.new_infected",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.make_p_hiv_death",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.new_infected",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv.HIV.new_symptoms",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.new_symptoms",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv.HIV.off_art_death_rate",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.off_art_death_rate",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv.HIV.on_art",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.on_art",
       "dispname": "-"
     },
     {
@@ -2796,27 +3292,43 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.hiv.HIV.post_art_decline",
+      "name": "stisim.hiv.HIV.progress",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.post_art_decline",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.progress",
       "dispname": "-"
     },
     {
-      "name": "stisim.hiv.HIV.set_prognoses",
+      "name": "stisim.hiv.HIV.refer",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.set_prognoses",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.refer",
       "dispname": "-"
     },
     {
-      "name": "stisim.hiv.HIV.start_art",
+      "name": "stisim.hiv.HIV.set_infection",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.start_art",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.set_infection",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv.HIV.stage_infectiousness",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.stage_infectiousness",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv.HIV.start_pmtct",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.start_pmtct",
       "dispname": "-"
     },
     {
@@ -2828,11 +3340,11 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.hiv.HIV.step_die",
+      "name": "stisim.hiv.HIV.step",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.step_die",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.step",
       "dispname": "-"
     },
     {
@@ -2844,14 +3356,6 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.hiv.HIV.stop_art",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.stop_art",
-      "dispname": "-"
-    },
-    {
       "name": "stisim.hiv.HIV.stop_prep",
       "domain": "py",
       "role": "function",
@@ -2860,11 +3364,19 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.hiv.HIV.update_results",
+      "name": "stisim.hiv.HIV.treatment",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.treatment",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv.HIV.update_cd4",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.update_results",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.update_cd4",
       "dispname": "-"
     },
     {
@@ -2876,19 +3388,19 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.hiv.HIV.who_stage",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV.who_stage",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.hiv.HIV",
       "domain": "py",
       "role": "class",
       "priority": "1",
       "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIV",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.hiv.HIVPars",
-      "domain": "py",
-      "role": "class",
-      "priority": "1",
-      "uri": "api/diseases.hiv.html#stisim.diseases.hiv.HIVPars",
       "dispname": "-"
     },
     {
@@ -2900,19 +3412,187 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.syphilis.Syphilis.after_moves",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.after_moves",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.by_sex",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.by_sex",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.clear_infection",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.clear_infection",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.fetal",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.fetal",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.infected",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.infected",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.infectious",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.infectious",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.init_post",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.init_post",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.init_results",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.init_results",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.latent",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.latent",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.mat_active",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.mat_active",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.naive",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.naive",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.new_infected",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.new_infected",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.set_infection",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.set_infection",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.sexually_transmissible",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.sexually_transmissible",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.step",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.step",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.step_state",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.step_state",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.sus_not_naive",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.sus_not_naive",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.symptomatic",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.symptomatic",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.treatable",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.treatable",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.ulcerative",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.ulcerative",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis.visibly_symptomatic",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis.visibly_symptomatic",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.syphilis.Syphilis",
+      "domain": "py",
+      "role": "class",
+      "priority": "1",
+      "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis.Syphilis",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.syphilis",
       "domain": "py",
       "role": "module",
       "priority": "1",
       "uri": "api/diseases.syphilis.html#stisim.diseases.syphilis",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.chlamydia.CTPars",
-      "domain": "py",
-      "role": "class",
-      "priority": "1",
-      "uri": "api/diseases.chlamydia.html#stisim.diseases.chlamydia.CTPars",
       "dispname": "-"
     },
     {
@@ -2924,43 +3604,19 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.chlamydia.ChlamydiaBL.set_ct_load",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.chlamydia.html#stisim.diseases.chlamydia.ChlamydiaBL.set_ct_load",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.chlamydia.ChlamydiaBL.set_prognoses",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.chlamydia.html#stisim.diseases.chlamydia.ChlamydiaBL.set_prognoses",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.chlamydia.ChlamydiaBL.update_pre",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.chlamydia.html#stisim.diseases.chlamydia.ChlamydiaBL.update_pre",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.chlamydia.ChlamydiaBL",
-      "domain": "py",
-      "role": "class",
-      "priority": "1",
-      "uri": "api/diseases.chlamydia.html#stisim.diseases.chlamydia.ChlamydiaBL",
-      "dispname": "-"
-    },
-    {
       "name": "stisim.chlamydia",
       "domain": "py",
       "role": "module",
       "priority": "1",
       "uri": "api/diseases.chlamydia.html#stisim.diseases.chlamydia",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.gonorrhea.Gonorrhea.step",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.gonorrhea.html#stisim.diseases.gonorrhea.Gonorrhea.step",
       "dispname": "-"
     },
     {
@@ -2972,27 +3628,11 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.gonorrhea.NGPars",
-      "domain": "py",
-      "role": "class",
-      "priority": "1",
-      "uri": "api/diseases.gonorrhea.html#stisim.diseases.gonorrhea.NGPars",
-      "dispname": "-"
-    },
-    {
       "name": "stisim.gonorrhea",
       "domain": "py",
       "role": "module",
       "priority": "1",
       "uri": "api/diseases.gonorrhea.html#stisim.diseases.gonorrhea",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.trichomoniasis.Trichomoniasis.set_duration",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.trichomoniasis.html#stisim.diseases.trichomoniasis.Trichomoniasis.set_duration",
       "dispname": "-"
     },
     {
@@ -3020,19 +3660,19 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.bv.BV.compute_circumcision_impact",
+      "name": "stisim.bv.BV.cst4",
       "domain": "py",
-      "role": "function",
+      "role": "attribute",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.compute_circumcision_impact",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.cst4",
       "dispname": "-"
     },
     {
-      "name": "stisim.bv.BV.init_post",
+      "name": "stisim.bv.BV.infected",
       "domain": "py",
-      "role": "function",
+      "role": "attribute",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.init_post",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.infected",
       "dispname": "-"
     },
     {
@@ -3044,51 +3684,75 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.bv.BV.set_circumcision",
+      "name": "stisim.bv.BV.new_infected",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.set_circumcision",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.new_infected",
       "dispname": "-"
     },
     {
-      "name": "stisim.bv.BV.set_hygiene_states",
+      "name": "stisim.bv.BV.p_assign",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.set_hygiene_states",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.p_assign",
       "dispname": "-"
     },
     {
-      "name": "stisim.bv.BV.set_male_prognoses",
+      "name": "stisim.bv.BV.p_clear_to",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.set_male_prognoses",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.p_clear_to",
       "dispname": "-"
     },
     {
-      "name": "stisim.bv.BV.set_prognoses",
+      "name": "stisim.bv.BV.p_symp_now",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.set_prognoses",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.p_symp_now",
       "dispname": "-"
     },
     {
-      "name": "stisim.bv.BV.sexual_transmission",
+      "name": "stisim.bv.BV.p_worse",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.sexual_transmission",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.p_worse",
       "dispname": "-"
     },
     {
-      "name": "stisim.bv.BV.spontaneous",
+      "name": "stisim.bv.BV.set_risk",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.spontaneous",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.set_risk",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.bv.BV.set_traits",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.set_traits",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.bv.BV.stable_is",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.stable_is",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.bv.BV.step",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.step",
       "dispname": "-"
     },
     {
@@ -3100,11 +3764,19 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.bv.BV.wipe_dates",
+      "name": "stisim.bv.BV.treatable",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.treatable",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.bv.BV.update_pregnancy",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.wipe_dates",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.BV.update_pregnancy",
       "dispname": "-"
     },
     {
@@ -3116,11 +3788,19 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.bv.SimpleBV.init_post",
+      "name": "stisim.bv.SimpleBV.clear_infection",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.init_post",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.clear_infection",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.bv.SimpleBV.infected",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.infected",
       "dispname": "-"
     },
     {
@@ -3132,11 +3812,19 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.bv.SimpleBV.set_duration",
+      "name": "stisim.bv.SimpleBV.new_infected",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.set_duration",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.new_infected",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.bv.SimpleBV.p_onset",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.p_onset",
       "dispname": "-"
     },
     {
@@ -3145,22 +3833,6 @@
       "role": "function",
       "priority": "1",
       "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.set_hygiene_states",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.bv.SimpleBV.set_prognoses",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.set_prognoses",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.bv.SimpleBV.spontaneous",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.spontaneous",
       "dispname": "-"
     },
     {
@@ -3180,14 +3852,6 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.bv.SimpleBV.wipe_dates",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.bv.html#stisim.diseases.bv.SimpleBV.wipe_dates",
-      "dispname": "-"
-    },
-    {
       "name": "stisim.bv.SimpleBV",
       "domain": "py",
       "role": "class",
@@ -3201,22 +3865,6 @@
       "role": "module",
       "priority": "1",
       "uri": "api/diseases.bv.html#stisim.diseases.bv",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.gud.GUD.set_prognoses",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.gud.html#stisim.diseases.gud.GUD.set_prognoses",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.gud.GUD.step_state",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/diseases.gud.html#stisim.diseases.gud.GUD.step_state",
       "dispname": "-"
     },
     {
@@ -3332,6 +3980,14 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.base_interventions.STITest.eligibility",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/interventions.base_interventions.html#stisim.interventions.base_interventions.STITest.eligibility",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.base_interventions.STITest.get_testers",
       "domain": "py",
       "role": "function",
@@ -3388,6 +4044,14 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.base_interventions.STITreatment.eligibility",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/interventions.base_interventions.html#stisim.interventions.base_interventions.STITreatment.eligibility",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.base_interventions.STITreatment.get_candidates",
       "domain": "py",
       "role": "function",
@@ -3396,11 +4060,11 @@
       "dispname": "-"
     },
     {
-      "name": "stisim.base_interventions.STITreatment.set_treat_eff",
+      "name": "stisim.base_interventions.STITreatment.get_treat_eff",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/interventions.base_interventions.html#stisim.interventions.base_interventions.STITreatment.set_treat_eff",
+      "uri": "api/interventions.base_interventions.html#stisim.interventions.base_interventions.STITreatment.get_treat_eff",
       "dispname": "-"
     },
     {
@@ -3484,6 +4148,14 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.gonorrhea_interventions.GonorrheaTreatment.get_treat_eff",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.gonorrhea_interventions.html#stisim.interventions.gonorrhea_interventions.GonorrheaTreatment.get_treat_eff",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.gonorrhea_interventions.GonorrheaTreatment.step",
       "domain": "py",
       "role": "function",
@@ -3524,6 +4196,70 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.hiv_interventions.ART.art_death_rate",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.art_death_rate",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.ART.care",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.care",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.ART.cd4_increase",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.cd4_increase",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.ART.dropout_rate",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.dropout_rate",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.ART.init_care_seeking",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.init_care_seeking",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.ART.on_art_death_rate",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.on_art_death_rate",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.ART.on_treatment",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.on_treatment",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.ART.post_art_dwell",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.post_art_dwell",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.hiv_interventions.ART.prioritize_art",
       "domain": "py",
       "role": "function",
@@ -3532,11 +4268,99 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.hiv_interventions.ART.priority",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.priority",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.ART.ready",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.ready",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.ART.refer",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.refer",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.ART.rel_trans_multiplier",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.rel_trans_multiplier",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.ART.set_suppression",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.set_suppression",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.ART.start_art",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.start_art",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.hiv_interventions.ART.step",
       "domain": "py",
       "role": "function",
       "priority": "1",
       "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.step",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.ART.step_suppression",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.step_suppression",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.ART.stop_art",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.stop_art",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.ART.trans_multiplier",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.trans_multiplier",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.ART.update_care_seeking",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.update_care_seeking",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.ART.update_cd4",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART.update_cd4",
       "dispname": "-"
     },
     {
@@ -3553,6 +4377,62 @@
       "role": "class",
       "priority": "1",
       "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.ART",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.HIVCare.lose",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.HIVCare.lose",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.HIVCare.on_stop",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.HIVCare.on_stop",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.HIVCare.prob",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.HIVCare.prob",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.HIVCare.refer",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.HIVCare.refer",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.HIVCare.step",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.HIVCare.step",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.HIVCare.update",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.HIVCare.update",
+      "dispname": "-"
+    },
+    {
+      "name": "stisim.hiv_interventions.HIVCare",
+      "domain": "py",
+      "role": "class",
+      "priority": "1",
+      "uri": "api/interventions.hiv_interventions.html#stisim.interventions.hiv_interventions.HIVCare",
       "dispname": "-"
     },
     {
@@ -3724,6 +4604,14 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.hiv_sti.Coinfection",
+      "domain": "py",
+      "role": "class",
+      "priority": "1",
+      "uri": "api/connectors.hiv_sti.html#stisim.connectors.hiv_sti.Coinfection",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.hiv_sti.hiv_bv",
       "domain": "py",
       "role": "class",
@@ -3748,6 +4636,14 @@
       "dispname": "-"
     },
     {
+      "name": "stisim.hiv_sti.hiv_simplebv",
+      "domain": "py",
+      "role": "class",
+      "priority": "1",
+      "uri": "api/connectors.hiv_sti.html#stisim.connectors.hiv_sti.hiv_simplebv",
+      "dispname": "-"
+    },
+    {
       "name": "stisim.hiv_sti.hiv_syph",
       "domain": "py",
       "role": "class",
@@ -3769,30 +4665,6 @@
       "role": "module",
       "priority": "1",
       "uri": "api/connectors.hiv_sti.html#stisim.connectors.hiv_sti",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.gud_syph.gud_syph.update",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/connectors.gud_syph.html#stisim.connectors.gud_syph.gud_syph.update",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.gud_syph.gud_syph",
-      "domain": "py",
-      "role": "class",
-      "priority": "1",
-      "uri": "api/connectors.gud_syph.html#stisim.connectors.gud_syph.gud_syph",
-      "dispname": "-"
-    },
-    {
-      "name": "stisim.gud_syph",
-      "domain": "py",
-      "role": "module",
-      "priority": "1",
-      "uri": "api/connectors.gud_syph.html#stisim.connectors.gud_syph",
       "dispname": "-"
     }
   ]

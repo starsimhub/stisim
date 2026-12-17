@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -76,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="..//assets/favicon.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-5a1953863e1f72ef3b996ef827f01ca7.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f147ff0edcba14fc1363cea39731a244.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-9d73b2f327211b430cd3ecc299e40db5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-f147ff0edcba14fc1363cea39731a244.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-1c599723a77879a8fd317e9cdd20ce79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -131,7 +132,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -154,6 +155,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -183,13 +185,19 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -283,6 +291,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -297,7 +306,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
@@ -305,8 +314,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <img src="../assets/starsim-logo.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -343,6 +351,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <a class="nav-link" href="../api/index.html"> 
 <span class="menu-text">API reference</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../parameters.html"> 
+<span class="menu-text">Parameters</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools tools-wide">
@@ -350,17 +362,18 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <a href="mailto:info@starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope-at-fill"></i></a>
     <a href="https://starsim-idm.slack.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-slack"></i></a>
     <a href="https://starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tut_calibration.html">Calibration</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tut_calibration.html">Calibration</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -368,7 +381,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -389,15 +402,18 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
  <span class="menu-text"><strong>API reference</strong></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parameters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><strong>Parameters</strong></span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Tutorials</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Tutorials</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/index.html" class="sidebar-item-text sidebar-link">
@@ -438,13 +454,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>User guide</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>User guide</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user_guide/index.html" class="sidebar-item-text sidebar-link">
@@ -459,13 +472,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Diseases</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Diseases</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user_guide/diseases/index.html" class="sidebar-item-text sidebar-link">
@@ -518,13 +528,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Networks</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Networks</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user_guide/networks/structured_sexual.html" class="sidebar-item-text sidebar-link">
@@ -547,13 +554,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Interventions</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Interventions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user_guide/interventions/interventions.html" class="sidebar-item-text sidebar-link">
@@ -596,13 +600,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Examples</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label"><strong>Examples</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../examples/index.html" class="sidebar-item-text sidebar-link">
@@ -659,22 +660,22 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#how-it-works-and-what-choices-weve-made" id="toc-how-it-works-and-what-choices-weve-made" class="nav-link active" data-scroll-target="#how-it-works-and-what-choices-weve-made">How it works (and what choices we’ve made)</a></li>
+  <li><a href="#how-it-works-and-what-choices-are-made" id="toc-how-it-works-and-what-choices-are-made" class="nav-link active" data-scroll-target="#how-it-works-and-what-choices-are-made">How it works (and what choices are made)</a></li>
   <li><a href="#setup-generate-synthetic-data" id="toc-setup-generate-synthetic-data" class="nav-link" data-scroll-target="#setup-generate-synthetic-data">Setup: generate synthetic data</a></li>
   <li><a href="#defining-calibration-parameters" id="toc-defining-calibration-parameters" class="nav-link" data-scroll-target="#defining-calibration-parameters">Defining calibration parameters</a></li>
   <li><a href="#running-a-calibration" id="toc-running-a-calibration" class="nav-link" data-scroll-target="#running-a-calibration">Running a calibration</a></li>
   <li><a href="#visualizing-the-calibration" id="toc-visualizing-the-calibration" class="nav-link" data-scroll-target="#visualizing-the-calibration">Visualizing the calibration</a></li>
   <li><a href="#extracting-calibrated-parameters" id="toc-extracting-calibrated-parameters" class="nav-link" data-scroll-target="#extracting-calibrated-parameters">Extracting calibrated parameters</a></li>
-  <li><a href="#running-calibrated-sims-with-make_calib_sims" id="toc-running-calibrated-sims-with-make_calib_sims" class="nav-link" data-scroll-target="#running-calibrated-sims-with-make_calib_sims">Running calibrated sims with <code>make_calib_sims</code></a>
+  <li><a href="#running-calibrated-sims" id="toc-running-calibrated-sims" class="nav-link" data-scroll-target="#running-calibrated-sims">Running calibrated sims</a>
   <ul>
-  <li><a href="#filtering-with-check_fn" id="toc-filtering-with-check_fn" class="nav-link" data-scroll-target="#filtering-with-check_fn">Filtering with <code>check_fn</code></a></li>
   <li><a href="#multiple-seeds-per-parameter-set" id="toc-multiple-seeds-per-parameter-set" class="nav-link" data-scroll-target="#multiple-seeds-per-parameter-set">Multiple seeds per parameter set</a></li>
+  <li><a href="#filtering-implausible-runs" id="toc-filtering-implausible-runs" class="nav-link" data-scroll-target="#filtering-implausible-runs">Filtering implausible runs</a></li>
   </ul></li>
-  <li><a href="#saving-and-loading" id="toc-saving-and-loading" class="nav-link" data-scroll-target="#saving-and-loading">Saving and loading</a></li>
+  <li><a href="#saving-and-resuming" id="toc-saving-and-resuming" class="nav-link" data-scroll-target="#saving-and-resuming">Saving and resuming</a></li>
   <li><a href="#fitting-to-any-target-if-you-can-measure-it-you-can-fit-to-it" id="toc-fitting-to-any-target-if-you-can-measure-it-you-can-fit-to-it" class="nav-link" data-scroll-target="#fitting-to-any-target-if-you-can-measure-it-you-can-fit-to-it">Fitting to any target: if you can measure it, you can fit to it</a></li>
   <li><a href="#data-format-and-weights" id="toc-data-format-and-weights" class="nav-link" data-scroll-target="#data-format-and-weights">Data format and weights</a></li>
   <li><a href="#typical-production-workflow" id="toc-typical-production-workflow" class="nav-link" data-scroll-target="#typical-production-workflow">Typical production workflow</a></li>
@@ -683,10 +684,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <div class="toc-actions"><ul><li><a href="https://github.com/starsimhub/stisim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tut_calibration.html">Calibration</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tut_calibration.html">Calibration</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Calibration</h1>
 </div>
@@ -705,28 +706,20 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </header>
 
 
-<p>STIsim provides a streamlined calibration framework designed for the practical realities of fitting HIV and STI models to data. It’s built on <a href="https://docs.starsim.org/user_guide/workflows_calibration.html">Starsim’s calibration tools</a> and <a href="https://optuna.org">Optuna</a>, but makes a number of opinionated choices so you can go from data to calibrated model with minimal boilerplate.</p>
-<section id="how-it-works-and-what-choices-weve-made" class="level2">
-<h2 class="anchored" data-anchor-id="how-it-works-and-what-choices-weve-made">How it works (and what choices we’ve made)</h2>
-<p>STIsim’s calibration uses <strong>approximate Bayesian computation (ABC)</strong> – the idea is to find parameters that minimize the difference between model output and observed data. For each trial, Optuna proposes a set of parameters, the model runs, and we compute a goodness-of-fit (GOF) score. After many trials, the best-scoring parameter sets approximate the posterior distribution.</p>
-<p>Specifically, <a href="../api/calibration.html#stisim.calibration.Calibration" title="0"><code>sti.Calibration</code></a> makes these choices for you:</p>
+<p>STIsim models are calibrated with Starsim’s own fitting, <code>sim.fit()</code>: give the parameters to fit bounds, attach the data to the sim, and fit. It uses <a href="https://optuna.org">Optuna</a> for agent-based sims by default; see the <a href="https://docs.starsim.org">Starsim fitting guide</a> for the other methods (including posteriors by approximate Bayesian computation).</p>
+<section id="how-it-works-and-what-choices-are-made" class="level2">
+<h2 class="anchored" data-anchor-id="how-it-works-and-what-choices-are-made">How it works (and what choices are made)</h2>
+<p>For each trial, Optuna proposes a set of parameter values, the model runs, and a goodness-of-fit (GOF) score compares it with the data. After many trials, the best-scoring parameter sets approximate the best fit, and their spread gives an indication of the uncertainty.</p>
 <ul>
-<li><strong>GOF metric</strong>: Normalized absolute error between model and data, summed across all targets. You can weight targets differently (e.g., weight syphilis prevalence 10x higher than HIV incidence).</li>
-<li><strong>Parameter routing</strong>: Dot notation (<code>'hiv.beta_m2f'</code>) automatically finds and sets the right module parameter – no custom <code>build_fn</code> needed.</li>
-<li><strong>Data format</strong>: A simple CSV/DataFrame with <a href="https://docs.python.org/3/library/time.html#module-time" title="1"><code>time</code></a> (year) and columns matching sim result names.</li>
+<li><strong>GOF metric</strong>: by default, the normalized absolute error between model and data, summed across all targets. You can weight targets differently (<code>weights=</code>), pick another metric (<code>gof='rmse'</code>), give a likelihood for each data series (<code>likelihood=</code>), or write your own (<code>gof=</code> a function of the sim).</li>
+<li><strong>Parameters</strong>: any parameter given as <code>ss.par(value, bounds=[low, high])</code> is fitted, wherever it is: a disease, the network, a connector, or an intervention. No routing or build function is needed.</li>
+<li><strong>Data format</strong>: a dataframe with a <a href="https://docs.python.org/3/library/time.html#module-time" title="1"><code>time</code></a> (or <code>year</code>) column and a column named after each result to fit, e.g.&nbsp;<code>ng.prevalence</code>.</li>
 </ul>
-<p>This approach has been used extensively in <a href="https://hpvsim.org">HPVsim</a> and <a href="https://covasim.org">Covasim</a> and tends to perform well for STI/HIV fitting. But it’s not the only approach:</p>
-<ul>
-<li><strong>Want a different GOF metric?</strong> Pass a custom <code>eval_fn</code> to <a href="../api/calibration.html#stisim.calibration.Calibration" title="0"><code>sti.Calibration</code></a> (e.g., mean squared error, log-likelihood).</li>
-<li><strong>Want statistically rigorous components?</strong> Use Starsim’s <code>CalibComponent</code> system directly (Normal, BetaBinomial, etc.) – see the <a href="https://docs.starsim.org/user_guide/workflows_calibration.html">Starsim calibration tutorial</a>.</li>
-<li><strong>Want full Bayesian inference?</strong> Starsim supports sampling-importance resampling – see the <a href="https://docs.starsim.org/user_guide/workflows_calibration.html">Starsim calibration tutorial</a>.</li>
-</ul>
-<p>The rest of this tutorial covers the streamlined STIsim workflow.</p>
 </section>
 <section id="setup-generate-synthetic-data" class="level2">
 <h2 class="anchored" data-anchor-id="setup-generate-synthetic-data">Setup: generate synthetic data</h2>
-<p>To demonstrate calibration without external data files, we’ll generate synthetic targets from a simulation with known “true” parameters. In practice, you’d load survey data (e.g., DHS, PHIA) instead.</p>
-<div id="1b436ba0" class="cell" data-execution_count="1">
+<p>To demonstrate calibration without external data files, we’ll generate synthetic targets from a simulation with known “true” parameters, with <code>sim.to_synthetic_data()</code>. In practice, you’d load survey data (e.g., DHS, PHIA) instead.</p>
+<div id="c40e4986" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc</span>
@@ -734,26 +727,22 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> stisim <span class="im">as</span> sti</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># "True" parameters we'll try to recover</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>true_beta <span class="op">=</span> <span class="fl">0.08</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>true_beta <span class="op">=</span> <span class="fl">0.12</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>true_condom <span class="op">=</span> <span class="fl">0.6</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Create and run a sim with the true parameters</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>true_sim <span class="op">=</span> sti.Sim(</span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span>sti.Gonorrhea(beta_m2f<span class="op">=</span>true_beta, eff_condom<span class="op">=</span>true_condom),</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    n_agents<span class="op">=</span><span class="dv">2000</span>, start<span class="op">=</span><span class="dv">2010</span>, stop<span class="op">=</span><span class="dv">2030</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    n_agents<span class="op">=</span><span class="dv">2000</span>, start<span class="op">=</span><span class="dv">2010</span>, stop<span class="op">=</span><span class="dv">2030</span>, verbose<span class="op">=</span><span class="dv">0</span>,</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>true_sim.run(verbose<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>true_sim.run()</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract yearly prevalence and incidence as our "data"</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> true_sim.to_df(resample<span class="op">=</span><span class="st">'year'</span>, use_years<span class="op">=</span><span class="va">True</span>, sep<span class="op">=</span><span class="st">'.'</span>)</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> df[[<span class="st">'timevec'</span>, <span class="st">'ng.prevalence'</span>, <span class="st">'ng.new_infections'</span>]].dropna()</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> data.rename(columns<span class="op">=</span>{<span class="st">'timevec'</span>: <span class="st">'time'</span>})</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>data[<span class="st">'time'</span>] <span class="op">=</span> data[<span class="st">'time'</span>].astype(<span class="bu">int</span>)</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Generated </span><span class="sc">{</span><span class="bu">len</span>(data)<span class="sc">}</span><span class="ss"> data points'</span>)</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>data.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract yearly prevalence and new infections as our "data"</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> true_sim.to_synthetic_data([<span class="st">'ng.prevalence'</span>, <span class="st">'ng.new_infections'</span>], resample<span class="op">=</span><span class="st">'year'</span>, noise<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Generated </span><span class="sc">{</span><span class="bu">len</span>(data)<span class="sc">}</span><span class="ss"> data points'</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>data.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Initializing sim with 2000 agents
-Generated 21 data points</code></pre>
+<pre><code>Generated 20 data points</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <div>
@@ -763,7 +752,7 @@ Generated 21 data points</code></pre>
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">time</th>
+<th data-quarto-table-cell-role="th">date</th>
 <th data-quarto-table-cell-role="th">ng.prevalence</th>
 <th data-quarto-table-cell-role="th">ng.new_infections</th>
 </tr>
@@ -771,33 +760,33 @@ Generated 21 data points</code></pre>
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0</th>
-<td>2010</td>
-<td>0.032332</td>
-<td>109.0</td>
+<td>2010-01-01</td>
+<td>0.011833</td>
+<td>22.0</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
-<td>2011</td>
-<td>0.032454</td>
-<td>69.0</td>
+<td>2011-01-01</td>
+<td>0.005583</td>
+<td>11.0</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">2</th>
-<td>2012</td>
-<td>0.027511</td>
-<td>66.0</td>
+<td>2012-01-01</td>
+<td>0.004542</td>
+<td>8.0</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">3</th>
-<td>2013</td>
-<td>0.023355</td>
-<td>59.0</td>
+<td>2013-01-01</td>
+<td>0.002250</td>
+<td>5.0</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">4</th>
-<td>2014</td>
-<td>0.021255</td>
-<td>59.0</td>
+<td>2014-01-01</td>
+<td>0.001958</td>
+<td>5.0</td>
 </tr>
 </tbody>
 </table>
@@ -808,815 +797,288 @@ Generated 21 data points</code></pre>
 </section>
 <section id="defining-calibration-parameters" class="level2">
 <h2 class="anchored" data-anchor-id="defining-calibration-parameters">Defining calibration parameters</h2>
-<p>STIsim uses <strong>dot notation</strong> to route parameters to the right module: <code>'module_name.par_name'</code>. The module name is whatever <code>sim.get_module()</code> would find – typically the disease name (<code>ng</code>, <code>hiv</code>, <code>syph</code>), network name (<code>structuredsexual</code>), connector name (<code>hiv_syph</code>), or intervention name (<code>art</code>, <code>fsw_testing</code>).</p>
-<p>You can write parameters in two equivalent formats:</p>
-<div id="08d9d66c" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Nested format -- group parameters by module (Pythonic, uses keyword syntax)</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>calib_pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    ng<span class="op">=</span><span class="bu">dict</span>(</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        beta_m2f<span class="op">=</span>  <span class="bu">dict</span>(low<span class="op">=</span><span class="fl">0.03</span>, high<span class="op">=</span><span class="fl">0.15</span>, guess<span class="op">=</span><span class="fl">0.06</span>),</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        eff_condom<span class="op">=</span><span class="bu">dict</span>(low<span class="op">=</span><span class="fl">0.3</span>,  high<span class="op">=</span><span class="fl">0.9</span>,  guess<span class="op">=</span><span class="fl">0.5</span>),</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Flat format -- equivalent, uses string keys</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>calib_pars_flat <span class="op">=</span> {</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ng.beta_m2f'</span>:   <span class="bu">dict</span>(low<span class="op">=</span><span class="fl">0.03</span>, high<span class="op">=</span><span class="fl">0.15</span>, guess<span class="op">=</span><span class="fl">0.06</span>),</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ng.eff_condom'</span>:  <span class="bu">dict</span>(low<span class="op">=</span><span class="fl">0.3</span>,  high<span class="op">=</span><span class="fl">0.9</span>,  guess<span class="op">=</span><span class="fl">0.5</span>),</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Both produce the same result after flattening</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sti.flatten_calib_pars(calib_pars))</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(calib_pars_flat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>{'ng.beta_m2f': {'low': 0.03, 'high': 0.15, 'guess': 0.06}, 'ng.eff_condom': {'low': 0.3, 'high': 0.9, 'guess': 0.5}}
-{'ng.beta_m2f': {'low': 0.03, 'high': 0.15, 'guess': 0.06}, 'ng.eff_condom': {'low': 0.3, 'high': 0.9, 'guess': 0.5}}</code></pre>
+<p>A parameter to fit is given as <code>ss.par()</code> with its starting value and bounds, in place of its value. It can be given to the module itself, or to <a href="../api/sim.html#stisim.sim.Sim" title="0"><code>sti.Sim</code></a> by name, as any other parameter:</p>
+<div id="c21e2e5d" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ng <span class="op">=</span> sti.Gonorrhea(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    beta_m2f<span class="op">=</span>ss.par(<span class="fl">0.08</span>, bounds<span class="op">=</span>[<span class="fl">0.04</span>, <span class="fl">0.2</span>]),</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    eff_condom<span class="op">=</span>ss.par(<span class="fl">0.5</span>, bounds<span class="op">=</span>[<span class="fl">0.3</span>, <span class="fl">0.9</span>]),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</div>
-<p>Each parameter spec requires <code>low</code> and <code>high</code> bounds. The optional <code>guess</code> is used as the starting point for the “before” comparison in <code>check_fit()</code>.</p>
-<p>The nested format is particularly convenient when calibrating multiple modules – parameters are visually grouped:</p>
-<div id="e496a4ec" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Multi-module example (not run here -- just to show the pattern)</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>multi_pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    hiv<span class="op">=</span><span class="bu">dict</span>(</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        beta_m2f<span class="op">=</span><span class="bu">dict</span>(low<span class="op">=</span><span class="fl">0.002</span>, high<span class="op">=</span><span class="fl">0.014</span>, guess<span class="op">=</span><span class="fl">0.006</span>),</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        eff_condom<span class="op">=</span><span class="bu">dict</span>(low<span class="op">=</span><span class="fl">0.5</span>, high<span class="op">=</span><span class="fl">0.9</span>, guess<span class="op">=</span><span class="fl">0.75</span>),</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    structuredsexual<span class="op">=</span><span class="bu">dict</span>(</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        prop_f0<span class="op">=</span><span class="bu">dict</span>(low<span class="op">=</span><span class="fl">0.55</span>, high<span class="op">=</span><span class="fl">0.9</span>, guess<span class="op">=</span><span class="fl">0.7</span>),</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        m1_conc<span class="op">=</span><span class="bu">dict</span>(low<span class="op">=</span><span class="fl">0.05</span>, high<span class="op">=</span><span class="fl">0.3</span>, guess<span class="op">=</span><span class="fl">0.15</span>),</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    syph<span class="op">=</span><span class="bu">dict</span>(</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        beta_m2f<span class="op">=</span><span class="bu">dict</span>(low<span class="op">=</span><span class="fl">0.15</span>, high<span class="op">=</span><span class="fl">0.35</span>, guess<span class="op">=</span><span class="fl">0.2</span>),</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span><span class="bu">len</span>(sti.flatten_calib_pars(multi_pars))<span class="sc">}</span><span class="ss"> parameters across 3 modules'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>5 parameters across 3 modules</code></pre>
-</div>
+<p>The same works for every module, so calibrating several modules at once is a matter of giving each parameter its bounds:</p>
+<div id="e04c3141" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Multi-module example (not run here -- just to show the pattern)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>multi_sim <span class="op">=</span> sti.Sim(</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span>[<span class="st">'hiv'</span>, <span class="st">'syph'</span>],</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    hiv<span class="op">=</span><span class="bu">dict</span>(beta_m2f<span class="op">=</span>ss.par(<span class="fl">0.006</span>, bounds<span class="op">=</span>[<span class="fl">0.002</span>, <span class="fl">0.014</span>]), eff_condom<span class="op">=</span>ss.par(<span class="fl">0.75</span>, bounds<span class="op">=</span>[<span class="fl">0.5</span>, <span class="fl">0.9</span>])),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    syph<span class="op">=</span><span class="bu">dict</span>(beta_m2f<span class="op">=</span>ss.par(<span class="fl">0.2</span>, bounds<span class="op">=</span>[<span class="fl">0.15</span>, <span class="fl">0.35</span>])),</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    prop_f0<span class="op">=</span>ss.par(<span class="fl">0.7</span>, bounds<span class="op">=</span>[<span class="fl">0.55</span>, <span class="fl">0.9</span>]), <span class="co"># A network parameter</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    m1_conc<span class="op">=</span>ss.par(<span class="fl">0.15</span>, bounds<span class="op">=</span>[<span class="fl">0.05</span>, <span class="fl">0.3</span>]),</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="running-a-calibration" class="level2">
 <h2 class="anchored" data-anchor-id="running-a-calibration">Running a calibration</h2>
-<p>Create a <code>Calibration</code> with the sim, parameters, and data. No custom <code>build_fn</code> is needed – STIsim’s default automatically routes parameters using dot notation.</p>
-<div id="9e194578" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(diseases<span class="op">=</span>sti.Gonorrhea(), n_agents<span class="op">=</span><span class="dv">500</span>, start<span class="op">=</span><span class="dv">2010</span>, stop<span class="op">=</span><span class="dv">2030</span>, verbose<span class="op">=-</span><span class="dv">1</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>calib <span class="op">=</span> sti.Calibration(</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    sim<span class="op">=</span>sim,</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    calib_pars<span class="op">=</span>calib_pars,</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>data,</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    total_trials<span class="op">=</span><span class="dv">10</span>,</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    n_workers<span class="op">=</span><span class="dv">1</span>,</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>calib.calibrate()</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Best parameters: </span><span class="sc">{</span>calib<span class="sc">.</span>best_pars<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Attach the data to the sim, and fit:</p>
+<div id="98eac1a6" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(diseases<span class="op">=</span>ng, n_agents<span class="op">=</span><span class="dv">2000</span>, start<span class="op">=</span><span class="dv">2010</span>, stop<span class="op">=</span><span class="dv">2030</span>, data<span class="op">=</span>data, verbose<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sim.fit(method<span class="op">=</span>ss.fitting.method(<span class="st">'optuna'</span>, n_trials<span class="op">=</span><span class="dv">20</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Removed existing calibration file /tmp/tmpmpur8xlj/starsim_calibration.db
-sqlite:////tmp/tmpmpur8xlj/starsim_calibration.db</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-green-fg">[I 2026-09-29 21:28:34,117]</span> A new study created in RDB with name: starsim_calibration
-</pre>
+<pre><code>Scoring each point by one run, with fresh seeds at each point (override with sim.fit(method="optuna", particles=..., n_runs=..., reseed=...))
+Not converged: the best of the 20 trials was trial 8, one of the first 10, which are random, so the search did not improve on them; try more trials (n_trials=)
+The loss of one run is 0.5206 at the best values and 0.2895 at the initial values</code></pre>
 </div>
 </div>
+<p>The fit found parameters that minimize the mismatch between model output and data. Let’s see how they compare to the true values:</p>
+<div id="f4c162f9" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>true_pars <span class="op">=</span> {<span class="st">'beta_m2f'</span>: true_beta, <span class="st">'eff_condom'</span>: true_condom}</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> par, true_val <span class="kw">in</span> true_pars.items():</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>par<span class="sc">}</span><span class="ss">: true=</span><span class="sc">{</span>true_val<span class="sc">:.3f}</span><span class="ss">, calibrated=</span><span class="sc">{</span>fit<span class="sc">.</span>pars[par]<span class="sc">:.3f}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Initializing sim with 500 agents
-  Running 2010 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running 2011 (12/241) (0.13 s)  •——————————————————— 5%
-  Running 2012 (24/241) (0.24 s)  ••—————————————————— 10%
-  Running 2013 (36/241) (0.36 s)  •••————————————————— 15%
-  Running 2014 (48/241) (0.48 s)  ••••———————————————— 20%
-  Running 2015 (60/241) (0.60 s)  •••••——————————————— 25%
-  Running 2016 (72/241) (0.71 s)  ••••••—————————————— 30%
-  Running 2017 (84/241) (0.83 s)  •••••••————————————— 35%
-  Running 2018 (96/241) (0.94 s)  ••••••••———————————— 40%
-  Running 2019 (108/241) (1.06 s)  •••••••••——————————— 45%
-  Running 2020 (120/241) (1.18 s)  ••••••••••—————————— 50%
-  Running 2021 (132/241) (1.29 s)  •••••••••••————————— 55%
-  Running 2022 (144/241) (1.41 s)  ••••••••••••———————— 60%
-  Running 2023 (156/241) (1.54 s)  •••••••••••••——————— 65%
-  Running 2024 (168/241) (1.65 s)  ••••••••••••••—————— 70%
-  Running 2025 (180/241) (1.76 s)  •••••••••••••••————— 75%
-  Running 2026 (192/241) (1.88 s)  ••••••••••••••••———— 80%
-  Running 2027 (204/241) (2.00 s)  •••••••••••••••••——— 85%
-  Running 2028 (216/241) (2.11 s)  ••••••••••••••••••—— 90%
-  Running 2029 (228/241) (2.23 s)  •••••••••••••••••••— 95%</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-green-fg">[I 2026-09-29 21:28:36,884]</span> Trial 0 finished with value: 23.283741968365746 and parameters: {'ng.beta_m2f': 0.03509202211362012, 'ng.eff_condom': 0.4082852848639431, 'rand_seed': 492893}. Best is trial 0 with value: 23.283741968365746.
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Running 2030 (240/241) (2.34 s)  •••••••••••••••••••• 100%
-
-Initializing sim with 500 agents
-  Running 2010 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running 2011 (12/241) (0.13 s)  •——————————————————— 5%
-  Running 2012 (24/241) (0.26 s)  ••—————————————————— 10%
-  Running 2013 (36/241) (0.38 s)  •••————————————————— 15%
-  Running 2014 (48/241) (0.49 s)  ••••———————————————— 20%
-  Running 2015 (60/241) (0.61 s)  •••••——————————————— 25%
-  Running 2016 (72/241) (0.73 s)  ••••••—————————————— 30%
-  Running 2017 (84/241) (0.84 s)  •••••••————————————— 35%
-  Running 2018 (96/241) (0.97 s)  ••••••••———————————— 40%
-  Running 2019 (108/241) (1.09 s)  •••••••••——————————— 45%
-  Running 2020 (120/241) (1.20 s)  ••••••••••—————————— 50%
-  Running 2021 (132/241) (1.31 s)  •••••••••••————————— 55%
-  Running 2022 (144/241) (1.44 s)  ••••••••••••———————— 60%
-  Running 2023 (156/241) (1.56 s)  •••••••••••••——————— 65%
-  Running 2024 (168/241) (1.69 s)  ••••••••••••••—————— 70%
-  Running 2025 (180/241) (1.80 s)  •••••••••••••••————— 75%
-  Running 2026 (192/241) (1.92 s)  ••••••••••••••••———— 80%
-  Running 2027 (204/241) (2.03 s)  •••••••••••••••••——— 85%
-  Running 2028 (216/241) (2.15 s)  ••••••••••••••••••—— 90%
-  Running 2029 (228/241) (2.25 s)  •••••••••••••••••••— 95%
-  Running 2030 (240/241) (2.35 s)  •••••••••••••••••••• 100%
-</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-green-fg">[I 2026-09-29 21:28:39,605]</span> Trial 1 finished with value: 22.978598731256028 and parameters: {'ng.beta_m2f': 0.043778047927004515, 'ng.eff_condom': 0.503845395829905, 'rand_seed': 517047}. Best is trial 1 with value: 22.978598731256028.
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Initializing sim with 500 agents
-  Running 2010 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running 2011 (12/241) (0.12 s)  •——————————————————— 5%
-  Running 2012 (24/241) (0.24 s)  ••—————————————————— 10%
-  Running 2013 (36/241) (0.35 s)  •••————————————————— 15%
-  Running 2014 (48/241) (0.45 s)  ••••———————————————— 20%
-  Running 2015 (60/241) (0.55 s)  •••••——————————————— 25%
-  Running 2016 (72/241) (0.66 s)  ••••••—————————————— 30%
-  Running 2017 (84/241) (0.77 s)  •••••••————————————— 35%
-  Running 2018 (96/241) (0.88 s)  ••••••••———————————— 40%
-  Running 2019 (108/241) (0.98 s)  •••••••••——————————— 45%
-  Running 2020 (120/241) (1.08 s)  ••••••••••—————————— 50%
-  Running 2021 (132/241) (1.18 s)  •••••••••••————————— 55%
-  Running 2022 (144/241) (1.27 s)  ••••••••••••———————— 60%
-  Running 2023 (156/241) (1.37 s)  •••••••••••••——————— 65%
-  Running 2024 (168/241) (1.47 s)  ••••••••••••••—————— 70%
-  Running 2025 (180/241) (1.57 s)  •••••••••••••••————— 75%
-  Running 2026 (192/241) (1.68 s)  ••••••••••••••••———— 80%
-  Running 2027 (204/241) (1.79 s)  •••••••••••••••••——— 85%
-  Running 2028 (216/241) (1.91 s)  ••••••••••••••••••—— 90%
-  Running 2029 (228/241) (2.02 s)  •••••••••••••••••••— 95%</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-green-fg">[I 2026-09-29 21:28:42,096]</span> Trial 2 finished with value: 23.36051835240466 and parameters: {'ng.beta_m2f': 0.1093254487850639, 'ng.eff_condom': 0.5396285810352578, 'rand_seed': 887405}. Best is trial 1 with value: 22.978598731256028.
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Running 2030 (240/241) (2.13 s)  •••••••••••••••••••• 100%
-
-Initializing sim with 500 agents
-  Running 2010 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running 2011 (12/241) (0.13 s)  •——————————————————— 5%
-  Running 2012 (24/241) (0.25 s)  ••—————————————————— 10%
-  Running 2013 (36/241) (0.36 s)  •••————————————————— 15%
-  Running 2014 (48/241) (0.47 s)  ••••———————————————— 20%
-  Running 2015 (60/241) (0.58 s)  •••••——————————————— 25%
-  Running 2016 (72/241) (0.69 s)  ••••••—————————————— 30%
-  Running 2017 (84/241) (0.80 s)  •••••••————————————— 35%
-  Running 2018 (96/241) (0.92 s)  ••••••••———————————— 40%
-  Running 2019 (108/241) (1.04 s)  •••••••••——————————— 45%
-  Running 2020 (120/241) (1.16 s)  ••••••••••—————————— 50%
-  Running 2021 (132/241) (1.27 s)  •••••••••••————————— 55%
-  Running 2022 (144/241) (1.39 s)  ••••••••••••———————— 60%
-  Running 2023 (156/241) (1.51 s)  •••••••••••••——————— 65%
-  Running 2024 (168/241) (1.63 s)  ••••••••••••••—————— 70%
-  Running 2025 (180/241) (1.74 s)  •••••••••••••••————— 75%
-  Running 2026 (192/241) (1.85 s)  ••••••••••••••••———— 80%
-  Running 2027 (204/241) (1.97 s)  •••••••••••••••••——— 85%
-  Running 2028 (216/241) (2.09 s)  ••••••••••••••••••—— 90%
-  Running 2029 (228/241) (2.20 s)  •••••••••••••••••••— 95%</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-green-fg">[I 2026-09-29 21:28:44,769]</span> Trial 3 finished with value: 23.035033184818275 and parameters: {'ng.beta_m2f': 0.04957545199415585, 'ng.eff_condom': 0.3888078587635723, 'rand_seed': 524621}. Best is trial 1 with value: 22.978598731256028.
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Running 2030 (240/241) (2.31 s)  •••••••••••••••••••• 100%
-
-Initializing sim with 500 agents
-  Running 2010 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running 2011 (12/241) (0.13 s)  •——————————————————— 5%
-  Running 2012 (24/241) (0.24 s)  ••—————————————————— 10%
-  Running 2013 (36/241) (0.35 s)  •••————————————————— 15%
-  Running 2014 (48/241) (0.45 s)  ••••———————————————— 20%
-  Running 2015 (60/241) (0.57 s)  •••••——————————————— 25%
-  Running 2016 (72/241) (0.68 s)  ••••••—————————————— 30%
-  Running 2017 (84/241) (0.78 s)  •••••••————————————— 35%
-  Running 2018 (96/241) (0.90 s)  ••••••••———————————— 40%
-  Running 2019 (108/241) (1.02 s)  •••••••••——————————— 45%
-  Running 2020 (120/241) (1.13 s)  ••••••••••—————————— 50%
-  Running 2021 (132/241) (1.24 s)  •••••••••••————————— 55%
-  Running 2022 (144/241) (1.36 s)  ••••••••••••———————— 60%
-  Running 2023 (156/241) (1.48 s)  •••••••••••••——————— 65%
-  Running 2024 (168/241) (1.60 s)  ••••••••••••••—————— 70%
-  Running 2025 (180/241) (1.72 s)  •••••••••••••••————— 75%
-  Running 2026 (192/241) (1.83 s)  ••••••••••••••••———— 80%
-  Running 2027 (204/241) (1.93 s)  •••••••••••••••••——— 85%
-  Running 2028 (216/241) (2.04 s)  ••••••••••••••••••—— 90%
-  Running 2029 (228/241) (2.14 s)  •••••••••••••••••••— 95%</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-green-fg">[I 2026-09-29 21:28:47,389]</span> Trial 4 finished with value: 22.864997793633343 and parameters: {'ng.beta_m2f': 0.04816786418485125, 'ng.eff_condom': 0.4038018165742033, 'rand_seed': 480464}. Best is trial 4 with value: 22.864997793633343.
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Running 2030 (240/241) (2.25 s)  •••••••••••••••••••• 100%
-
-Initializing sim with 500 agents
-  Running 2010 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running 2011 (12/241) (0.13 s)  •——————————————————— 5%
-  Running 2012 (24/241) (0.25 s)  ••—————————————————— 10%
-  Running 2013 (36/241) (0.37 s)  •••————————————————— 15%
-  Running 2014 (48/241) (0.47 s)  ••••———————————————— 20%
-  Running 2015 (60/241) (0.58 s)  •••••——————————————— 25%
-  Running 2016 (72/241) (0.70 s)  ••••••—————————————— 30%
-  Running 2017 (84/241) (0.81 s)  •••••••————————————— 35%
-  Running 2018 (96/241) (0.92 s)  ••••••••———————————— 40%
-  Running 2019 (108/241) (1.03 s)  •••••••••——————————— 45%
-  Running 2020 (120/241) (1.14 s)  ••••••••••—————————— 50%
-  Running 2021 (132/241) (1.25 s)  •••••••••••————————— 55%
-  Running 2022 (144/241) (1.36 s)  ••••••••••••———————— 60%
-  Running 2023 (156/241) (1.48 s)  •••••••••••••——————— 65%
-  Running 2024 (168/241) (1.59 s)  ••••••••••••••—————— 70%
-  Running 2025 (180/241) (1.71 s)  •••••••••••••••————— 75%
-  Running 2026 (192/241) (1.83 s)  ••••••••••••••••———— 80%
-  Running 2027 (204/241) (1.95 s)  •••••••••••••••••——— 85%
-  Running 2028 (216/241) (2.07 s)  ••••••••••••••••••—— 90%
-  Running 2029 (228/241) (2.19 s)  •••••••••••••••••••— 95%</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-green-fg">[I 2026-09-29 21:28:50,205]</span> Trial 5 finished with value: 23.096509853632817 and parameters: {'ng.beta_m2f': 0.08527783533028092, 'ng.eff_condom': 0.38586947342488687, 'rand_seed': 449666}. Best is trial 4 with value: 22.864997793633343.
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Running 2030 (240/241) (2.31 s)  •••••••••••••••••••• 100%
-
-Initializing sim with 500 agents
-  Running 2010 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running 2011 (12/241) (0.12 s)  •——————————————————— 5%
-  Running 2012 (24/241) (0.23 s)  ••—————————————————— 10%
-  Running 2013 (36/241) (0.35 s)  •••————————————————— 15%
-  Running 2014 (48/241) (0.47 s)  ••••———————————————— 20%
-  Running 2015 (60/241) (0.58 s)  •••••——————————————— 25%
-  Running 2016 (72/241) (0.69 s)  ••••••—————————————— 30%
-  Running 2017 (84/241) (0.81 s)  •••••••————————————— 35%
-  Running 2018 (96/241) (0.91 s)  ••••••••———————————— 40%
-  Running 2019 (108/241) (1.02 s)  •••••••••——————————— 45%
-  Running 2020 (120/241) (1.13 s)  ••••••••••—————————— 50%
-  Running 2021 (132/241) (1.24 s)  •••••••••••————————— 55%
-  Running 2022 (144/241) (1.34 s)  ••••••••••••———————— 60%
-  Running 2023 (156/241) (1.45 s)  •••••••••••••——————— 65%
-  Running 2024 (168/241) (1.56 s)  ••••••••••••••—————— 70%
-  Running 2025 (180/241) (1.68 s)  •••••••••••••••————— 75%
-  Running 2026 (192/241) (1.80 s)  ••••••••••••••••———— 80%
-  Running 2027 (204/241) (1.92 s)  •••••••••••••••••——— 85%
-  Running 2028 (216/241) (2.03 s)  ••••••••••••••••••—— 90%</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-green-fg">[I 2026-09-29 21:28:52,813]</span> Trial 6 finished with value: 23.293996163986755 and parameters: {'ng.beta_m2f': 0.10231990323862268, 'ng.eff_condom': 0.8714564477446809, 'rand_seed': 852258}. Best is trial 4 with value: 22.864997793633343.
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Running 2029 (228/241) (2.14 s)  •••••••••••••••••••— 95%
-  Running 2030 (240/241) (2.24 s)  •••••••••••••••••••• 100%
-
-Initializing sim with 500 agents
-  Running 2010 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running 2011 (12/241) (0.15 s)  •——————————————————— 5%
-  Running 2012 (24/241) (0.30 s)  ••—————————————————— 10%
-  Running 2013 (36/241) (0.44 s)  •••————————————————— 15%
-  Running 2014 (48/241) (0.57 s)  ••••———————————————— 20%
-  Running 2015 (60/241) (0.68 s)  •••••——————————————— 25%
-  Running 2016 (72/241) (0.79 s)  ••••••—————————————— 30%
-  Running 2017 (84/241) (0.90 s)  •••••••————————————— 35%
-  Running 2018 (96/241) (1.01 s)  ••••••••———————————— 40%
-  Running 2019 (108/241) (1.10 s)  •••••••••——————————— 45%
-  Running 2020 (120/241) (1.21 s)  ••••••••••—————————— 50%
-  Running 2021 (132/241) (1.32 s)  •••••••••••————————— 55%
-  Running 2022 (144/241) (1.43 s)  ••••••••••••———————— 60%
-  Running 2023 (156/241) (1.53 s)  •••••••••••••——————— 65%
-  Running 2024 (168/241) (1.64 s)  ••••••••••••••—————— 70%
-  Running 2025 (180/241) (1.74 s)  •••••••••••••••————— 75%
-  Running 2026 (192/241) (1.84 s)  ••••••••••••••••———— 80%
-  Running 2027 (204/241) (1.94 s)  •••••••••••••••••——— 85%
-  Running 2028 (216/241) (2.04 s)  ••••••••••••••••••—— 90%
-  Running 2029 (228/241) (2.16 s)  •••••••••••••••••••— 95%</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-green-fg">[I 2026-09-29 21:28:55,445]</span> Trial 7 finished with value: 18.89763385528893 and parameters: {'ng.beta_m2f': 0.1441081723993576, 'ng.eff_condom': 0.5565293098381344, 'rand_seed': 429675}. Best is trial 7 with value: 18.89763385528893.
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Running 2030 (240/241) (2.26 s)  •••••••••••••••••••• 100%
-
-Initializing sim with 500 agents
-  Running 2010 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running 2011 (12/241) (0.14 s)  •——————————————————— 5%
-  Running 2012 (24/241) (0.26 s)  ••—————————————————— 10%
-  Running 2013 (36/241) (0.38 s)  •••————————————————— 15%
-  Running 2014 (48/241) (0.50 s)  ••••———————————————— 20%
-  Running 2015 (60/241) (0.62 s)  •••••——————————————— 25%
-  Running 2016 (72/241) (0.74 s)  ••••••—————————————— 30%
-  Running 2017 (84/241) (0.85 s)  •••••••————————————— 35%
-  Running 2018 (96/241) (0.97 s)  ••••••••———————————— 40%
-  Running 2019 (108/241) (1.08 s)  •••••••••——————————— 45%
-  Running 2020 (120/241) (1.20 s)  ••••••••••—————————— 50%
-  Running 2021 (132/241) (1.31 s)  •••••••••••————————— 55%
-  Running 2022 (144/241) (1.43 s)  ••••••••••••———————— 60%
-  Running 2023 (156/241) (1.54 s)  •••••••••••••——————— 65%
-  Running 2024 (168/241) (1.65 s)  ••••••••••••••—————— 70%
-  Running 2025 (180/241) (1.76 s)  •••••••••••••••————— 75%
-  Running 2026 (192/241) (1.88 s)  ••••••••••••••••———— 80%
-  Running 2027 (204/241) (2.00 s)  •••••••••••••••••——— 85%
-  Running 2028 (216/241) (2.11 s)  ••••••••••••••••••—— 90%
-  Running 2029 (228/241) (2.22 s)  •••••••••••••••••••— 95%</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-green-fg">[I 2026-09-29 21:28:58,147]</span> Trial 8 finished with value: 22.20100389655137 and parameters: {'ng.beta_m2f': 0.05841539394684729, 'ng.eff_condom': 0.525611592561658, 'rand_seed': 940616}. Best is trial 7 with value: 18.89763385528893.
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Running 2030 (240/241) (2.33 s)  •••••••••••••••••••• 100%
-
-Initializing sim with 500 agents
-  Running 2010 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running 2011 (12/241) (0.12 s)  •——————————————————— 5%
-  Running 2012 (24/241) (0.24 s)  ••—————————————————— 10%
-  Running 2013 (36/241) (0.35 s)  •••————————————————— 15%
-  Running 2014 (48/241) (0.47 s)  ••••———————————————— 20%
-  Running 2015 (60/241) (0.59 s)  •••••——————————————— 25%
-  Running 2016 (72/241) (0.70 s)  ••••••—————————————— 30%
-  Running 2017 (84/241) (0.80 s)  •••••••————————————— 35%
-  Running 2018 (96/241) (0.92 s)  ••••••••———————————— 40%
-  Running 2019 (108/241) (1.04 s)  •••••••••——————————— 45%
-  Running 2020 (120/241) (1.16 s)  ••••••••••—————————— 50%
-  Running 2021 (132/241) (1.27 s)  •••••••••••————————— 55%
-  Running 2022 (144/241) (1.38 s)  ••••••••••••———————— 60%
-  Running 2023 (156/241) (1.51 s)  •••••••••••••——————— 65%
-  Running 2024 (168/241) (1.64 s)  ••••••••••••••—————— 70%
-  Running 2025 (180/241) (1.76 s)  •••••••••••••••————— 75%
-  Running 2026 (192/241) (1.88 s)  ••••••••••••••••———— 80%
-  Running 2027 (204/241) (1.98 s)  •••••••••••••••••——— 85%
-  Running 2028 (216/241) (2.08 s)  ••••••••••••••••••—— 90%</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-green-fg">[I 2026-09-29 21:29:00,822]</span> Trial 9 finished with value: 23.37126591810238 and parameters: {'ng.beta_m2f': 0.08922439064430773, 'ng.eff_condom': 0.7405101597961161, 'rand_seed': 244683}. Best is trial 7 with value: 18.89763385528893.
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Running 2029 (228/241) (2.19 s)  •••••••••••••••••••— 95%
-  Running 2030 (240/241) (2.30 s)  •••••••••••••••••••• 100%
-
-Making results structure...
-Processed 10 trials; 0 failed
-Best pars: {'ng.beta_m2f': 0.1441081723993576, 'ng.eff_condom': 0.5565293098381344, 'rand_seed': 429675}
-Removed existing calibration file /tmp/tmpmpur8xlj/starsim_calibration.db
-Best parameters: {'ng.beta_m2f': 0.1441081723993576, 'ng.eff_condom': 0.5565293098381344, 'rand_seed': 429675}</code></pre>
-</div>
-</div>
-<p>The calibration found parameters that minimize the mismatch between model output and data. Let’s see how they compare to the true values:</p>
-<div id="c5f64db9" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>true_pars <span class="op">=</span> {<span class="st">'ng.beta_m2f'</span>: true_beta, <span class="st">'ng.eff_condom'</span>: true_condom}</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> par, true_val <span class="kw">in</span> true_pars.items():</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    best_val <span class="op">=</span> calib.best_pars[par]</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>par<span class="sc">}</span><span class="ss">: true=</span><span class="sc">{</span>true_val<span class="sc">:.3f}</span><span class="ss">, calibrated=</span><span class="sc">{</span>best_val<span class="sc">:.3f}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>ng.beta_m2f: true=0.080, calibrated=0.144
-ng.eff_condom: true=0.600, calibrated=0.557</code></pre>
+<pre><code>beta_m2f: true=0.120, calibrated=0.044
+eff_condom: true=0.600, calibrated=0.702</code></pre>
 </div>
 </div>
 </section>
 <section id="visualizing-the-calibration" class="level2">
 <h2 class="anchored" data-anchor-id="visualizing-the-calibration">Visualizing the calibration</h2>
-<p>STIsim inherits several diagnostic tools from Starsim for inspecting calibration results:</p>
-<ul>
-<li><code>check_fit()</code> runs sims with the guess parameters and the best-fit parameters side by side, comparing GOF scores</li>
-<li><code>plot_final()</code> runs the best-fit parameters and plots the resulting sim</li>
-<li><code>plot_optuna()</code> shows Optuna diagnostic plots (optimization history, parameter importance, etc.)</li>
-</ul>
-<p><strong>Note</strong>: <code>plot_param_importances</code> requires <code>scikit-learn</code> (<code>pip install scikit-learn</code>). If it’s not installed, the plot will be skipped with a warning.</p>
-<div id="f599ab50" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare GOF scores: guess parameters vs best-fit parameters</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>calib.check_fit(do_plot<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>fit.summarize()</code> gives the goodness of fit before and after, and the estimates; <code>fit.plot()</code> plots each result that has data, with the initial and the best-fit values.</p>
+<div id="e13fd642" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fit.summarize()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-cyan-fg">
-
-Checking fit...</span>
-
-Initializing sim with 500 agents
-
-Initializing sim with 500 agents
-
-  Running "Sim 0": 2010 ( 0/241) (0.00 s)  ———————————————————— 0%
-
-
-  Running "Sim 0": 2011 (12/241) (0.15 s)  •——————————————————— 5%
-
-
-  Running "Sim 0": 2012 (24/241) (0.29 s)  ••—————————————————— 10%
-
-
-  Running "Sim 0": 2010 ( 0/241) (0.00 s)  ———————————————————— 0%
-
-
-  Running "Sim 0": 2013 (36/241) (0.41 s)  •••————————————————— 15%
-
-
-  Running "Sim 0": 2011 (12/241) (0.15 s)  •——————————————————— 5%
-
-
-  Running "Sim 0": 2014 (48/241) (0.53 s)  ••••———————————————— 20%
-
-
-  Running "Sim 0": 2012 (24/241) (0.28 s)  ••—————————————————— 10%
-
-
-  Running "Sim 0": 2015 (60/241) (0.65 s)  •••••——————————————— 25%
-
-
-  Running "Sim 0": 2013 (36/241) (0.40 s)  •••————————————————— 15%
-
-
-  Running "Sim 0": 2016 (72/241) (0.74 s)  ••••••—————————————— 30%
-
-
-  Running "Sim 0": 2014 (48/241) (0.51 s)  ••••———————————————— 20%
-
-
-  Running "Sim 0": 2017 (84/241) (0.86 s)  •••••••————————————— 35%
-
-
-  Running "Sim 0": 2015 (60/241) (0.62 s)  •••••——————————————— 25%
-
-
-  Running "Sim 0": 2018 (96/241) (0.97 s)  ••••••••———————————— 40%
-
-
-  Running "Sim 0": 2016 (72/241) (0.72 s)  ••••••—————————————— 30%
-
-
-  Running "Sim 0": 2019 (108/241) (1.08 s)  •••••••••——————————— 45%
-
-
-  Running "Sim 0": 2017 (84/241) (0.85 s)  •••••••————————————— 35%
-
-
-  Running "Sim 0": 2020 (120/241) (1.20 s)  ••••••••••—————————— 50%
-
-
-  Running "Sim 0": 2018 (96/241) (0.96 s)  ••••••••———————————— 40%
-
-
-  Running "Sim 0": 2021 (132/241) (1.33 s)  •••••••••••————————— 55%
-
-
-  Running "Sim 0": 2019 (108/241) (1.07 s)  •••••••••——————————— 45%
-
-
-  Running "Sim 0": 2022 (144/241) (1.45 s)  ••••••••••••———————— 60%
-
-
-  Running "Sim 0": 2020 (120/241) (1.19 s)  ••••••••••—————————— 50%
-
-
-  Running "Sim 0": 2023 (156/241) (1.56 s)  •••••••••••••——————— 65%
-
-
-  Running "Sim 0": 2021 (132/241) (1.31 s)  •••••••••••————————— 55%
-
-
-  Running "Sim 0": 2024 (168/241) (1.68 s)  ••••••••••••••—————— 70%
-
-
-  Running "Sim 0": 2022 (144/241) (1.43 s)  ••••••••••••———————— 60%
-
-
-  Running "Sim 0": 2025 (180/241) (1.80 s)  •••••••••••••••————— 75%
-
-
-  Running "Sim 0": 2023 (156/241) (1.56 s)  •••••••••••••——————— 65%
-
-
-  Running "Sim 0": 2026 (192/241) (1.91 s)  ••••••••••••••••———— 80%
-
-
-  Running "Sim 0": 2024 (168/241) (1.67 s)  ••••••••••••••—————— 70%
-
-
-  Running "Sim 0": 2027 (204/241) (2.02 s)  •••••••••••••••••——— 85%
-
-
-  Running "Sim 0": 2025 (180/241) (1.78 s)  •••••••••••••••————— 75%
-
-
-  Running "Sim 0": 2028 (216/241) (2.13 s)  ••••••••••••••••••—— 90%
-
-
-  Running "Sim 0": 2026 (192/241) (1.89 s)  ••••••••••••••••———— 80%
-
-
-  Running "Sim 0": 2029 (228/241) (2.24 s)  •••••••••••••••••••— 95%
-
-
-  Running "Sim 0": 2027 (204/241) (2.00 s)  •••••••••••••••••——— 85%
-
-
-  Running "Sim 0": 2030 (240/241) (2.36 s)  •••••••••••••••••••• 100%
-
-
-
-
-  Running "Sim 0": 2028 (216/241) (2.11 s)  ••••••••••••••••••—— 90%
-
-
-  Running "Sim 0": 2029 (228/241) (2.23 s)  •••••••••••••••••••— 95%
-
-
-  Running "Sim 0": 2030 (240/241) (2.35 s)  •••••••••••••••••••• 100%
-
-
-
-
-Fit with original pars: 22.9580321225369
-
-Fit with best-fit pars: 22.383783852094602
-
-✓ Calibration improved fit 22.9580321225369 --&gt; 22.383783852094602
-</pre>
-</div>
+<pre><code>Fitted 2 parameter(s) by optuna, with 20 evaluations
+Loss of one run: 0.2895 before, 0.5206 after
+Not converged: the best of the 20 trials was trial 8, one of the first 10, which are random, so the search did not improve on them; try more trials (n_trials=)
+Data on ng.new_infections: each row is compared with the model from its time to the next row's (the first, with 2010-01-01 to 2011-01-01); data labeled by the end of each period (e.g. weeks ending on a date) should have one period subtracted from its times
+spread_lower and spread_upper: the range of the best 10% of the trials, an indication of the uncertainty only, not an interval</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="6">
-<pre><code>True</code></pre>
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">par</th>
+<th data-quarto-table-cell-role="th">initial</th>
+<th data-quarto-table-cell-role="th">best</th>
+<th data-quarto-table-cell-role="th">low</th>
+<th data-quarto-table-cell-role="th">high</th>
+<th data-quarto-table-cell-role="th">spread_lower</th>
+<th data-quarto-table-cell-role="th">spread_upper</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>beta_m2f</td>
+<td>0.08</td>
+<td>0.044382</td>
+<td>0.04</td>
+<td>0.2</td>
+<td>0.044382</td>
+<td>0.137667</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>eff_condom</td>
+<td>0.50</td>
+<td>0.702281</td>
+<td>0.30</td>
+<td>0.9</td>
+<td>0.500000</td>
+<td>0.711132</td>
+</tr>
+</tbody>
+</table>
+
 </div>
 </div>
-<div id="04f0db59" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the sim with best-fit parameters</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>calib.plot_final()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Initializing sim with 500 agents
-  Running 2010 ( 0/241) (0.00 s)  ———————————————————— 0%
-  Running 2011 (12/241) (0.13 s)  •——————————————————— 5%
-  Running 2012 (24/241) (0.25 s)  ••—————————————————— 10%
-  Running 2013 (36/241) (0.36 s)  •••————————————————— 15%
-  Running 2014 (48/241) (0.47 s)  ••••———————————————— 20%
-  Running 2015 (60/241) (0.57 s)  •••••——————————————— 25%
-  Running 2016 (72/241) (0.66 s)  ••••••—————————————— 30%
-  Running 2017 (84/241) (0.78 s)  •••••••————————————— 35%
-  Running 2018 (96/241) (0.88 s)  ••••••••———————————— 40%
-  Running 2019 (108/241) (0.99 s)  •••••••••——————————— 45%
-  Running 2020 (120/241) (1.10 s)  ••••••••••—————————— 50%
-  Running 2021 (132/241) (1.21 s)  •••••••••••————————— 55%
-  Running 2022 (144/241) (1.33 s)  ••••••••••••———————— 60%
-  Running 2023 (156/241) (1.43 s)  •••••••••••••——————— 65%
-  Running 2024 (168/241) (1.54 s)  ••••••••••••••—————— 70%
-  Running 2025 (180/241) (1.64 s)  •••••••••••••••————— 75%
-  Running 2026 (192/241) (1.75 s)  ••••••••••••••••———— 80%
-  Running 2027 (204/241) (1.85 s)  •••••••••••••••••——— 85%
-  Running 2028 (216/241) (1.96 s)  ••••••••••••••••••—— 90%
-  Running 2029 (228/241) (2.06 s)  •••••••••••••••••••— 95%
-  Running 2030 (240/241) (2.18 s)  •••••••••••••••••••• 100%
-</code></pre>
 </div>
+<div id="2c661e85" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fit.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tut_calibration_files/figure-html/cell-8-output-2.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="7">
-<div>
-<figure class="figure">
-<p><img src="tut_calibration_files/figure-html/cell-8-output-3.png" width="898" height="663" class="figure-img"></p>
+<p><img src="tut_calibration_files/figure-html/cell-8-output-1.png" width="662" height="470" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<div id="5c108acb" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Optuna diagnostics: optimization history and parameter importance</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>calib.plot_optuna([<span class="st">'plot_optimization_history'</span>, <span class="st">'plot_param_importances'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>fit.sim</code> is the calibrated sim, already run, so it can be plotted or analyzed as any other:</p>
+<div id="01fed4d5" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fit.sim.plot(<span class="st">'ng'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>/opt/hostedtoolcache/Python/3.13.15/x64/lib/python3.13/site-packages/starsim/calibration.py:447: ExperimentalWarning: optuna.visualization.matplotlib._optimization_history.plot_optimization_history is experimental (supported from v2.2.0). The interface can change in the future.
-  fig = getattr(vis, method)(self.study)
-/opt/hostedtoolcache/Python/3.13.15/x64/lib/python3.13/site-packages/starsim/calibration.py:447: ExperimentalWarning: optuna.visualization.matplotlib._param_importances.plot_param_importances is experimental (supported from v2.2.0). The interface can change in the future.
-  fig = getattr(vis, method)(self.study)</code></pre>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="8">
-<pre><code>[&lt;Axes: title={'center': 'Optimization History Plot'}, xlabel='Trial', ylabel='Objective Value'&gt;,
- &lt;Axes: title={'left': 'Hyperparameter Importances'}, xlabel='Hyperparameter Importance', ylabel='Hyperparameter'&gt;]</code></pre>
+<pre><code>/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/IPython/core/pylabtools.py:158: UserWarning: Tight layout not applied. tight_layout cannot make Axes height small enough to accommodate all Axes decorations.
+  fig.canvas.print_figure(bytes_io, **kw)</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tut_calibration_files/figure-html/cell-9-output-3.png" width="662" height="470" class="figure-img"></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="tut_calibration_files/figure-html/cell-9-output-4.png" width="672" height="455" class="figure-img"></p>
+<p><img src="tut_calibration_files/figure-html/cell-9-output-2.png" width="1147" height="755" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>With only 10 trials and 500 agents, recovery won’t be perfect. In practice, you’d use 1000-2000 trials with 5000-10000 agents.</p>
+<p>With only 20 trials and 2000 agents, recovery won’t be perfect. In practice, you’d use 1000-2000 trials with 5000-10000 agents (and <code>ss.fitting.method('optuna', workers=...)</code> to run the trials in parallel).</p>
 </section>
 <section id="extracting-calibrated-parameters" class="level2">
 <h2 class="anchored" data-anchor-id="extracting-calibrated-parameters">Extracting calibrated parameters</h2>
-<p>After calibration, use <code>get_pars()</code> to extract the top parameter sets as flat dicts ready to feed back into a sim:</p>
-<div id="56c90070" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get top 3 parameter sets (sorted by mismatch)</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>par_sets <span class="op">=</span> calib.get_pars(n<span class="op">=</span><span class="dv">3</span>)</span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, pars <span class="kw">in</span> <span class="bu">enumerate</span>(par_sets):</span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'Set </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>pars<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Set 0: {'ng.beta_m2f': 0.1441081723993576, 'ng.eff_condom': 0.5565293098381344}
-Set 1: {'ng.beta_m2f': 0.05841539394684729, 'ng.eff_condom': 0.525611592561658}
-Set 2: {'ng.beta_m2f': 0.04816786418485125, 'ng.eff_condom': 0.4038018165742033}</code></pre>
-</div>
-</div>
-<p>You can also access the full results DataFrame via <code>calib.df</code>, which includes all parameters plus the mismatch value for every trial.</p>
-</section>
-<section id="running-calibrated-sims-with-make_calib_sims" class="level2">
-<h2 class="anchored" data-anchor-id="running-calibrated-sims-with-make_calib_sims">Running calibrated sims with <code>make_calib_sims</code></h2>
-<p>The most common post-calibration task is running the top N parameter sets to generate results with uncertainty. <code>make_calib_sims()</code> handles this in one call:</p>
-<div id="884b06ea" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run top 3 parameter sets</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> sti.make_calib_sims(calib<span class="op">=</span>calib, n_parsets<span class="op">=</span><span class="dv">3</span>, verbose<span class="op">=-</span><span class="dv">1</span>)</span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Ran </span><span class="sc">{</span><span class="bu">len</span>(msim.sims)<span class="sc">}</span><span class="ss"> simulations'</span>)</span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Each sim has par_idx: </span><span class="sc">{</span>[s.par_idx <span class="cf">for</span> s <span class="kw">in</span> msim.sims]<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Initializing sim "Sim 1" with 500 agentsInitializing sim "Sim 0" with 500 agents
+<p>The best-fit values are <code>fit.pars</code>, ready to feed back into a sim (<code>sim.new(pars=fit.pars)</code>). Every trial is in <code>fit.to_df()</code>, with its score (<code>objective</code>), so the top parameter sets are:</p>
+<div id="669f9b47" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> fit.to_df()</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>top <span class="op">=</span> trials.nsmallest(<span class="dv">3</span>, <span class="st">'objective'</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>top</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div>
 
-Initializing sim "Sim 2" with 500 agents
-Ran 3 simulations
-Each sim has par_idx: [0, 1, 2]</code></pre>
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">beta_m2f</th>
+<th data-quarto-table-cell-role="th">eff_condom</th>
+<th data-quarto-table-cell-role="th">objective</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">5</th>
+<td>0.103483</td>
+<td>0.623290</td>
+<td>0.266110</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">0</th>
+<td>0.080000</td>
+<td>0.500000</td>
+<td>0.289499</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>0.107071</td>
+<td>0.711132</td>
+<td>0.311175</td>
+</tr>
+</tbody>
+</table>
+
 </div>
-</div>
-<p>You can also pass calibration parameters directly – useful when loading saved results:</p>
-<div id="7f5bd326" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># From a list of parameter dicts</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> sti.make_calib_sims(</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    calib_pars<span class="op">=</span>par_sets,</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    sim<span class="op">=</span>sti.Sim(diseases<span class="op">=</span>sti.Gonorrhea(), n_agents<span class="op">=</span><span class="dv">500</span>, start<span class="op">=</span><span class="dv">2010</span>, stop<span class="op">=</span><span class="dv">2030</span>, verbose<span class="op">=-</span><span class="dv">1</span>),</span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>    verbose<span class="op">=-</span><span class="dv">1</span>,</span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a><span class="co"># From a DataFrame (like calib.df)</span></span>
-<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> sti.make_calib_sims(</span>
-<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>    calib_pars<span class="op">=</span>calib.df,</span>
-<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>    sim<span class="op">=</span>sti.Sim(diseases<span class="op">=</span>sti.Gonorrhea(), n_agents<span class="op">=</span><span class="dv">500</span>, start<span class="op">=</span><span class="dv">2010</span>, stop<span class="op">=</span><span class="dv">2030</span>, verbose<span class="op">=-</span><span class="dv">1</span>),</span>
-<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>    n_parsets<span class="op">=</span><span class="dv">3</span>, verbose<span class="op">=-</span><span class="dv">1</span>,</span>
-<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Initializing sim "Sim 0" with 500 agents
-Initializing sim "Sim 1" with 500 agents
-Initializing sim "Sim 2" with 500 agents
-Initializing sim "Sim 0" with 500 agents
-Initializing sim "Sim 1" with 500 agents
-Initializing sim "Sim 2" with 500 agents</code></pre>
-</div>
-</div>
-<section id="filtering-with-check_fn" class="level3">
-<h3 class="anchored" data-anchor-id="filtering-with-check_fn">Filtering with <code>check_fn</code></h3>
-<p>Some parameter combinations may produce epidemiologically implausible results (e.g., disease die-out). Pass a <code>check_fn</code> to filter:</p>
-<div id="bfccc783" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> check_ng_alive(sim):</span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Reject sims where gonorrhea died out."""</span></span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">float</span>(sim.results.ng.new_infections[<span class="op">-</span><span class="dv">12</span>:].<span class="bu">sum</span>()) <span class="op">&gt;</span> <span class="dv">0</span></span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> sti.make_calib_sims(</span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>    calib<span class="op">=</span>calib, n_parsets<span class="op">=</span><span class="dv">3</span>,</span>
-<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>    check_fn<span class="op">=</span>check_ng_alive, verbose<span class="op">=-</span><span class="dv">1</span>,</span>
-<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Kept </span><span class="sc">{</span><span class="bu">len</span>(msim.sims)<span class="sc">}</span><span class="ss"> sims after filtering'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Initializing sim "Sim 0" with 500 agents
-Initializing sim "Sim 1" with 500 agents
-Initializing sim "Sim 2" with 500 agents
-Dropped 3/3 sims via check_fn
-Kept 0 sims after filtering</code></pre>
 </div>
 </div>
 </section>
+<section id="running-calibrated-sims" class="level2">
+<h2 class="anchored" data-anchor-id="running-calibrated-sims">Running calibrated sims</h2>
+<p>The most common post-calibration task is running the top N parameter sets to generate results with uncertainty. <a href="https://docs.starsim.org/api/run.html#starsim.run.parallel" title="0"><code>ss.parallel()</code></a> runs a sim with each set of values given as <code>pars=</code> (each set is a scenario of its own, labeled by its values):</p>
+<div id="16120614" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>par_sets <span class="op">=</span> top.drop(columns<span class="op">=</span><span class="st">'objective'</span>).to_dict(<span class="st">'records'</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.parallel(fit.sim, pars<span class="op">=</span>par_sets, verbose<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Ran </span><span class="sc">{</span><span class="bu">len</span>(msim.sims)<span class="sc">}</span><span class="ss"> simulations'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Ran 3 simulations</code></pre>
+</div>
+</div>
 <section id="multiple-seeds-per-parameter-set" class="level3">
 <h3 class="anchored" data-anchor-id="multiple-seeds-per-parameter-set">Multiple seeds per parameter set</h3>
-<p>For stochastic robustness, run each parameter set with multiple random seeds. When combined with <code>check_fn</code>, only the first surviving seed per parameter set is kept:</p>
-<div id="320ea041" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> sti.make_calib_sims(</span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>    calib<span class="op">=</span>calib, n_parsets<span class="op">=</span><span class="dv">3</span>,</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    seeds_per_par<span class="op">=</span><span class="dv">2</span>,</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>    check_fn<span class="op">=</span>check_ng_alive, verbose<span class="op">=-</span><span class="dv">1</span>,</span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Kept </span><span class="sc">{</span><span class="bu">len</span>(msim.sims)<span class="sc">}</span><span class="ss"> sims (1 per par set, best surviving seed)'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For stochastic robustness, run each parameter set with several random seeds, with <code>n_runs=</code>:</p>
+<div id="b298b490" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.parallel(fit.sim, pars<span class="op">=</span>par_sets, n_runs<span class="op">=</span><span class="dv">2</span>, verbose<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Ran </span><span class="sc">{</span><span class="bu">len</span>(msim.sims)<span class="sc">}</span><span class="ss"> simulations'</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>msim.plot(<span class="st">'ng_prevalence'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Initializing sim "Sim 0" with 500 agents
-Initializing sim "Sim 1" with 500 agents
-Initializing sim "Sim 2" with 500 agents
-Initializing sim "Sim 3" with 500 agents
-Initializing sim "Sim 4" with 500 agents
-Initializing sim "Sim 5" with 500 agents
-Dropped 6/6 sims via check_fn
-Kept 0 sims (1 per par set, best surviving seed)</code></pre>
+<pre><code>Ran 6 simulations</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="tut_calibration_files/figure-html/cell-12-output-2.png" width="758" height="566" class="figure-img"></p>
+</figure>
+</div>
 </div>
 </div>
 </section>
-</section>
-<section id="saving-and-loading" class="level2">
-<h2 class="anchored" data-anchor-id="saving-and-loading">Saving and loading</h2>
-<p>After calibration, use <code>calib.save()</code> to save the calibration object and parameter DataFrame. This handles shrinking (keeping only the top results to reduce file size) automatically:</p>
-<div id="466f39a7" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Save with shrinking (keeps top 10% by default)</span></span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>calib.save(<span class="st">'tutorial_output/my_calib.obj'</span>)</span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Load back and use</span></span>
-<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>loaded <span class="op">=</span> sc.load(<span class="st">'tutorial_output/my_calib.obj'</span>)</span>
-<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Loaded calibration with </span><span class="sc">{</span><span class="bu">len</span>(loaded.df)<span class="sc">}</span><span class="ss"> parameter sets'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="filtering-implausible-runs" class="level3">
+<h3 class="anchored" data-anchor-id="filtering-implausible-runs">Filtering implausible runs</h3>
+<p>Some parameter combinations may produce epidemiologically implausible results (e.g., disease die-out). Filter the runs afterwards:</p>
+<div id="11a26904" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> check_ng_alive(sim):</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Reject sims where gonorrhea died out."""</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">float</span>(sim.results.ng.new_infections[<span class="op">-</span><span class="dv">12</span>:].<span class="bu">sum</span>()) <span class="op">&gt;</span> <span class="dv">0</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>kept <span class="op">=</span> [s <span class="cf">for</span> s <span class="kw">in</span> msim.sims <span class="cf">if</span> check_ng_alive(s)]</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Kept </span><span class="sc">{</span><span class="bu">len</span>(kept)<span class="sc">}</span><span class="ss"> of </span><span class="sc">{</span><span class="bu">len</span>(msim.sims)<span class="sc">}</span><span class="ss"> sims after filtering'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Saved calibration to tutorial_output/my_calib.obj
-Saved parameters to tutorial_output/my_calib_pars.df
-Loaded calibration with 10 parameter sets</code></pre>
+<pre><code>Kept 2 of 6 sims after filtering</code></pre>
 </div>
 </div>
+<p>Or reject them during the calibration itself, with a goodness of fit of your own that scores them as infinitely bad and the rest as the default does:</p>
+<div id="4cb422d6" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gof(sim):</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ss.fitting.mismatch(sim) <span class="cf">if</span> check_ng_alive(sim) <span class="cf">else</span> np.inf</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>and <code>sim.fit(gof=gof)</code>.</p>
+</section>
+</section>
+<section id="saving-and-resuming" class="level2">
+<h2 class="anchored" data-anchor-id="saving-and-resuming">Saving and resuming</h2>
+<p>Give <code>storage=</code> to the method to keep the trials in a file: calling the fit again with the same storage resumes it, e.g.&nbsp;after a crash, running only the trials still to do. The fit itself can be saved as any object:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sim.fit(method<span class="op">=</span>ss.fitting.method(<span class="st">'optuna'</span>, n_trials<span class="op">=</span><span class="dv">2000</span>, workers<span class="op">=</span><span class="dv">8</span>, storage<span class="op">=</span><span class="st">'results/fit.log'</span>))</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>sc.save(<span class="st">'results/fit.obj'</span>, fit)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>fit.to_df().to_csv(<span class="st">'results/trials.csv'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="fitting-to-any-target-if-you-can-measure-it-you-can-fit-to-it" class="level2">
 <h2 class="anchored" data-anchor-id="fitting-to-any-target-if-you-can-measure-it-you-can-fit-to-it">Fitting to any target: if you can measure it, you can fit to it</h2>
-<p>The key idea behind STIsim’s calibration is simple: <strong>any result that appears in <code>sim.to_df()</code> can be a calibration target</strong>. You just need to include a column with the same name in your data file.</p>
-<p>Built-in disease results (prevalence, incidence, etc.) are always available. But what if you need something custom – say, HIV-syphilis coinfection prevalence among adolescent girls? Any module (analyzers, interventions, connectors, etc.) can define custom results using <code>define_results</code> – see <a href="../tutorials/tut_results.html#custom-results">Custom results</a> for the full explanation. Add the result to your sim, add a matching column to your data, and the calibration fits to it automatically.</p>
+<p>Any result of the sim can be a calibration target: you just need to include a column with the same name in your data.</p>
+<p>Built-in disease results (prevalence, incidence, etc.) are always available. But what if you need something custom – say, HIV-syphilis coinfection prevalence among adolescent girls? Any module (analyzers, interventions, connectors, etc.) can define custom results using <code>define_results</code> – see <a href="../tutorials/tut_results.html#custom-results">Custom results</a> for the full explanation. Add the result to your sim, add a matching column to your data, and the fit uses it.</p>
 <p>Here’s an example using an analyzer:</p>
-<div id="235796f5" class="cell" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> CoinfectionPrev(ss.Analyzer):</span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Measure HIV-syphilis coinfection prevalence among 15-24 year old females."""</span></span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> init_pre(<span class="va">self</span>, sim):</span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().init_pre(sim)</span>
-<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.define_results(</span>
-<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>            ss.Result(<span class="st">'coinf_prev_f_15_24'</span>, dtype<span class="op">=</span><span class="bu">float</span>, scale<span class="op">=</span><span class="va">False</span>, label<span class="op">=</span><span class="st">'Coinfection prev (F 15-24)'</span>),</span>
-<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> step(<span class="va">self</span>):</span>
-<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>        ppl <span class="op">=</span> <span class="va">self</span>.sim.people                                                    <span class="co"># Get the people object</span></span>
-<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>        target <span class="op">=</span> ppl.female <span class="op">&amp;</span> (ppl.age <span class="op">&gt;=</span> <span class="dv">15</span>) <span class="op">&amp;</span> (ppl.age <span class="op">&lt;</span> <span class="dv">25</span>)                  <span class="co"># Boolean mask: alive females aged 15-24</span></span>
-<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>        n_target <span class="op">=</span> target.count()                                                <span class="co"># Count how many match</span></span>
-<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> n_target <span class="op">&gt;</span> <span class="dv">0</span>:</span>
-<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a>            hiv <span class="op">=</span> <span class="va">self</span>.sim.diseases.hiv.infected                                 <span class="co"># Boolean: who has HIV</span></span>
-<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a>            syph <span class="op">=</span> <span class="va">self</span>.sim.diseases.syph.infected                               <span class="co"># Boolean: who has syphilis</span></span>
-<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a>            has_both <span class="op">=</span> hiv <span class="op">&amp;</span> syph <span class="op">&amp;</span> target                                       <span class="co"># Intersection: coinfected in target group</span></span>
-<span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.results[<span class="st">'coinf_prev_f_15_24'</span>][<span class="va">self</span>.ti] <span class="op">=</span> has_both.count() <span class="op">/</span> n_target  <span class="co"># Store as prevalence</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cb847119" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> CoinfectionPrev(ss.Analyzer):</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Measure HIV-syphilis coinfection prevalence among 15-24 year old females."""</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> init_pre(<span class="va">self</span>, sim):</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().init_pre(sim)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.define_results(</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>            ss.Result(<span class="st">'coinf_prev_f_15_24'</span>, dtype<span class="op">=</span><span class="bu">float</span>, scale<span class="op">=</span><span class="va">False</span>, label<span class="op">=</span><span class="st">'Coinfection prev (F 15-24)'</span>),</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> step(<span class="va">self</span>):</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>        ppl <span class="op">=</span> <span class="va">self</span>.sim.people                                                    <span class="co"># Get the people object</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>        target <span class="op">=</span> ppl.female <span class="op">&amp;</span> (ppl.age <span class="op">&gt;=</span> <span class="dv">15</span>) <span class="op">&amp;</span> (ppl.age <span class="op">&lt;</span> <span class="dv">25</span>)                  <span class="co"># Boolean mask: alive females aged 15-24</span></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>        n_target <span class="op">=</span> target.<span class="bu">sum</span>()                                                <span class="co"># Count how many match</span></span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> n_target <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>            hiv <span class="op">=</span> <span class="va">self</span>.sim.diseases.hiv.infected                                 <span class="co"># Boolean: who has HIV</span></span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>            syph <span class="op">=</span> <span class="va">self</span>.sim.diseases.syph.infected                               <span class="co"># Boolean: who has syphilis</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>            has_both <span class="op">=</span> hiv <span class="op">&amp;</span> syph <span class="op">&amp;</span> target                                       <span class="co"># Intersection: coinfected in target group</span></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.results[<span class="st">'coinf_prev_f_15_24'</span>][<span class="va">self</span>.ti] <span class="op">=</span> has_both.<span class="bu">sum</span>() <span class="op">/</span> n_target  <span class="co"># Store as prevalence</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Now include this analyzer when creating your sim, and add the corresponding column to your data file:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Add the analyzer to your sim</span></span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(</span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span>[sti.HIV(), sti.Syphilis()],</span>
-<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>    n_agents<span class="op">=</span><span class="dv">500</span>, start<span class="op">=</span><span class="dv">2010</span>, stop<span class="op">=</span><span class="dv">2030</span>, verbose<span class="op">=-</span><span class="dv">1</span>,</span>
-<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>    analyzers<span class="op">=</span>[CoinfectionPrev()],</span>
-<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Your data CSV just needs a matching column:</span></span>
-<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
-<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a><span class="co"># time, hiv.prevalence, syph.symptomatic_prevalence, coinfectionprev.coinf_prev_f_15_24</span></span>
-<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 2016, 0.12,           0.03,                   0.005</span></span>
-<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 2020, 0.11,           0.025,                  0.004</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The column name follows the same dot notation: <code>analyzer_name.result_name</code>. When the calibration runs, it will automatically compare the model’s coinfection prevalence against your data, alongside the other targets. No changes to the calibration code are needed – just add the column to the data and the analyzer to the sim.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Add the analyzer to your sim</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span>[sti.HIV(), sti.Syphilis()],</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    n_agents<span class="op">=</span><span class="dv">500</span>, start<span class="op">=</span><span class="dv">2010</span>, stop<span class="op">=</span><span class="dv">2030</span>, verbose<span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    analyzers<span class="op">=</span>[CoinfectionPrev()],</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span><span class="st">'data/calibration_targets.csv'</span>,</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Your data CSV just needs a matching column:</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="co"># time, hiv.prevalence, syph.symptomatic_prevalence, coinfectionprev.coinf_prev_f_15_24</span></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 2016, 0.12,           0.03,                        0.005</span></span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a><span class="co"># 2020, 0.11,           0.025,                       0.004</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The column name follows the same dot notation: <code>analyzer_name.result_name</code>. When the fit runs, it compares the model’s coinfection prevalence with your data, alongside the other targets.</p>
 <p>This pattern works for any custom quantity: age-specific prevalence, risk-group-stratified incidence, treatment coverage by pathway, etc. If you can compute it in an analyzer, you can fit to it.</p>
 </section>
 <section id="data-format-and-weights" class="level2">
 <h2 class="anchored" data-anchor-id="data-format-and-weights">Data format and weights</h2>
-<p>The calibration expects a DataFrame (or CSV) with a <a href="https://docs.python.org/3/library/time.html#module-time" title="1"><code>time</code></a> column (integer years) and columns matching simulation result names:</p>
+<p>The fit expects a dataframe (or CSV) with a <a href="https://docs.python.org/3/library/time.html#module-time" title="1"><code>time</code></a> or <code>year</code> column (integer years) and columns matching simulation result names:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>time</th>
+<th>year</th>
 <th>hiv.prevalence</th>
 <th>syph.symptomatic_prevalence</th>
-<th>hiv.n_on_art</th>
+<th>hiv.on_art</th>
 </tr>
 </thead>
 <tbody>
@@ -1640,55 +1102,41 @@ Loaded calibration with 10 parameter sets</code></pre>
 </tr>
 </tbody>
 </table>
-<p>Missing years are fine – the calibration only compares at timepoints where data exists. To see what result names are available, run <code>sim.to_df().columns</code>.</p>
-<p>Not all targets are equally informative. Use <code>weights</code> to tell the calibration which data points matter most – for example, if you have high-quality survey data for syphilis but only routine program data for HIV:</p>
-<div id="6f038b3c" class="cell" data-execution_count="16">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> {</span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'hiv.prevalence'</span>: <span class="fl">2.0</span>,              <span class="co"># Routine data -- moderate weight</span></span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'syph.symptomatic_prevalence'</span>: <span class="fl">10.0</span>,     <span class="co"># PHIA survey -- high weight</span></span>
-<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'hiv.n_on_art'</span>: <span class="fl">1.0</span>,                <span class="co"># Program data -- default weight</span></span>
-<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Missing years are fine: the fit only compares at the times where data exists. With whole years, a flow (e.g.&nbsp;new infections) is summed over the year, and a stock or ratio averaged over it. A column that matches no result is an error, which lists the closest result names.</p>
+<p>Not all targets are equally informative. Use <code>weights</code> to tell the fit which data series matter most – for example, if you have high-quality survey data for syphilis but only routine program data for HIV:</p>
+<div id="2f422007" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> {</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'hiv.prevalence'</span>: <span class="fl">2.0</span>,                <span class="co"># Routine data -- moderate weight</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'syph.symptomatic_prevalence'</span>: <span class="fl">10.0</span>,  <span class="co"># PHIA survey -- high weight</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'hiv.on_art'</span>: <span class="fl">1.0</span>,                    <span class="co"># Program data -- default weight</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>and <code>sim.fit(weights=weights)</code>.</p>
 </section>
 <section id="typical-production-workflow" class="level2">
 <h2 class="anchored" data-anchor-id="typical-production-workflow">Typical production workflow</h2>
 <p>A complete calibration analysis typically has three scripts:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. run_calibrations.py -- find best parameters</span></span>
-<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(diseases<span class="op">=</span>sti.Gonorrhea(), n_agents<span class="op">=</span><span class="dv">500</span>, start<span class="op">=</span><span class="dv">2010</span>, stop<span class="op">=</span><span class="dv">2030</span>, verbose<span class="op">=-</span><span class="dv">1</span>)</span>
-<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> pd.read_csv(<span class="st">'data/calibration_targets.csv'</span>)</span>
-<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>calib <span class="op">=</span> sti.Calibration(</span>
-<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>    sim<span class="op">=</span>sim,</span>
-<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>    calib_pars<span class="op">=</span><span class="bu">dict</span>(</span>
-<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a>        hiv<span class="op">=</span><span class="bu">dict</span>(beta_m2f<span class="op">=</span><span class="bu">dict</span>(low<span class="op">=</span><span class="fl">0.002</span>, high<span class="op">=</span><span class="fl">0.014</span>, guess<span class="op">=</span><span class="fl">0.006</span>)),</span>
-<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a>        structuredsexual<span class="op">=</span><span class="bu">dict</span>(prop_f0<span class="op">=</span><span class="bu">dict</span>(low<span class="op">=</span><span class="fl">0.55</span>, high<span class="op">=</span><span class="fl">0.9</span>, guess<span class="op">=</span><span class="fl">0.7</span>)),</span>
-<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>data,</span>
-<span id="cb44-12"><a href="#cb44-12" aria-hidden="true" tabindex="-1"></a>    weights<span class="op">=</span>{<span class="st">'hiv.prevalence'</span>: <span class="fl">5.0</span>},</span>
-<span id="cb44-13"><a href="#cb44-13" aria-hidden="true" tabindex="-1"></a>    total_trials<span class="op">=</span><span class="dv">2000</span>,</span>
-<span id="cb44-14"><a href="#cb44-14" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb44-15"><a href="#cb44-15" aria-hidden="true" tabindex="-1"></a>calib.calibrate()</span>
-<span id="cb44-16"><a href="#cb44-16" aria-hidden="true" tabindex="-1"></a>calib.save(<span class="st">'results/calib.obj'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. run_msim.py -- run top parameter sets with full results</span></span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>pars_df <span class="op">=</span> sc.load(<span class="st">'results/calib_pars.df'</span>)</span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(diseases<span class="op">=</span>sti.Gonorrhea(), n_agents<span class="op">=</span><span class="dv">500</span>, start<span class="op">=</span><span class="dv">2010</span>, stop<span class="op">=</span><span class="dv">2030</span>, verbose<span class="op">=-</span><span class="dv">1</span>)</span>
-<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> sti.make_calib_sims(</span>
-<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>    calib_pars<span class="op">=</span>pars_df, sim<span class="op">=</span>sim, n_parsets<span class="op">=</span><span class="dv">3</span>,</span>
-<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. run_scenarios.py -- compare interventions</span></span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> scenario <span class="kw">in</span> [<span class="st">'baseline'</span>, <span class="st">'intervention'</span>]:</span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>    interventions <span class="op">=</span> [sti.ART(coverage<span class="op">=</span><span class="fl">0.9</span>)] <span class="cf">if</span> scenario <span class="op">==</span> <span class="st">'intervention'</span> <span class="cf">else</span> []</span>
-<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> sti.Sim(diseases<span class="op">=</span>sti.Gonorrhea(), n_agents<span class="op">=</span><span class="dv">500</span>, start<span class="op">=</span><span class="dv">2010</span>, stop<span class="op">=</span><span class="dv">2030</span>,</span>
-<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>                  verbose<span class="op">=-</span><span class="dv">1</span>, interventions<span class="op">=</span>interventions)</span>
-<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>    msim <span class="op">=</span> sti.make_calib_sims(</span>
-<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>        calib_pars<span class="op">=</span>pars_df, sim<span class="op">=</span>sim,</span>
-<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>        n_parsets<span class="op">=</span><span class="dv">3</span>, seeds_per_par<span class="op">=</span><span class="dv">2</span>,</span>
-<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. run_calibrations.py -- find best parameters</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span><span class="st">'hiv'</span>, n_agents<span class="op">=</span><span class="dv">5000</span>, start<span class="op">=</span><span class="dv">1990</span>, stop<span class="op">=</span><span class="dv">2025</span>, verbose<span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    hiv<span class="op">=</span><span class="bu">dict</span>(beta_m2f<span class="op">=</span>ss.par(<span class="fl">0.006</span>, bounds<span class="op">=</span>[<span class="fl">0.002</span>, <span class="fl">0.014</span>])),</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    prop_f0<span class="op">=</span>ss.par(<span class="fl">0.7</span>, bounds<span class="op">=</span>[<span class="fl">0.55</span>, <span class="fl">0.9</span>]),</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>pd.read_csv(<span class="st">'data/calibration_targets.csv'</span>),</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sim.fit(weights<span class="op">=</span>{<span class="st">'hiv.prevalence'</span>: <span class="fl">5.0</span>}, method<span class="op">=</span>ss.fitting.method(<span class="st">'optuna'</span>, n_trials<span class="op">=</span><span class="dv">2000</span>, workers<span class="op">=</span><span class="dv">8</span>, storage<span class="op">=</span><span class="st">'results/fit.log'</span>))</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>fit.to_df().to_csv(<span class="st">'results/trials.csv'</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. run_msim.py -- run top parameter sets with full results</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> pd.read_csv(<span class="st">'results/trials.csv'</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>par_sets <span class="op">=</span> trials.nsmallest(<span class="dv">50</span>, <span class="st">'objective'</span>).drop(columns<span class="op">=</span><span class="st">'objective'</span>).to_dict(<span class="st">'records'</span>)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.parallel(sim, pars<span class="op">=</span>par_sets)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. run_scenarios.py -- compare interventions</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>scenarios <span class="op">=</span> <span class="bu">dict</span>(baseline<span class="op">=</span>sim, intervention<span class="op">=</span>sim.new(interventions<span class="op">=</span>[sti.HIVTest(), sti.ART(coverage<span class="op">=</span><span class="fl">0.9</span>)]))</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.parallel(scenarios, pars<span class="op">=</span>par_sets, n_runs<span class="op">=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="further-reading" class="level2">
 <h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
 <ul>
-<li><strong><a href="https://docs.starsim.org/user_guide/workflows_calibration.html">Starsim calibration tutorial</a></strong>: Calibration components, Bayesian sampling, Optuna diagnostics</li>
+<li><strong><a href="https://docs.starsim.org">Starsim documentation</a></strong>: <code>sim.fit()</code>, its methods and likelihoods, and <a href="https://docs.starsim.org/api/run.html#starsim.run.parallel" title="0"><code>ss.parallel()</code></a></li>
 <li><strong><a href="https://optuna.org">Optuna documentation</a></strong>: Pruning, samplers, distributed optimization</li>
 </ul>
 
@@ -1700,15 +1148,50 @@ Loaded calibration with 10 parameter sets</code></pre>
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1787,7 +1270,8 @@ Loaded calibration with 10 parameter sets</code></pre>
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1796,8 +1280,69 @@ Loaded calibration with 10 parameter sets</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1811,6 +1356,7 @@ Loaded calibration with 10 parameter sets</code></pre>
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1973,44 +1519,54 @@ Loaded calibration with 10 parameter sets</code></pre>
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2109,7 +1665,10 @@ Loaded calibration with 10 parameter sets</code></pre>
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../tutorials/tut_interventions.html" class="pagination-link" aria-label="Interventions">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Interventions</span>
@@ -2128,7 +1687,7 @@ Loaded calibration with 10 parameter sets</code></pre>
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for STIsim v1.7.0 (2026-09-29).<br>© 2024–2026, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for STIsim v2.0.0 (2026-12-11).<br>© 2024–2026, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/stisim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

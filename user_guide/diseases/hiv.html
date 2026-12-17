@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -76,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../..//assets/favicon.ico" rel="icon">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-5a1953863e1f72ef3b996ef827f01ca7.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-f147ff0edcba14fc1363cea39731a244.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-9d73b2f327211b430cd3ecc299e40db5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-f147ff0edcba14fc1363cea39731a244.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-1c599723a77879a8fd317e9cdd20ce79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -128,7 +129,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <link rel="stylesheet" href="../../assets/styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -151,6 +152,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -180,13 +182,19 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -280,6 +288,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -294,7 +303,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../../index.html" class="navbar-brand navbar-brand-logo">
@@ -302,8 +311,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <img src="../../assets/starsim-logo.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -340,6 +348,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <a class="nav-link" href="../../api/index.html"> 
 <span class="menu-text">API reference</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../parameters.html"> 
+<span class="menu-text">Parameters</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools tools-wide">
@@ -347,17 +359,18 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <a href="mailto:info@starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope-at-fill"></i></a>
     <a href="https://starsim-idm.slack.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-slack"></i></a>
     <a href="https://starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../user_guide/index.html"><strong>User guide</strong></a></li><li class="breadcrumb-item"><a href="../../user_guide/diseases/index.html">Diseases</a></li><li class="breadcrumb-item"><a href="../../user_guide/diseases/hiv.html">HIV</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../user_guide/index.html"><strong>User guide</strong></a></li><li class="breadcrumb-item"><a href="../../user_guide/diseases/index.html">Diseases</a></li><li class="breadcrumb-item"><a href="../../user_guide/diseases/hiv.html">HIV</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -365,7 +378,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -386,15 +399,18 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
  <span class="menu-text"><strong>API reference</strong></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../parameters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><strong>Parameters</strong></span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Tutorials</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Tutorials</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../tutorials/index.html" class="sidebar-item-text sidebar-link">
@@ -435,13 +451,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>User guide</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>User guide</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../user_guide/index.html" class="sidebar-item-text sidebar-link">
@@ -456,13 +469,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Diseases</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Diseases</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../user_guide/diseases/index.html" class="sidebar-item-text sidebar-link">
@@ -515,13 +525,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Networks</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Networks</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../user_guide/networks/structured_sexual.html" class="sidebar-item-text sidebar-link">
@@ -544,13 +551,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Interventions</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Interventions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../user_guide/interventions/interventions.html" class="sidebar-item-text sidebar-link">
@@ -593,13 +597,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Examples</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label"><strong>Examples</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../examples/index.html" class="sidebar-item-text sidebar-link">
@@ -656,7 +657,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -674,6 +675,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   <ul>
   <li><a href="#natural-history" id="toc-natural-history" class="nav-link" data-scroll-target="#natural-history">Natural history</a></li>
   <li><a href="#transmission" id="toc-transmission" class="nav-link" data-scroll-target="#transmission">Transmission</a></li>
+  <li><a href="#clinical-stage" id="toc-clinical-stage" class="nav-link" data-scroll-target="#clinical-stage">Clinical stage</a></li>
   <li><a href="#initialization" id="toc-initialization" class="nav-link" data-scroll-target="#initialization">Initialization</a></li>
   <li><a href="#treatment-art" id="toc-treatment-art" class="nav-link" data-scroll-target="#treatment-art">Treatment (ART)</a></li>
   <li><a href="#care-seeking" id="toc-care-seeking" class="nav-link" data-scroll-target="#care-seeking">Care seeking</a></li>
@@ -687,7 +689,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   <ul>
   <li><a href="#anc-testing" id="toc-anc-testing" class="nav-link" data-scroll-target="#anc-testing">1. ANC testing</a></li>
   <li><a href="#art-retention-during-pregnancy" id="toc-art-retention-during-pregnancy" class="nav-link" data-scroll-target="#art-retention-during-pregnancy">2. ART retention during pregnancy</a></li>
-  <li><a href="#prenatal-protection-maternalnet" id="toc-prenatal-protection-maternalnet" class="nav-link" data-scroll-target="#prenatal-protection-maternalnet">3. Prenatal protection (MaternalNet)</a></li>
+  <li><a href="#prenatal-protection-prenatalnet" id="toc-prenatal-protection-prenatalnet" class="nav-link" data-scroll-target="#prenatal-protection-prenatalnet">3. Prenatal protection (PrenatalNet)</a></li>
   <li><a href="#postnatal-protection-breastfeedingnet" id="toc-postnatal-protection-breastfeedingnet" class="nav-link" data-scroll-target="#postnatal-protection-breastfeedingnet">4. Postnatal protection (BreastfeedingNet)</a></li>
   <li><a href="#configuring-pmtct" id="toc-configuring-pmtct" class="nav-link" data-scroll-target="#configuring-pmtct">Configuring PMTCT</a></li>
   </ul></li>
@@ -697,7 +699,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <div class="toc-actions"><ul><li><a href="https://github.com/starsimhub/stisim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../user_guide/index.html"><strong>User guide</strong></a></li><li class="breadcrumb-item"><a href="../../user_guide/diseases/index.html">Diseases</a></li><li class="breadcrumb-item"><a href="../../user_guide/diseases/hiv.html">HIV</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../user_guide/index.html"><strong>User guide</strong></a></li><li class="breadcrumb-item"><a href="../../user_guide/diseases/index.html">Diseases</a></li><li class="breadcrumb-item"><a href="../../user_guide/diseases/hiv.html">HIV</a></li></ol></nav></header>
 
 
 
@@ -706,7 +708,8 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="hiv" class="level1">
 <h1>HIV</h1>
 <p>HIV in STIsim is modeled with CD4-based disease progression through acute, latent, and late-stage phases, with ART treatment effects.</p>
-<p><strong>Class:</strong> <code>sti.HIV</code> | <strong>Alias:</strong> <code>'hiv'</code> | <strong>Base class:</strong> <code>BaseSTI</code></p>
+<p><strong>Class:</strong> <code>sti.HIV</code> | <strong>Alias:</strong> <code>'hiv'</code> | <strong>Base class:</strong> <a href="https://docs.starsim.org/api/diseases.html#starsim.diseases.Disease" title="0"><code>ss.Disease</code></a></p>
+<p><strong>Declared and coded.</strong> The natural history is declared states and transitions: <code>susceptible</code>, <code>acute</code>, <code>latent</code>, and <code>falling</code>, with the transitions <code>infection</code>, <code>mtct_prenatal</code>, <code>mtct_postnatal</code>, <code>latency</code>, <code>progression</code>, <code>aids_death</code> (when the CD4 count reaches zero), and <code>hiv_death</code> (at a rate by CD4 count). The continuous CD4 count, susceptibility (PrEP, circumcision, age) and diagnosis are code in the same class. Treatment is a declared module of its own, <code>sti.ART</code>, given with the interventions. It holds the states of treatment (<code>art_naive</code>, <code>on_effective_art</code>, <code>on_nonsuppressive_art</code>, <code>art_discontinued</code>) and their transitions: <code>art_death</code> (at a rate relative to HIV’s by CD4 count), <code>dropout</code> (stopping ART early, at <code>rate_art_dropout</code>, none by default), and <code>post_art_death</code> (when the CD4 count reaches zero after stopping). It modifies HIV with <a href="https://docs.starsim.org/api/connectors.html#starsim.connectors.modify" title="0"><code>ss.modify()</code></a>: those it has treated stay in the stage of HIV they were in, which no longer progresses (<code>latency</code>, <code>progression</code> and <code>aids_death</code> are stopped for them), those on it die at its rate rather than by <code>hiv_death</code>, and their <code>rel_trans</code> is multiplied by its reduction of transmission (rising to its full efficacy over its first months); they also do not have the higher infectiousness of acute infection. ART also holds its parameters, its other states (<code>ti_art</code>, <code>cd4_preart</code>, …), care seeking, the CD4 count on treatment and after it, and starting and stopping ART (<code>art.start_art()</code>, <code>art.stop_art()</code>). ART’s parameters can be given to HIV, which passes them on, and its states and methods read through HIV (<code>hiv.ti_art</code>, <code>hiv.on_effective_art</code>, <code>hiv.start_art()</code>). <code>infected</code>, <code>on_art</code> and <code>aids</code> are conditions over the states. Other modules read and change HIV and ART through these: e.g.&nbsp;MIGHTI’s competing risks of death read the hazards of <code>hiv_death</code> and <code>art_death</code> (<code>hiv.hiv_death.hazard(uids)</code>, <code>art.art_death.hazard(uids)</code>), and its adherence model modifies <code>art.pars.rate_art_dropout</code> and <code>art.pars.effective_art_efficacy</code>.</p>
 <section id="states-and-transitions" class="level2">
 <h2 class="anchored" data-anchor-id="states-and-transitions">States and transitions</h2>
 <pre><code>                        ┌─────────────┐
@@ -813,15 +816,17 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <li><strong>Non-suppressive ART → higher mortality than effective ART.</strong> Failing to achieve viral suppression carries a mortality penalty on top of the CD4-based risk.</li>
 <li><strong>Men on non-suppressive ART → higher mortality than women on non-suppressive ART</strong> Failing treatment carries a proportionally worse mortality penalty for men than for women. The non-suppressive/effective mortality ratio is roughly 2x higher for men than for women by default (2.8x vs.&nbsp;1.4x).</li>
 </ul>
-<p><code>get_art_mortality_hazard()</code> computes a per-timestep hazard <strong>bounded from above by the off-ART CD4-based hazard</strong> for the same age/sex/cd4 count demographic subgroup:</p>
+<p><code>on_art_death_rate()</code> computes the rate of <code>art_death</code>, <strong>bounded from above by the off-ART CD4-based rate</strong> for the same age/sex/cd4 count demographic subgroup:</p>
 <pre><code>rate = off_art_rate(cd4) * rel_art_mortality[effective? / sex] * age_mult(age) * rel_death_f?</code></pre>
 <p>On-ART mortality is bounded by <code>off_art_rate</code> such that someone who is on ART will never have mortality hazard higher than if they were off ART.</p>
 <p><code>rel_art_mortality_effective</code> (default 0.25) is the fraction of off-ART mortality rate while on effective ART - a 75% mortality reduction relative to being off ART for both male and female. For individuals on non-suppressive ART, there is an additional parameter – <code>rel_art_mortality_unsupp_m</code> (default 0.7) for males or <code>rel_art_mortality_unsupp_f</code> (default 0.35) for females - which parameterizes how nonsuppressed males are at higher mortality risk than nonsuppressed females.</p>
+<p><strong>By time on ART and CD4 count at the start.</strong> With <code>art_death_table</code> (e.g.&nbsp;<code>sti.ART(art_death_table=sti.ART.emod_death_table)</code>), the rate on suppressive ART is instead read from a table, by time since the latest ART start (rows, from their lower edges <code>dur</code> in years) and the CD4 count at that start (columns, interpolated between the CD4 counts <code>cd4</code>), times <code>rel_art_death_unsupp</code> on non-suppressive ART, HIV’s <code>rel_death</code>, <code>rel_death_f</code> for women, and <code>art_death_age</code>. It is not bounded by the off-ART rate. <code>sti.ART.emod_death_table</code> is EMOD’s <code>ARTMortalityTable</code> for men aged 25-35 on suppressive ART, from IeDEA-SA cohorts: e.g.&nbsp;21.8%/yr in the first 6 months after a start at CD4 25 (9.4%/yr at 6-12 months), and 0.37%/yr after 3 years for a start above CD4 275.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>table <span class="op">=</span> <span class="bu">dict</span>(dur<span class="op">=</span>[<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], cd4<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">25</span>, <span class="fl">74.5</span>, <span class="fl">149.5</span>, <span class="fl">274.5</span>, <span class="fl">424.5</span>, <span class="fl">624.5</span>], rates<span class="op">=</span>[[...], ...]) <span class="co"># One row of rates per dur, one rate per CD4 count</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="on-art-transmission" class="level2">
 <h2 class="anchored" data-anchor-id="on-art-transmission">On-ART transmission</h2>
 <p>ART adherence status also affects transmission. Individuals who achieve viral load suppression on effective ART have lower transmission rates than individuals on non-suppressive ART. (That is to say, “undetectable = untransmissible.”)</p>
-<p>In <code>HIV.update_transmission()</code>, <code>rel_trans</code> for an on-ART agent ramps linearly (over <code>time_to_art_efficacy</code>, default 6 months, starting from <code>ti_art</code>) down to <code>1 - efficacy</code>, where <code>efficacy</code> is <code>effective_art_efficacy</code> (default 0.99, i.e.&nbsp;a 99% reduction — consistent with “U=U”: PARTNER/PARTNER2/Opposites Attract found zero linked transmissions from virally suppressed partners across thousands of couple-years) for virally-suppressed agents, or <code>nonsupp_art_efficacy</code> (default 0.35, i.e.&nbsp;only a 35% reduction) for non-suppressive agents. In other words: a non-suppressive agent remains substantially infectious despite nominally being “on ART,” at roughly <code>0.65/0.01 = 65x</code> the transmissibility of an effective-ART agent once both are fully ramped. This mirrors the mortality story above — both mortality and transmission risk are much closer to untreated levels for agents who fail to achieve viral suppression, even though they’re recorded as being on ART.</p>
+<p>In <code>ART.trans_multiplier()</code>, which HIV applies to <code>rel_trans</code> just before transmission, the infectiousness of an on-ART agent ramps linearly (over <code>time_to_art_efficacy</code>, default 6 months, starting from <code>ti_art</code>) down to <code>1 - efficacy</code>, where <code>efficacy</code> is <code>effective_art_efficacy</code> (default 0.99, i.e.&nbsp;a 99% reduction — consistent with “U=U”: PARTNER/PARTNER2/Opposites Attract found zero linked transmissions from virally suppressed partners across thousands of couple-years) for virally-suppressed agents, or <code>nonsupp_art_efficacy</code> (default 0.35, i.e.&nbsp;only a 35% reduction) for non-suppressive agents. In other words: a non-suppressive agent remains substantially infectious despite nominally being “on ART,” at roughly <code>0.65/0.01 = 65x</code> the transmissibility of an effective-ART agent once both are fully ramped. This mirrors the mortality story above — both mortality and transmission risk are much closer to untreated levels for agents who fail to achieve viral suppression, even though they’re recorded as being on ART.</p>
 <p><strong>Where does <code>nonsupp_art_efficacy = 0.35</code> come from?</strong> It’s anchored to a viral-load-based estimate rather than measured directly (there’s no equivalent trial data for “non-suppressive ART” the way PARTNER/PARTNER2 give us “suppressive ART”). Using the Quinn (Rakai 2000) hazard ratio of ~2.45x transmission risk per +1 log10 viral load, and assuming a non-suppressed viral load distribution of log10(VL) ~ N(3.75, 0.8²) relative to untreated chronic infection at ~4.5 log10:</p>
 <pre><code>2.45^(3.75 - 4.5) * exp(ln(2.45)² * 0.8² / 2) ≈ 0.51 * 1.29 ≈ 0.66</code></pre>
 <p>giving a relative infectiousness of ~0.66, i.e.&nbsp;efficacy ≈ 1 - 0.66 = 0.34 — close to the shipped 0.35. The <code>exp(...)</code> term is a Jensen correction (the hazard is exponential in log10(VL), so integrating over the assumed distribution differs materially from evaluating at its mean). This estimate is sensitive to the assumed VL distribution — a mean of 4.0 gives ~0.16, a mean of 3.5 gives ~0.47 — so <code>nonsupp_art_efficacy</code> should be treated as anchored-but-revisitable rather than a hard empirical estimate, and is a reasonable target for recalibration or sensitivity analysis.</p>
@@ -852,66 +857,72 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </section>
 <section id="parameters" class="level2">
 <h2 class="anchored" data-anchor-id="parameters">Parameters</h2>
+<p>Pars of <code>sti.HIV</code>. The Source column follows the conventions of the <a href="../../parameters.html">parameter reference</a>, which combines these tables with those of the other modules.</p>
 <section id="natural-history" class="level3">
 <h3 class="anchored" data-anchor-id="natural-history">Natural history</h3>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 27%">
-<col style="width: 39%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Parameter</th>
 <th>Default</th>
 <th>Description</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>cd4_start</code></td>
 <td>normal(800, 50)</td>
-<td>Initial CD4 count at infection</td>
+<td>CD4 count at infection</td>
+<td>Not recorded</td>
 </tr>
 <tr class="even">
 <td><code>cd4_latent</code></td>
 <td>normal(500, 50)</td>
-<td>CD4 count during latent phase</td>
+<td>CD4 count during the latent phase</td>
+<td>Not recorded</td>
 </tr>
 <tr class="odd">
 <td><code>dur_acute</code></td>
-<td>lognorm(3 mo, 1 mo)</td>
+<td>lognorm(1.7 mo, 1 mo)</td>
 <td>Duration of acute infection</td>
+<td><a href="https://doi.org/10.1371/journal.pmed.1001801">Bellan 2015</a></td>
 </tr>
 <tr class="even">
 <td><code>dur_latent</code></td>
 <td>lognorm(10 yr, 3 yr)</td>
 <td>Duration of latent infection (untreated)</td>
+<td>Not recorded</td>
 </tr>
 <tr class="odd">
 <td><code>dur_falling</code></td>
 <td>lognorm(3 yr, 1 yr)</td>
 <td>Duration of late-stage CD4 decline</td>
+<td>Not recorded</td>
 </tr>
 <tr class="even">
-<td><code>include_aids_deaths</code></td>
-<td>True</td>
-<td>Whether to include AIDS mortality</td>
+<td><code>p_aids_death</code></td>
+<td>1.0</td>
+<td>Probability of dying of AIDS when the CD4 count reaches zero (0 turns AIDS deaths off)</td>
+<td>Not applicable</td>
 </tr>
 <tr class="odd">
 <td><code>cd4_death_bins</code></td>
-<td>[1000,500,350,200,50,0]</td>
-<td>Off-ART CD4-stratified mortality bin edges (descending)</td>
+<td>[1000, 500, 350, 200, 50, 0]</td>
+<td>Lower edges of the off-ART CD4 mortality bins (descending)</td>
+<td>Not recorded</td>
 </tr>
 <tr class="even">
 <td><code>cd4_death_rates</code></td>
-<td>[.003,.003,.005,.01,.05,.30]</td>
-<td>Off-ART annual mortality rate per CD4 bin</td>
+<td>[0.003, 0.003, 0.005, 0.01, 0.05, 0.30]</td>
+<td>Off-ART annual mortality rate in each CD4 bin</td>
+<td>Not recorded</td>
 </tr>
 <tr class="odd">
 <td><code>rel_death</code></td>
 <td>1.0</td>
-<td>Scales all HIV death probabilities, off- and on-ART</td>
+<td>Multiplier on all HIV death probabilities, off and on ART</td>
+<td>Not applicable</td>
 </tr>
 </tbody>
 </table>
@@ -919,53 +930,113 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="transmission" class="level3">
 <h3 class="anchored" data-anchor-id="transmission">Transmission</h3>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 27%">
-<col style="width: 39%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Parameter</th>
 <th>Default</th>
 <th>Description</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>beta_m2f</code></td>
 <td>0.05</td>
-<td>Per-act male-to-female transmission probability</td>
+<td>Per-act male-to-female transmission probability; usually calibrated</td>
+<td>Not recorded</td>
 </tr>
 <tr class="even">
 <td><code>rel_beta_f2m</code></td>
 <td>0.5</td>
-<td>Female-to-male transmission relative to male-to-female</td>
+<td>Female-to-male per-act probability relative to <code>beta_m2f</code></td>
+<td>Not recorded</td>
 </tr>
 <tr class="odd">
 <td><code>beta_m2c</code></td>
-<td>0.025/mo</td>
-<td>Prenatal mother-to-child transmission probability</td>
+<td>0.025</td>
+<td>Prenatal mother-to-child transmission rate, per month</td>
+<td>Not recorded</td>
 </tr>
 <tr class="even">
 <td><code>beta_breastfeed</code></td>
-<td>0.005/mo</td>
-<td>Postnatal (breastfeeding) transmission probability</td>
+<td>0.005</td>
+<td>Postnatal (breastfeeding) transmission rate, per month</td>
+<td>Not recorded</td>
 </tr>
 <tr class="odd">
-<td><code>rel_trans_acute</code></td>
-<td>normal(6, 0.5)</td>
-<td>Relative transmissibility during acute phase</td>
+<td><code>beta_m2m</code></td>
+<td>0</td>
+<td>Per-act male-to-male transmission probability (used on an <code>msm</code> network)</td>
+<td>Not applicable</td>
 </tr>
 <tr class="even">
-<td><code>rel_trans_falling</code></td>
-<td>normal(8, 0.5)</td>
-<td>Relative transmissibility during late stage</td>
+<td><code>rel_trans_acute</code></td>
+<td>normal(5.3, 0.5)</td>
+<td>Relative transmissibility during the acute phase</td>
+<td><a href="https://doi.org/10.1371/journal.pmed.1001801">Bellan 2015</a></td>
 </tr>
 <tr class="odd">
+<td><code>rel_trans_falling</code></td>
+<td>normal(8, 0.5)</td>
+<td>Relative transmissibility during late-stage CD4 decline</td>
+<td>Not recorded</td>
+</tr>
+<tr class="even">
 <td><code>eff_condom</code></td>
 <td>0.9</td>
-<td>Condom efficacy for reducing transmission</td>
+<td>Condom efficacy against transmission</td>
+<td>Not recorded</td>
+</tr>
+<tr class="odd">
+<td><code>eff_circ</code></td>
+<td>0.6</td>
+<td>Reduction in male susceptibility from program (medical) circumcision</td>
+<td>Not recorded</td>
+</tr>
+<tr class="even">
+<td><code>eff_circ_traditional</code></td>
+<td>0.6</td>
+<td>Reduction in male susceptibility from traditional circumcision</td>
+<td>Not recorded</td>
+</tr>
+<tr class="odd">
+<td><code>rel_sus_age</code></td>
+<td>None</td>
+<td>Age- and sex-stratified susceptibility multipliers</td>
+<td>Not applicable</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="clinical-stage" class="level3">
+<h3 class="anchored" data-anchor-id="clinical-stage">Clinical stage</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 21%">
+<col style="width: 31%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Default</th>
+<th>Description</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>who_stage_cd4</code></td>
+<td>[500, 350, 200]</td>
+<td>CD4 counts below which WHO stages 2, 3 and 4 start (<code>hiv.who_stage()</code>)</td>
+<td>WHO immunological classification</td>
+</tr>
+<tr class="even">
+<td><code>cd4_symptoms</code></td>
+<td>200</td>
+<td>CD4 count below which, off treatment, people first have HIV-related symptoms (<code>hiv.new_symptoms()</code>)</td>
+<td>Not recorded</td>
 </tr>
 </tbody>
 </table>
@@ -974,15 +1045,17 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <h3 class="anchored" data-anchor-id="initialization">Initialization</h3>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 27%">
-<col style="width: 39%">
+<col style="width: 26%">
+<col style="width: 21%">
+<col style="width: 31%">
+<col style="width: 19%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Parameter</th>
 <th>Default</th>
 <th>Description</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody>
@@ -990,95 +1063,161 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <td><code>init_prev</code></td>
 <td>0.05</td>
 <td>Initial prevalence</td>
+<td>Not recorded</td>
 </tr>
 <tr class="even">
-<td><code>init_diagnosed</code></td>
-<td>0.0</td>
-<td>Proportion initially diagnosed</td>
+<td><code>rel_init_prev</code></td>
+<td>1</td>
+<td>Multiplier on initial prevalence</td>
+<td>Not applicable</td>
 </tr>
 <tr class="odd">
+<td><code>init_diagnosed</code></td>
+<td>0.0</td>
+<td>Proportion of initial infections already diagnosed</td>
+<td>Not recorded</td>
+</tr>
+<tr class="even">
 <td><code>dist_ti_init_infected</code></td>
 <td>uniform(-120, -5)</td>
-<td>Time of initial infection (months before start)</td>
+<td>Time of initial infection relative to the start (timesteps; months at the default <code>dt</code>)</td>
+<td>Not recorded</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="treatment-art" class="level3">
 <h3 class="anchored" data-anchor-id="treatment-art">Treatment (ART)</h3>
+<p>These are parameters of <code>sti.ART</code>, which holds everything about treatment. Given to <code>sti.HIV</code> (e.g.&nbsp;<code>sti.HIV(dur_on_art=...)</code> or <code>sti.Sim(hiv=dict(dur_on_art=...))</code>), they are passed on to ART; a sim with them needs an <code>sti.ART</code>.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 27%">
-<col style="width: 39%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Parameter</th>
 <th>Default</th>
 <th>Description</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>effective_art_efficacy</code></td>
 <td>0.99</td>
-<td>Transmission efficacy of effective (virally-suppressive) ART</td>
+<td>Reduction in transmission on effective (virally suppressive) ART</td>
+<td><a href="https://doi.org/10.1001/jama.2016.5148">Rodger 2016</a>; <a href="https://doi.org/10.1016/S0140-6736(19)30418-0">Rodger 2019</a>; <a href="https://doi.org/10.1016/S2352-3018(18)30132-2">Bavinton 2018</a></td>
 </tr>
 <tr class="even">
 <td><code>nonsupp_art_efficacy</code></td>
 <td>0.35</td>
-<td>Transmission efficacy of non-suppressive ART</td>
+<td>Reduction in transmission on non-suppressive ART (see “On-ART transmission” above)</td>
+<td>Derived from <a href="https://doi.org/10.1056/NEJM200003303421303">Quinn 2000</a></td>
 </tr>
 <tr class="odd">
 <td><code>time_to_art_efficacy</code></td>
 <td>6 months</td>
-<td>Time to reach full ART efficacy (linear ramp)</td>
+<td>Time to full ART efficacy (linear ramp)</td>
+<td>Not recorded</td>
 </tr>
 <tr class="even">
 <td><code>p_effective_art</code></td>
 <td>bernoulli(1.0)</td>
-<td>Probability a newly-initiated agent achieves viral suppression</td>
+<td>Probability that ART initiation achieves viral suppression</td>
+<td>Not recorded</td>
 </tr>
 <tr class="odd">
 <td><code>art_cd4_growth</code></td>
 <td>0.1</td>
-<td>Logistic growth rate for CD4 reconstitution on ART</td>
+<td>Logistic growth rate of CD4 reconstitution on ART</td>
+<td>Fitted to the <a href="https://docs.idmod.org/projects/emod-hiv/en/latest/hiv-model-healthcare-systems.html">EMOD</a> reconstitution curve; <a href="https://doi.org/10.1186/1471-2334-8-20">Seoane 2008</a>; <a href="https://doi.org/10.1016/j.jiph.2017.08.001">Darraj 2018</a></td>
 </tr>
 <tr class="even">
+<td><code>art_cd4_pars</code></td>
+<td>cd4_max=1000, cd4_healthy=500</td>
+<td>Upper bound and healthy reference CD4 count for reconstitution</td>
+<td>Not recorded</td>
+</tr>
+<tr class="odd">
 <td><code>dur_on_art</code></td>
 <td>lognorm(3 yr, 1.5 yr)</td>
-<td>Duration on ART before dropout</td>
+<td>Duration on ART before discontinuation</td>
+<td>Not recorded</td>
+</tr>
+<tr class="even">
+<td><code>rel_dur_on_art</code></td>
+<td>1.0</td>
+<td>Multiplier on <code>dur_on_art</code>; usually calibrated</td>
+<td>Not applicable</td>
+</tr>
+<tr class="odd">
+<td><code>dur_on_art_trend</code></td>
+<td>None</td>
+<td>Time-varying multiplier on <code>dur_on_art</code> (years and values)</td>
+<td>Not applicable</td>
+</tr>
+<tr class="even">
+<td><code>rate_art_dropout</code></td>
+<td>0/yr</td>
+<td>Rate of stopping ART early (e.g.&nbsp;from poor adherence), besides at the end of <code>dur_on_art</code></td>
+<td>Not applicable</td>
+</tr>
+<tr class="odd">
+<td><code>dur_reengage</code></td>
+<td>None</td>
+<td>Time from stopping ART (for any reason) until ready to restart it (<code>ti_art</code>), so that a coverage target does not restart them at once; None = ready at once</td>
+<td>Not applicable</td>
+</tr>
+<tr class="even">
+<td><code>dur_post_art_scale_factor</code></td>
+<td>0.1</td>
+<td>Standard deviation of post-ART CD4 decline duration, as a fraction of its mean</td>
+<td>Not recorded</td>
 </tr>
 <tr class="odd">
 <td><code>rel_art_mortality_effective</code></td>
 <td>0.25</td>
-<td>Modifies CD4-based mortality rate while on effective ART, both sexes (see “On-ART mortality” above)</td>
+<td>Fraction of off-ART CD4-based mortality retained on effective ART, both sexes (see “On-ART mortality” above)</td>
+<td>Not recorded</td>
 </tr>
 <tr class="even">
 <td><code>rel_art_mortality_unsupp_m</code></td>
 <td>0.7</td>
-<td>Fraction of the off-ART CD4-based rate retained on non-suppressive ART, males</td>
+<td>Fraction of off-ART CD4-based mortality retained on non-suppressive ART, males</td>
+<td>Not recorded</td>
 </tr>
 <tr class="odd">
 <td><code>rel_art_mortality_unsupp_f</code></td>
 <td>0.35</td>
-<td>…females — chosen so the non-suppressive/effective mortality ratio is ~2x higher for men (2.8x) than women (1.4x)</td>
+<td>Fraction of off-ART CD4-based mortality retained on non-suppressive ART, females; gives a non-suppressive/effective mortality ratio of 2.8 (males) vs 1.4 (females)</td>
+<td>Not recorded</td>
 </tr>
 <tr class="even">
 <td><code>rel_death_f</code></td>
 <td>0.74</td>
-<td>Additional multiplier for females, on ART (applies equally to effective and non-suppressive; doesn’t affect the ratio above)</td>
+<td>Mortality multiplier for females, on and off ART</td>
+<td>Not recorded</td>
 </tr>
 <tr class="odd">
 <td><code>art_death_age</code></td>
-<td>4 age bins: 0-25, 25-35, 35-45, 45+</td>
-<td><code>(age_lo, age_hi, mult)</code> list of mortality multipliers by age</td>
+<td>(0, 25, 1.0), (25, 35, 1.10), (35, 45, 1.21), (45, 125, 1.32)</td>
+<td>On-ART mortality multipliers by age, as <code>(age_lo, age_hi, mult)</code></td>
+<td>Not recorded</td>
 </tr>
 <tr class="even">
 <td><code>art_death_dur</code></td>
 <td>None</td>
-<td>(This parameter is currently unused, may be used in future releases if we want a history-dependent mortality that depends on the time since initiating ART.)</td>
+<td>Reserved for on-ART mortality multipliers by time since initiation; currently unused</td>
+<td>Not applicable</td>
+</tr>
+<tr class="odd">
+<td><code>art_death_table</code></td>
+<td>None</td>
+<td>Annual death rates on suppressive ART by time since the latest ART start × CD4 count at that start, in place of the off-ART rate at the current CD4 count (see “On-ART mortality” above); <code>sti.ART.emod_death_table</code> is EMOD’s</td>
+<td><a href="https://docs.idmod.org/projects/emod-hiv/en/latest/hiv-model-healthcare-systems.html">EMOD</a> (IeDEA-SA cohorts), for <code>emod_death_table</code></td>
+</tr>
+<tr class="even">
+<td><code>rel_art_death_unsupp</code></td>
+<td>2.0</td>
+<td>With <code>art_death_table</code>: multiplier of its rates on non-suppressive ART</td>
+<td>EMOD’s non-suppressed/suppressed ratio after 6 months on ART</td>
 </tr>
 </tbody>
 </table>
@@ -1087,27 +1226,31 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <h3 class="anchored" data-anchor-id="care-seeking">Care seeking</h3>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 27%">
-<col style="width: 39%">
+<col style="width: 26%">
+<col style="width: 21%">
+<col style="width: 31%">
+<col style="width: 19%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Parameter</th>
 <th>Default</th>
 <th>Description</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>care_seeking</code></td>
 <td>normal(1, 0.5)</td>
-<td>Relative care-seeking behavior (per agent)</td>
+<td>Relative care-seeking propensity (per agent), which sets priority for ART under a coverage target; a parameter of <code>sti.ART</code></td>
+<td>Not recorded</td>
 </tr>
 <tr class="even">
 <td><code>maternal_care_scale</code></td>
 <td>2</td>
-<td>Multiplicative increase in care seeking during pregnancy</td>
+<td>Multiplier on care seeking during pregnancy</td>
+<td>Not recorded</td>
 </tr>
 </tbody>
 </table>
@@ -1115,7 +1258,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
-<p>HIV produces the standard BaseSTI results (<code>new_infections</code>, <code>prevalence</code>, <code>incidence</code>, etc.) plus HIV-specific results:</p>
+<p>HIV produces STIsim’s standard results (<code>new_infections</code>, <code>prevalence</code>, <code>incidence</code>, etc.), one for each state and transition (e.g.&nbsp;<code>acute</code>, <code>hiv_death</code>; ART’s, e.g.&nbsp;<code>dropout</code>, are in <code>sim.results.art</code>; HIV’s <code>new_deaths</code> includes the deaths on and after ART), plus HIV-specific results:</p>
 <section id="hiv-specific-results" class="level3">
 <h3 class="anchored" data-anchor-id="hiv-specific-results">HIV-specific results</h3>
 <table class="caption-top table">
@@ -1224,13 +1367,13 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </table>
 <p>These satisfy: <code>new_infections_prenatal + new_infections_postnatal == new_infections_mtct</code>.</p>
 <p><strong>Accessing MTCT results:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Total MTCT infections over the simulation</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>total_mtct <span class="op">=</span> sim.results.hiv.new_infections_mtct.<span class="bu">sum</span>()</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Time series</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>plt.plot(sim.t.yearvec, sim.results.hiv.new_infections_mtct)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Total MTCT infections over the simulation</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>total_mtct <span class="op">=</span> sim.results.hiv.new_infections_mtct.<span class="bu">sum</span>()</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Time series</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>plt.plot(sim.t.yearvec, sim.results.hiv.new_infections_mtct)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="pmtct-prevention-of-mother-to-child-transmission" class="level2">
@@ -1239,26 +1382,25 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="anc-testing" class="level3">
 <h3 class="anchored" data-anchor-id="anc-testing">1. ANC testing</h3>
 <p>ANC (antenatal care) testing identifies HIV-positive pregnant women so they can start ART. This is implemented as an <code>HIVTest</code> with pregnancy-based eligibility, the same pattern used for FSW-targeted testing:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> stisim <span class="im">as</span> sti</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Test undiagnosed pregnant women in first trimester</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>anc_test <span class="op">=</span> sti.HIVTest(</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    test_prob_data<span class="op">=</span><span class="fl">0.9</span>,</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    dt_scale<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="st">'anc_test'</span>,</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    eligibility<span class="op">=</span><span class="kw">lambda</span> sim: sim.demographics.pregnancy.tri1_uids[</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">~</span>sim.diseases.hiv.diagnosed[sim.demographics.pregnancy.tri1_uids]</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    ],</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> stisim <span class="im">as</span> sti</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Test undiagnosed pregnant women in first trimester</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>anc_test <span class="op">=</span> sti.HIVTest(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    test_prob_data<span class="op">=</span><span class="fl">0.9</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    dt_scale<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="st">'anc_test'</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    eligibility<span class="op">=</span><span class="kw">lambda</span> sim: (sim.demographics.pregnancy.P <span class="op">&amp;</span> (sim.demographics.pregnancy.P.time <span class="op">&lt;</span> ss.weeks(<span class="dv">13</span>)) <span class="co"># First trimester</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>                             <span class="op">&amp;</span> <span class="op">~</span>sim.diseases.hiv.diagnosed),</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>ANC testing is not included in <code>hivsim.Sim</code> defaults (which use a single general-population <code>HIVTest</code>). Add it explicitly when modeling targeted testing pathways. The <code>p_diagnosed_pregnant</code> result tracks what proportion of HIV+ pregnant women have been diagnosed, which measures the effectiveness of the ANC testing pathway.</p>
 </section>
 <section id="art-retention-during-pregnancy" class="level3">
 <h3 class="anchored" data-anchor-id="art-retention-during-pregnancy">2. ART retention during pregnancy</h3>
 <p>Pregnant women on ART are less likely to drop out thanks to the <code>maternal_care_scale</code> parameter (default 2), which doubles care-seeking behavior during pregnancy. This makes it much less likely that pregnant women stop ART, keeping them on treatment through delivery and breastfeeding.</p>
 </section>
-<section id="prenatal-protection-maternalnet" class="level3">
-<h3 class="anchored" data-anchor-id="prenatal-protection-maternalnet">3. Prenatal protection (MaternalNet)</h3>
-<p>When a pregnant woman is on ART, her unborn infant’s susceptibility is reduced by the <code>pmtct_efficacy</code> parameter on the ART intervention (default 0.96). This is applied each timestep via the MaternalNet.</p>
+<section id="prenatal-protection-prenatalnet" class="level3">
+<h3 class="anchored" data-anchor-id="prenatal-protection-prenatalnet">3. Prenatal protection (PrenatalNet)</h3>
+<p>When a pregnant woman is on ART, her unborn infant’s susceptibility is reduced by the <code>pmtct_efficacy</code> parameter on the ART intervention (default 0.96). This is applied each timestep via the PrenatalNet.</p>
 </section>
 <section id="postnatal-protection-breastfeedingnet" class="level3">
 <h3 class="anchored" data-anchor-id="postnatal-protection-breastfeedingnet">4. Postnatal protection (BreastfeedingNet)</h3>
@@ -1267,13 +1409,13 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </section>
 <section id="configuring-pmtct" class="level3">
 <h3 class="anchored" data-anchor-id="configuring-pmtct">Configuring PMTCT</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> stisim <span class="im">as</span> sti</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Custom PMTCT efficacy</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.ART(pmtct_efficacy<span class="op">=</span><span class="fl">0.98</span>)</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Complete protection (previous default behavior)</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.ART(pmtct_efficacy<span class="op">=</span><span class="fl">1.0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> stisim <span class="im">as</span> sti</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Custom PMTCT efficacy</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.ART(pmtct_efficacy<span class="op">=</span><span class="fl">0.98</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Complete protection (previous default behavior)</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.ART(pmtct_efficacy<span class="op">=</span><span class="fl">1.0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="hivsim.sim-parameter-routing" class="level2">
@@ -1316,19 +1458,19 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </tbody>
 </table>
 <p>In most cases you only need flat kwargs:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hivsim</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Override HIV pars</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> hivsim.Sim(beta_m2f<span class="op">=</span><span class="fl">0.03</span>, rel_trans_acute<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Override network pars</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> hivsim.Sim(debut_f<span class="op">=</span><span class="dv">18</span>, fsw_shares<span class="op">=</span><span class="fl">0.03</span>)</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Mix</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> hivsim.Sim(beta_m2f<span class="op">=</span><span class="fl">0.03</span>, n_agents<span class="op">=</span><span class="dv">5000</span>, start<span class="op">=</span><span class="dv">1990</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hivsim</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Override HIV pars</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> hivsim.Sim(beta_m2f<span class="op">=</span><span class="fl">0.03</span>, rel_trans_acute<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Override network pars</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> hivsim.Sim(debut_f<span class="op">=</span><span class="dv">18</span>, fsw_shares<span class="op">=</span><span class="fl">0.03</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Mix</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> hivsim.Sim(beta_m2f<span class="op">=</span><span class="fl">0.03</span>, n_agents<span class="op">=</span><span class="dv">5000</span>, start<span class="op">=</span><span class="dv">1990</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The same patterns work via <code>hivsim.demo</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> hivsim.demo(<span class="st">'simple'</span>, run<span class="op">=</span><span class="va">False</span>, beta_m2f<span class="op">=</span><span class="fl">0.03</span>)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> hivsim.demo(<span class="st">'zimbabwe'</span>, run<span class="op">=</span><span class="va">False</span>, hiv<span class="op">=</span><span class="bu">dict</span>(rel_trans_acute<span class="op">=</span><span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> hivsim.demo(<span class="st">'simple'</span>, run<span class="op">=</span><span class="va">False</span>, beta_m2f<span class="op">=</span><span class="fl">0.03</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> hivsim.demo(<span class="st">'zimbabwe'</span>, run<span class="op">=</span><span class="va">False</span>, hiv<span class="op">=</span><span class="bu">dict</span>(rel_trans_acute<span class="op">=</span><span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Rule</strong>: pass a module instance (e.g.&nbsp;<code>diseases=sti.HIV(...)</code>) <strong>or</strong> pars for the default — not both. <a href="../../api/sim.html#stisim.sim.Sim" title="0"><code>sti.Sim</code></a> raises an error if you do both for the same module slot.</p>
 
 
@@ -1340,15 +1482,50 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1427,7 +1604,8 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1436,8 +1614,69 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1451,6 +1690,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1613,44 +1853,54 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1749,7 +1999,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../../user_guide/diseases/index.html" class="pagination-link" aria-label="Overview">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Overview</span>
@@ -1768,7 +2021,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for STIsim v1.7.0 (2026-09-29).<br>© 2024–2026, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for STIsim v2.0.0 (2026-12-11).<br>© 2024–2026, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/stisim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

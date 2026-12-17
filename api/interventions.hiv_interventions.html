@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -76,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="..//assets/favicon.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-5a1953863e1f72ef3b996ef827f01ca7.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f147ff0edcba14fc1363cea39731a244.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-9d73b2f327211b430cd3ecc299e40db5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-f147ff0edcba14fc1363cea39731a244.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-1c599723a77879a8fd317e9cdd20ce79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -128,7 +129,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -151,6 +152,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -180,13 +182,19 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -280,6 +288,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -294,7 +303,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
@@ -302,8 +311,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <img src="../assets/starsim-logo.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -340,6 +348,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <a class="nav-link" href="../api/index.html"> 
 <span class="menu-text">API reference</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../parameters.html"> 
+<span class="menu-text">Parameters</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools tools-wide">
@@ -347,17 +359,18 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <a href="mailto:info@starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope-at-fill"></i></a>
     <a href="https://starsim-idm.slack.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-slack"></i></a>
     <a href="https://starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../api/interventions.base_interventions.html"><strong>Interventions</strong></a></li><li class="breadcrumb-item"><a href="../api/interventions.hiv_interventions.html">hiv_interventions</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../api/interventions.base_interventions.html"><strong>Interventions</strong></a></li><li class="breadcrumb-item"><a href="../api/interventions.hiv_interventions.html">hiv_interventions</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -365,7 +378,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -382,13 +395,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Core</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Core</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/sim.html" class="sidebar-item-text sidebar-link">
@@ -421,12 +431,6 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../api/calibration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">calibration</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../api/care_seeking.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">care_seeking</span></a>
   </div>
@@ -441,13 +445,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Diseases</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>Diseases</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/diseases.sti.html" class="sidebar-item-text sidebar-link">
@@ -500,13 +501,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Interventions</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label"><strong>Interventions</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/interventions.base_interventions.html" class="sidebar-item-text sidebar-link">
@@ -541,36 +539,24 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Connectors</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label"><strong>Connectors</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/connectors.hiv_sti.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">connectors.hiv_sti</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../api/connectors.gud_syph.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">connectors.gud_syph</span></a>
-  </div>
-</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>HIVsim</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label"><strong>HIVsim</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/hivsim/sim.html" class="sidebar-item-text sidebar-link">
@@ -585,7 +571,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -597,33 +583,64 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   <ul class="collapse">
   <li><a href="#processing-flow-each-timestep" id="toc-processing-flow-each-timestep" class="nav-link" data-scroll-target="#processing-flow-each-timestep">Processing flow each timestep</a></li>
   <li><a href="#parameters" id="toc-parameters" class="nav-link" data-scroll-target="#parameters">Parameters</a></li>
+  <li><a href="#attributes" id="toc-attributes" class="nav-link" data-scroll-target="#attributes">Attributes</a></li>
   <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a>
   <ul class="collapse">
   <li><a href="#stisim.interventions.hiv_interventions.ART.art_coverage_correction" id="toc-stisim.interventions.hiv_interventions.ART.art_coverage_correction" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.art_coverage_correction">art_coverage_correction</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.ART.art_death_rate" id="toc-stisim.interventions.hiv_interventions.ART.art_death_rate" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.art_death_rate">art_death_rate</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.ART.cd4_increase" id="toc-stisim.interventions.hiv_interventions.ART.cd4_increase" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.cd4_increase">cd4_increase</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.ART.dropout_rate" id="toc-stisim.interventions.hiv_interventions.ART.dropout_rate" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.dropout_rate">dropout_rate</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.ART.init_care_seeking" id="toc-stisim.interventions.hiv_interventions.ART.init_care_seeking" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.init_care_seeking">init_care_seeking</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.ART.on_art_death_rate" id="toc-stisim.interventions.hiv_interventions.ART.on_art_death_rate" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.on_art_death_rate">on_art_death_rate</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.ART.post_art_dwell" id="toc-stisim.interventions.hiv_interventions.ART.post_art_dwell" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.post_art_dwell">post_art_dwell</a></li>
   <li><a href="#stisim.interventions.hiv_interventions.ART.prioritize_art" id="toc-stisim.interventions.hiv_interventions.ART.prioritize_art" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.prioritize_art">prioritize_art</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.ART.priority" id="toc-stisim.interventions.hiv_interventions.ART.priority" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.priority">priority</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.ART.ready" id="toc-stisim.interventions.hiv_interventions.ART.ready" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.ready">ready</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.ART.refer" id="toc-stisim.interventions.hiv_interventions.ART.refer" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.refer">refer</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.ART.rel_trans_multiplier" id="toc-stisim.interventions.hiv_interventions.ART.rel_trans_multiplier" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.rel_trans_multiplier">rel_trans_multiplier</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.ART.set_suppression" id="toc-stisim.interventions.hiv_interventions.ART.set_suppression" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.set_suppression">set_suppression</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.ART.start_art" id="toc-stisim.interventions.hiv_interventions.ART.start_art" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.start_art">start_art</a></li>
   <li><a href="#stisim.interventions.hiv_interventions.ART.step" id="toc-stisim.interventions.hiv_interventions.ART.step" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.step">step</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.ART.step_suppression" id="toc-stisim.interventions.hiv_interventions.ART.step_suppression" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.step_suppression">step_suppression</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.ART.stop_art" id="toc-stisim.interventions.hiv_interventions.ART.stop_art" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.stop_art">stop_art</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.ART.trans_multiplier" id="toc-stisim.interventions.hiv_interventions.ART.trans_multiplier" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.trans_multiplier">trans_multiplier</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.ART.update_care_seeking" id="toc-stisim.interventions.hiv_interventions.ART.update_care_seeking" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.update_care_seeking">update_care_seeking</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.ART.update_cd4" id="toc-stisim.interventions.hiv_interventions.ART.update_cd4" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.update_cd4">update_cd4</a></li>
   <li><a href="#stisim.interventions.hiv_interventions.ART.vls_stock_correction" id="toc-stisim.interventions.hiv_interventions.ART.vls_stock_correction" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.ART.vls_stock_correction">vls_stock_correction</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#stisim.interventions.hiv_interventions.HIVCare" id="toc-stisim.interventions.hiv_interventions.HIVCare" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.HIVCare">HIVCare</a>
+  <ul class="collapse">
+  <li><a href="#parameters-2" id="toc-parameters-2" class="nav-link" data-scroll-target="#parameters-2">Parameters</a></li>
+  <li><a href="#methods-1" id="toc-methods-1" class="nav-link" data-scroll-target="#methods-1">Methods</a>
+  <ul class="collapse">
+  <li><a href="#stisim.interventions.hiv_interventions.HIVCare.lose" id="toc-stisim.interventions.hiv_interventions.HIVCare.lose" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.HIVCare.lose">lose</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.HIVCare.on_stop" id="toc-stisim.interventions.hiv_interventions.HIVCare.on_stop" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.HIVCare.on_stop">on_stop</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.HIVCare.prob" id="toc-stisim.interventions.hiv_interventions.HIVCare.prob" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.HIVCare.prob">prob</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.HIVCare.refer" id="toc-stisim.interventions.hiv_interventions.HIVCare.refer" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.HIVCare.refer">refer</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.HIVCare.step" id="toc-stisim.interventions.hiv_interventions.HIVCare.step" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.HIVCare.step">step</a></li>
+  <li><a href="#stisim.interventions.hiv_interventions.HIVCare.update" id="toc-stisim.interventions.hiv_interventions.HIVCare.update" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.HIVCare.update">update</a></li>
   </ul></li>
   </ul></li>
   <li><a href="#stisim.interventions.hiv_interventions.HIVDx" id="toc-stisim.interventions.hiv_interventions.HIVDx" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.HIVDx">HIVDx</a>
   <ul class="collapse">
-  <li><a href="#parameters-1" id="toc-parameters-1" class="nav-link" data-scroll-target="#parameters-1">Parameters</a></li>
+  <li><a href="#parameters-3" id="toc-parameters-3" class="nav-link" data-scroll-target="#parameters-3">Parameters</a></li>
   </ul></li>
   <li><a href="#stisim.interventions.hiv_interventions.HIVTest" id="toc-stisim.interventions.hiv_interventions.HIVTest" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.HIVTest">HIVTest</a>
   <ul class="collapse">
-  <li><a href="#parameters-2" id="toc-parameters-2" class="nav-link" data-scroll-target="#parameters-2">Parameters</a></li>
+  <li><a href="#parameters-4" id="toc-parameters-4" class="nav-link" data-scroll-target="#parameters-4">Parameters</a></li>
   </ul></li>
   <li><a href="#stisim.interventions.hiv_interventions.InfantHIVTest" id="toc-stisim.interventions.hiv_interventions.InfantHIVTest" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.InfantHIVTest">InfantHIVTest</a>
   <ul class="collapse">
-  <li><a href="#parameters-3" id="toc-parameters-3" class="nav-link" data-scroll-target="#parameters-3">Parameters</a></li>
+  <li><a href="#parameters-5" id="toc-parameters-5" class="nav-link" data-scroll-target="#parameters-5">Parameters</a></li>
   </ul></li>
   <li><a href="#stisim.interventions.hiv_interventions.Prep" id="toc-stisim.interventions.hiv_interventions.Prep" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.Prep">Prep</a>
   <ul class="collapse">
-  <li><a href="#parameters-4" id="toc-parameters-4" class="nav-link" data-scroll-target="#parameters-4">Parameters</a></li>
+  <li><a href="#parameters-6" id="toc-parameters-6" class="nav-link" data-scroll-target="#parameters-6">Parameters</a></li>
   </ul></li>
   <li><a href="#stisim.interventions.hiv_interventions.VMMC" id="toc-stisim.interventions.hiv_interventions.VMMC" class="nav-link" data-scroll-target="#stisim.interventions.hiv_interventions.VMMC">VMMC</a>
   <ul class="collapse">
-  <li><a href="#parameters-5" id="toc-parameters-5" class="nav-link" data-scroll-target="#parameters-5">Parameters</a></li>
+  <li><a href="#parameters-7" id="toc-parameters-7" class="nav-link" data-scroll-target="#parameters-7">Parameters</a></li>
   </ul></li>
   </ul></li>
   </ul></li>
@@ -631,7 +648,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <div class="toc-actions"><ul><li><a href="https://github.com/starsimhub/stisim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../api/interventions.base_interventions.html"><strong>Interventions</strong></a></li><li class="breadcrumb-item"><a href="../api/interventions.hiv_interventions.html">hiv_interventions</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../api/interventions.base_interventions.html"><strong>Interventions</strong></a></li><li class="breadcrumb-item"><a href="../api/interventions.hiv_interventions.html">hiv_interventions</a></li></ol></nav></header>
 
 
 
@@ -653,25 +670,29 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <tbody>
 <tr class="odd">
 <td><a href="#stisim.interventions.hiv_interventions.ART">ART</a></td>
-<td>Antiretroviral therapy intervention.</td>
+<td>Antiretroviral therapy: the treatment of HIV.</td>
 </tr>
 <tr class="even">
+<td><a href="#stisim.interventions.hiv_interventions.HIVCare">HIVCare</a></td>
+<td>HIV care: being in care after referral (e.g.&nbsp;a diagnosis), being lost to follow-up, and returning. With it, ART</td>
+</tr>
+<tr class="odd">
 <td><a href="#stisim.interventions.hiv_interventions.HIVDx">HIVDx</a></td>
 <td>HIV diagnostic product used by :class:<code>HIVTest</code>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#stisim.interventions.hiv_interventions.HIVTest">HIVTest</a></td>
 <td>HIV-specific testing intervention.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#stisim.interventions.hiv_interventions.InfantHIVTest">InfantHIVTest</a></td>
 <td>HIV test for infants born to mothers diagnosed during pregnancy.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#stisim.interventions.hiv_interventions.Prep">Prep</a></td>
 <td>Pre-exposure prophylaxis (PrEP).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#stisim.interventions.hiv_interventions.VMMC">VMMC</a></td>
 <td>Voluntary medical male circumcision.</td>
 </tr>
@@ -685,20 +706,23 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    vls_coverage<span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    smoothness<span class="op">=</span><span class="dv">0</span>,</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    format_priority<span class="op">=</span><span class="st">'n'</span>,</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Antiretroviral therapy intervention.</p>
-<p>Requires HIVTest (or equivalent) to diagnose agents first — ART only initiates agents who have hiv.diagnosed=True. A warning is raised if no HIVTest is found in the sim.</p>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="st">'art'</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Antiretroviral therapy: the treatment of HIV.</p>
+<p>ART is a declared module of its own, given with the interventions (<code>interventions=[sti.HIVTest(), sti.ART()]</code>). Its states are those of treatment: never treated (<code>art_naive</code>), on ART and virally suppressed (<code>on_effective_art</code>) or not (<code>on_nonsuppressive_art</code>), and off it after being on it (<code>art_discontinued</code>). Its transitions are death on ART (<code>art_death</code>), stopping it early (<code>dropout</code>, at <code>rate_art_dropout</code>), and death of AIDS after stopping it, once the CD4 count falls to zero (<code>post_art_death</code>, with probability <code>p_post_art_death</code>). It modifies HIV: those it has treated stay in the stage of HIV they were in, which no longer progresses (HIV’s <code>latency</code>, <code>progression</code>, and <code>aids_death</code> are stopped for them), those on it do not die at HIV’s rate by CD4 count (<code>hiv_death</code>) but at its own, and their infectiousness is multiplied by its efficacy (<code>trans_multiplier()</code>). It also holds the CD4 count on it and after stopping it, and starting and stopping it (<code>start_art()</code>, <code>stop_art()</code>). It registers itself with HIV (<code>sti.HIV.add_treatment()</code>). ART’s parameters can also be given to HIV (e.g.&nbsp;<code>sti.HIV(dur_on_art=...)</code>), which passes them on.</p>
+<p>Requires HIVTest (or equivalent) to diagnose agents first — ART only initiates agents who have been referred (HIV’s <code>refer()</code>) after a diagnosis. A warning is raised if no HIVTest is found in the sim.</p>
 <section id="processing-flow-each-timestep" class="level4 doc-section doc-section-processing-flow-each-timestep">
 <h4 class="doc-section doc-section-processing-flow-each-timestep anchored" data-anchor-id="processing-flow-each-timestep">Processing flow each timestep</h4>
 <ol type="1">
+<li>Care seeking is updated, and HIV care (<code>sti.HIVCare</code>, if any) and changes of suppression on ART are run</li>
 <li>Agents scheduled to stop ART are removed</li>
 <li>Agents whose scheduled ART start has arrived (ti_art == this timestep and not on_art) are filtered by art_initiation probability</li>
-<li>If coverage is specified: agents are added/removed to match the target number, prioritized by CD4 count and care-seeking propensity</li>
+<li>If coverage is specified: agents are added/removed to match the target number, prioritized by <code>art_priority</code> (by default, CD4 count and care-seeking propensity)</li>
 <li>If no coverage is specified: all who pass art_initiation go on ART (no capacity constraint)</li>
-<li>Mothers on ART reduce infant susceptibility (prenatal via MaternalNet, postnatal via BreastfeedingNet) by pmtct_efficacy</li>
+<li>Mothers on ART reduce infant susceptibility (prenatal via PrenatalNet, postnatal via BreastfeedingNet) by pmtct_efficacy</li>
 </ol>
-<p>The scheduling (setting ti_art) is owned by the testing intervention that diagnoses the agent (HIVTest, ANCTest). ART here is passive: it picks up whoever is ready to start.</p>
+<p>The scheduling (setting ti_art) is owned by the testing intervention that diagnoses the agent (HIVTest, ANCTest), through HIV’s <code>refer()</code>. ART here is passive: it picks up whoever is ready to start.</p>
 <p>Coverage is parsed by :func:<code>parse_coverage</code> and accepts: - <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a>: no coverage target; treat all who initiate (default) - Scalar (e.g.&nbsp;<code>0.8</code>): constant proportion of infected on ART - Dict: <code>{'year': [...], 'value': [...]}</code> — interpolated to yearvec - Dict with mixed format: <code>{'year': [...], 'value': [...], 'format': ['n','n','p','p']}</code> - Single-column DataFrame: index=years, column <code>n_art</code> or <code>p_art</code> - Dual-column DataFrame: both <code>n_art</code> and <code>p_art</code> columns — uses <code>format_priority</code> to resolve (default: <code>n_art</code> when non-NaN) - Stratified DataFrame: columns Year, AgeBin (e.g.&nbsp;<code>[15,25)</code>), and optionally Gender/Sex, plus a numeric value column</p>
 <p>Intervention ordering: HIVTest must appear before ART in the interventions list so that agents diagnosed this timestep can initiate ART in the same step.</p>
 </section>
@@ -729,13 +753,13 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <tr class="odd">
 <td>pmtct_efficacy</td>
 <td></td>
-<td>efficacy of maternal ART in reducing infant susceptibility to HIV (default 0.96). Applied to both prenatal (MaternalNet) and postnatal (BreastfeedingNet) transmission. Set to 1.0 for complete protection (previous default behavior).</td>
+<td>efficacy of maternal ART in reducing infant susceptibility to HIV (default 0.96). Applied to both prenatal (PrenatalNet) and postnatal (BreastfeedingNet) transmission. Set to 1.0 for complete protection (previous default behavior).</td>
 <td><em>required</em></td>
 </tr>
 <tr class="even">
 <td>vls_coverage</td>
 <td></td>
-<td>stock target for the fraction of agents on ART who are virally suppressed. Accepts the same formats as <code>coverage</code> (scalar, time-varying dict, DataFrame, or age/sex-stratified DataFrame) but must be a proportion. Corrected each step by :meth:<code>vls_stock_correction</code>. Operates in tandem with <code>p_effective_art</code> (see <code>pars</code> above), the same way <code>coverage</code> operates alongside <code>art_initiation</code>: <code>p_effective_art</code> sets the per-initiate probability of starting suppressed, <code>vls_coverage</code> reconciles the resulting stock to observed data. Default <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a> means no correction; missing strata in a stratified input default to 100%.</td>
+<td>stock target for the fraction of agents on ART who are virally suppressed. Accepts the same formats as <code>coverage</code> (scalar, time-varying dict, DataFrame, or age/sex-stratified DataFrame) but must be a proportion. Corrected each step by :meth:<code>vls_stock_correction</code>. Operates in tandem with <code>p_effective_art</code>, the same way <code>coverage</code> operates alongside <code>art_initiation</code>: <code>p_effective_art</code> sets the per-initiate probability of starting suppressed, <code>vls_coverage</code> reconciles the resulting stock to observed data. Default <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a> means no correction; missing strata in a stratified input default to 100%.</td>
 <td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
 </tr>
 <tr class="odd">
@@ -749,6 +773,12 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <td></td>
 <td>when both n_art and p_art are non-NaN, prefer this format (‘n’ or ‘p’, default ‘n’)</td>
 <td><code>'n'</code></td>
+</tr>
+<tr class="odd">
+<td>pars</td>
+<td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
+<td>the other parameters, as listed in <code>define_pars()</code> below (e.g.&nbsp;<code>dur_on_art</code>, <code>effective_art_efficacy</code>, <code>rel_art_mortality_effective</code>, <code>art_priority</code>, <code>rate_failure</code>, <code>rate_regain</code>), also as keywords</td>
+<td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -784,7 +814,32 @@ art = sti.ART(coverage=pd.read_csv('art_coverage.csv').set_index('year'))
 df = pd.read_csv('n_art.csv').set_index('year')
 df['p_art'] = np.nan
 df.loc[2023:, 'p_art'] = 0.90
-art = sti.ART(coverage=df)</code></pre>
+art = sti.ART(coverage=df)
+
+# Treatment failure and regaining suppression, and starting those with AIDS first under a target
+art = sti.ART(coverage=0.5, rate_failure=ss.peryear(0.05), rate_regain=ss.peryear(0.5),
+              art_priority=lambda sim, uids: sim.diseases.hiv.aids[uids])</code></pre>
+</section>
+<section id="attributes" class="level4">
+<h4 class="anchored" data-anchor-id="attributes">Attributes</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#stisim.interventions.hiv_interventions.ART.care">care</a></td>
+<td>The care module (sti.HIVCare), if any: then ART starts only for those in care</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.interventions.hiv_interventions.ART.on_treatment">on_treatment</a></td>
+<td>On ART, suppressed or not</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="methods" class="level4">
 <h4 class="anchored" data-anchor-id="methods">Methods</h4>
@@ -801,14 +856,82 @@ art = sti.ART(coverage=df)</code></pre>
 <td>Adjust ART coverage to match data.</td>
 </tr>
 <tr class="even">
+<td><a href="#stisim.interventions.hiv_interventions.ART.art_death_rate">art_death_rate</a></td>
+<td>The rate of the transition art_death (see on_art_death_rate())</td>
+</tr>
+<tr class="odd">
+<td><a href="#stisim.interventions.hiv_interventions.ART.cd4_increase">cd4_increase</a></td>
+<td>Increase CD4 counts for people who are receiving treatment.</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.interventions.hiv_interventions.ART.dropout_rate">dropout_rate</a></td>
+<td>The rate of the transition dropout: of stopping ART early (rate_art_dropout)</td>
+</tr>
+<tr class="odd">
+<td><a href="#stisim.interventions.hiv_interventions.ART.init_care_seeking">init_care_seeking</a></td>
+<td>Set the care-seeking behavior of new agents</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.interventions.hiv_interventions.ART.on_art_death_rate">on_art_death_rate</a></td>
+<td>The annual rate of death of each agent on ART, times the multipliers by age (art_death_age) and time on ART (art_death_dur):</td>
+</tr>
+<tr class="odd">
+<td><a href="#stisim.interventions.hiv_interventions.ART.post_art_dwell">post_art_dwell</a></td>
+<td>As people stop ART (by stop_art() or dropout): the time until their CD4 count falls to zero, which depends on it, and when they die of AIDS (post_art_death)</td>
+</tr>
+<tr class="even">
 <td><a href="#stisim.interventions.hiv_interventions.ART.prioritize_art">prioritize_art</a></td>
 <td>Prioritize ART to n agents among those awaiting treatment</td>
+</tr>
+<tr class="odd">
+<td><a href="#stisim.interventions.hiv_interventions.ART.priority">priority</a></td>
+<td>Each agent’s priority for ART under a coverage target (higher starts first, and lower stops first): art_priority, or by default the lowest CD4 count over care seeking</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.interventions.hiv_interventions.ART.ready">ready</a></td>
+<td>Who can start ART: those in care, if there is a care module, else everyone (as a mask over <code>uids</code>, or all agents)</td>
+</tr>
+<tr class="odd">
+<td><a href="#stisim.interventions.hiv_interventions.ART.refer">refer</a></td>
+<td>Schedule ART to start at <code>ti</code> for those referred (e.g.&nbsp;diagnosed) and not on it already: through care, if there is a care module</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.interventions.hiv_interventions.ART.rel_trans_multiplier">rel_trans_multiplier</a></td>
+<td>The multiplier of HIV’s rel_trans of every agent (by UID), the modifier <code>infectiousness</code>: trans_multiplier() for those on ART, 1 for everyone else</td>
+</tr>
+<tr class="odd">
+<td><a href="#stisim.interventions.hiv_interventions.ART.set_suppression">set_suppression</a></td>
+<td>Make agents on ART virally suppressed (effective=True), or not</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.interventions.hiv_interventions.ART.start_art">start_art</a></td>
+<td>Put agents on ART: suppressed, or not; it takes them out of HIV’s natural history</td>
 </tr>
 <tr class="odd">
 <td><a href="#stisim.interventions.hiv_interventions.ART.step">step</a></td>
 <td>Apply ART at each timestep: stop ART for those scheduled, initiate for newly diagnosed,</td>
 </tr>
 <tr class="even">
+<td><a href="#stisim.interventions.hiv_interventions.ART.step_suppression">step_suppression</a></td>
+<td>Becoming unsuppressed (rate_failure), and suppressed again (rate_regain), on ART</td>
+</tr>
+<tr class="odd">
+<td><a href="#stisim.interventions.hiv_interventions.ART.stop_art">stop_art</a></td>
+<td>Take agents off ART (by default, those whose time on it is up); see post_art_dwell() for what follows</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.interventions.hiv_interventions.ART.trans_multiplier">trans_multiplier</a></td>
+<td>The multiplier of ART on the infectiousness of some agents on it: it reaches its full efficacy by a linear rise over</td>
+</tr>
+<tr class="odd">
+<td><a href="#stisim.interventions.hiv_interventions.ART.update_care_seeking">update_care_seeking</a></td>
+<td>Care seeking of new agents; pregnant women seek care more, which makes them much less likely to stop treatment</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.interventions.hiv_interventions.ART.update_cd4">update_cd4</a></td>
+<td>CD4 counts: rising on ART, and falling to 1 after it</td>
+</tr>
+<tr class="odd">
 <td><a href="#stisim.interventions.hiv_interventions.ART.vls_stock_correction">vls_stock_correction</a></td>
 <td>Correct viral suppression among agents already on ART toward the</td>
 </tr>
@@ -824,34 +947,285 @@ art = sti.ART(coverage=df)</code></pre>
 <p>Adjust ART coverage to match data.</p>
 <p>If <code>stratum_targets</code> is supplied, correction is done independently within each <code>(age_bin, sex)</code> stratum so that age/sex differentials in the input data are preserved. Otherwise, correction is done globally against <code>target_coverage</code>.</p>
 </section>
+<section id="stisim.interventions.hiv_interventions.ART.art_death_rate" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.art_death_rate">art_death_rate</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.art_death_rate(sim, uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The rate of the transition art_death (see on_art_death_rate())</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.ART.cd4_increase" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.cd4_increase">cd4_increase</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.cd4_increase(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Increase CD4 counts for people who are receiving treatment. Growth curves are calculated to match EMODs CD4 reconstitution equation for people who initiate treatment with a CD4 count of 50 (https://docs.idmod.org/projects/emod-hiv/en/latest/hiv-model-healthcare-systems.html) However, here we use a logistic growth function and assume that ART CD4 count depends on CD4 at initiation. Sources:</p>
+<pre><code>- https://i-base.info/guides/starting/cd4-increase
+- https://www.sciencedirect.com/science/article/pii/S1876034117302022
+- https://bmcinfectdis.biomedcentral.com/articles/10.1186/1471-2334-8-20</code></pre>
+</section>
+<section id="stisim.interventions.hiv_interventions.ART.dropout_rate" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.dropout_rate">dropout_rate</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.dropout_rate(sim, uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The rate of the transition dropout: of stopping ART early (rate_art_dropout)</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.ART.init_care_seeking" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.init_care_seeking">init_care_seeking</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.init_care_seeking()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Set the care-seeking behavior of new agents</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.ART.on_art_death_rate" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.on_art_death_rate">on_art_death_rate</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.on_art_death_rate(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The annual rate of death of each agent on ART, times the multipliers by age (art_death_age) and time on ART (art_death_dur):</p>
+<pre><code>- by default, the off-ART rate at the same CD4 count, times rel_art_mortality (by suppression, and by sex if not suppressed)
+- with art_death_table: its rate by time since the latest start of ART (`ti_art`; the row whose lower edge it has
+  reached) and CD4 count at that start (`cd4_preart`, interpolated), times rel_art_death_unsupp if not suppressed,
+  and HIV's rel_death, and rel_death_f for women</code></pre>
+</section>
+<section id="stisim.interventions.hiv_interventions.ART.post_art_dwell" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.post_art_dwell">post_art_dwell</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.post_art_dwell(sim, uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>As people stop ART (by stop_art() or dropout): the time until their CD4 count falls to zero, which depends on it, and when they die of AIDS (post_art_death)</p>
+</section>
 <section id="stisim.interventions.hiv_interventions.ART.prioritize_art" class="level5">
 <h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.prioritize_art">prioritize_art</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.prioritize_art(</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    sim,</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    n<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    awaiting_art_uids<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.prioritize_art(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    sim,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    n<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    awaiting_art_uids<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Prioritize ART to n agents among those awaiting treatment</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.ART.priority" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.priority">priority</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.priority(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each agent’s priority for ART under a coverage target (higher starts first, and lower stops first): art_priority, or by default the lowest CD4 count over care seeking</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.ART.ready" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.ready">ready</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.ready(uids<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Who can start ART: those in care, if there is a care module, else everyone (as a mask over <code>uids</code>, or all agents)</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.ART.refer" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.refer">refer</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.refer(uids, ti)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Schedule ART to start at <code>ti</code> for those referred (e.g.&nbsp;diagnosed) and not on it already: through care, if there is a care module</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.ART.rel_trans_multiplier" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.rel_trans_multiplier">rel_trans_multiplier</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.rel_trans_multiplier(sim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The multiplier of HIV’s rel_trans of every agent (by UID), the modifier <code>infectiousness</code>: trans_multiplier() for those on ART, 1 for everyone else</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.ART.set_suppression" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.set_suppression">set_suppression</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.set_suppression(uids, effective)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Make agents on ART virally suppressed (effective=True), or not</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.ART.start_art" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.start_art">start_art</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.start_art(</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    uids,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    p_effective_art<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    effective<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Put agents on ART: suppressed, or not; it takes them out of HIV’s natural history</p>
+<section id="parameters-1" class="level6 doc-section doc-section-parameters">
+<h6 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-1">Parameters</h6>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>uids</td>
+<td></td>
+<td>agents starting ART treatment</td>
+<td><em>required</em></td>
+</tr>
+<tr class="even">
+<td>p_effective_art</td>
+<td><a href="https://docs.python.org/3/builtins/functions.html#float">float</a> / <code>ss</code>.<code>Dist</code></td>
+<td>probability that each agent achieves viral suppression (effective ART) rather than non-suppressive ART. Pass a float to override <code>self.pars.p_effective_art</code>’s probability, or an already-initialized <code>ss.Dist</code> to use it directly. Defaults to <code>self.pars.p_effective_art</code> (default: always effective).</td>
+<td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
+</tr>
+<tr class="odd">
+<td>effective</td>
+<td><a href="https://docs.python.org/3/library/array.html#module-array">array</a></td>
+<td>whether each achieves viral suppression, chosen by the caller (e.g.&nbsp;a cascade of care with its own arms), in place of a draw; then <code>p_effective_art</code> is not used.</td>
+<td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
+</tr>
+</tbody>
+</table>
+</section>
 </section>
 <section id="stisim.interventions.hiv_interventions.ART.step" class="level5">
 <h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.step">step</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.step()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.step()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Apply ART at each timestep: stop ART for those scheduled, initiate for newly diagnosed, and correct coverage to match targets (per-stratum when stratified data is supplied, otherwise against the aggregate total).</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.ART.step_suppression" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.step_suppression">step_suppression</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.step_suppression()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Becoming unsuppressed (rate_failure), and suppressed again (rate_regain), on ART</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.ART.stop_art" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.stop_art">stop_art</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.stop_art(uids<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Take agents off ART (by default, those whose time on it is up); see post_art_dwell() for what follows</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.ART.trans_multiplier" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.trans_multiplier">trans_multiplier</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.trans_multiplier(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The multiplier of ART on the infectiousness of some agents on it: it reaches its full efficacy by a linear rise over time_to_art_efficacy (with an efficacy of 1, they do not transmit from the start)</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.ART.update_care_seeking" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.update_care_seeking">update_care_seeking</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.update_care_seeking()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Care seeking of new agents; pregnant women seek care more, which makes them much less likely to stop treatment</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.ART.update_cd4" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.update_cd4">update_cd4</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.update_cd4()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>CD4 counts: rising on ART, and falling to 1 after it</p>
 </section>
 <section id="stisim.interventions.hiv_interventions.ART.vls_stock_correction" class="level5">
 <h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.ART.vls_stock_correction">vls_stock_correction</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.vls_stock_correction(sim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.ART.vls_stock_correction(sim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Correct viral suppression among agents already on ART toward the <code>vls_coverage</code> target. Stratified targets are corrected per stratum so age/sex differentials in the input survive the ranking.</p>
+</section>
+</section>
+</section>
+<section id="stisim.interventions.hiv_interventions.HIVCare" class="level3">
+<h3 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.HIVCare">HIVCare</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.HIVCare(pars<span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>HIV care: being in care after referral (e.g.&nbsp;a diagnosis), being lost to follow-up, and returning. With it, ART starts only for people in care (see sti.ART, which runs it at the start of its own step, so its place in the list of interventions doesn’t matter).</p>
+<p>Its defaults reproduce sti.ART without it: people referred (by sti.HIVTest, after its dur_dx2tx) are in care at once, and stay in care, through ART and after it.</p>
+<p>Each rate can be a rate (e.g.&nbsp;<code>ss.peryear(0.1)</code>) or a function of the sim and the agents giving a rate per year for each (e.g.&nbsp;higher with AIDS).</p>
+<section id="parameters-2" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-2">Parameters</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>dur_link</td>
+<td><code>ss</code>.<code>Dist</code></td>
+<td>time from referral to being in care, when ART can start</td>
+<td><em>required</em></td>
+</tr>
+<tr class="even">
+<td>rate_loss</td>
+<td></td>
+<td>loss to follow-up of people in care and not on ART</td>
+<td><em>required</em></td>
+</tr>
+<tr class="odd">
+<td>rate_loss_art</td>
+<td></td>
+<td>loss to follow-up of people on ART, who stop it</td>
+<td><em>required</em></td>
+</tr>
+<tr class="even">
+<td>rate_return</td>
+<td></td>
+<td>return to care of people lost to follow-up, who can start ART again at once</td>
+<td><em>required</em></td>
+</tr>
+<tr class="odd">
+<td>p_lost_at_stop</td>
+<td><code>ss</code>.<a href="https://docs.starsim.org/api/distributions.html#starsim.distributions.bernoulli">bernoulli</a></td>
+<td>of being lost to follow-up on stopping ART for any other reason (otherwise they stay in care, and can restart it)</td>
+<td><em>required</em></td>
+</tr>
+</tbody>
+</table>
+<p>Example::</p>
+<pre><code>care = sti.HIVCare(dur_link=ss.expon(ss.years(1)), rate_loss=ss.peryear(0.1), rate_loss_art=ss.peryear(0.05), rate_return=ss.peryear(0.3))
+sim = sti.Sim(diseases='hiv', interventions=[sti.HIVTest(test_prob_data=0.2), care, sti.ART()])</code></pre>
+</section>
+<section id="methods-1" class="level4">
+<h4 class="anchored" data-anchor-id="methods-1">Methods</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#stisim.interventions.hiv_interventions.HIVCare.lose">lose</a></td>
+<td>Lose people to follow-up</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.interventions.hiv_interventions.HIVCare.on_stop">on_stop</a></td>
+<td>People stopping ART are lost to follow-up with probability p_lost_at_stop</td>
+</tr>
+<tr class="odd">
+<td><a href="#stisim.interventions.hiv_interventions.HIVCare.prob">prob</a></td>
+<td>The probability in a step of HIV’s of each agent’s rate <code>key</code></td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.interventions.hiv_interventions.HIVCare.refer">refer</a></td>
+<td>People referred at <code>ti</code> are in care after dur_link, when ART can start (ART’s ti_art)</td>
+</tr>
+<tr class="odd">
+<td><a href="#stisim.interventions.hiv_interventions.HIVCare.step">step</a></td>
+<td>Run by sti.ART at the start of its step (see update())</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.interventions.hiv_interventions.HIVCare.update">update</a></td>
+<td>Linkage, loss to follow-up, and return to care, in this step (called by sti.ART)</td>
+</tr>
+</tbody>
+</table>
+<section id="stisim.interventions.hiv_interventions.HIVCare.lose" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.HIVCare.lose">lose</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.HIVCare.lose(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Lose people to follow-up</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.HIVCare.on_stop" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.HIVCare.on_stop">on_stop</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.HIVCare.on_stop(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>People stopping ART are lost to follow-up with probability p_lost_at_stop</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.HIVCare.prob" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.HIVCare.prob">prob</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.HIVCare.prob(key, uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The probability in a step of HIV’s of each agent’s rate <code>key</code></p>
+</section>
+<section id="stisim.interventions.hiv_interventions.HIVCare.refer" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.HIVCare.refer">refer</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.HIVCare.refer(uids, ti, art)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>People referred at <code>ti</code> are in care after dur_link, when ART can start (ART’s ti_art)</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.HIVCare.step" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.HIVCare.step">step</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.HIVCare.step()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Run by sti.ART at the start of its step (see update())</p>
+</section>
+<section id="stisim.interventions.hiv_interventions.HIVCare.update" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.HIVCare.update">update</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.HIVCare.update(art)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Linkage, loss to follow-up, and return to care, in this step (called by sti.ART)</p>
 </section>
 </section>
 </section>
 <section id="stisim.interventions.hiv_interventions.HIVDx" class="level3">
 <h3 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.HIVDx">HIVDx</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.HIVDx(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.HIVDx(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>HIV diagnostic product used by :class:<code>HIVTest</code>.</p>
 <p>A simple perfect-sensitivity test that classifies agents as positive (infected) or negative (susceptible) based on their current HIV state.</p>
-<section id="parameters-1" class="level4 doc-section doc-section-parameters">
-<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-1">Parameters</h4>
+<section id="parameters-3" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-3">Parameters</h4>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -880,29 +1254,29 @@ art = sti.ART(coverage=df)</code></pre>
 </section>
 <section id="stisim.interventions.hiv_interventions.HIVTest" class="level3">
 <h3 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.HIVTest">HIVTest</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.HIVTest(</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    product<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    pars<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    test_prob_data<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    years<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    start<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    eligibility<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    newborn_test<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.HIVTest(</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    product<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>    pars<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>    test_prob_data<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>    years<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>    start<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>    eligibility<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>    newborn_test<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
+<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>HIV-specific testing intervention.</p>
 <p>Tests eligible agents for HIV; positive results set hiv.diagnosed=True, which is a prerequisite for ART initiation. By default, only undiagnosed agents are eligible.</p>
 <p>The testing → diagnosis → ART pipeline works as follows:</p>
 <pre><code>1. HIVTest tests eligible agents each timestep (annual probability, converted via ss.probperyear)
 2. Positive results set hiv.diagnosed=True and hiv.ti_diagnosed
-3. HIVTest samples dur_dx2tx and sets hiv.ti_art = ti + delay (scheduled start)
+3. HIVTest samples dur_dx2tx and refers them to treatment, to start at ti + delay (hiv.refer(), which sets ART's ti_art)
 4. ART picks up agents whose ti_art == current ti (and not yet on_art),
    filters by art_initiation, and puts them on ART
 5. If coverage data is provided, ART corrects to match targets</code></pre>
-<section id="parameters-2" class="level4 doc-section doc-section-parameters">
-<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-2">Parameters</h4>
+<section id="parameters-4" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-4">Parameters</h4>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -928,7 +1302,7 @@ art = sti.ART(coverage=df)</code></pre>
 <tr class="odd">
 <td>test_prob_data</td>
 <td></td>
-<td>annual testing probability (if <code>dt_scale=True</code>, the default). A value of 0.1 means ~10% of eligible agents tested per year. To specify a per-timestep probability instead, set <code>dt_scale=False</code>.</td>
+<td>annual testing probability (if <code>dt_scale=True</code>, the default). A value of 0.1 means ~10% of eligible agents tested per year. To specify a per-timestep probability instead, set <code>dt_scale=False</code>. May also be a function <code>f(sim, uids)</code> giving a probability for each agent (e.g.&nbsp;by group or CD4 count).</td>
 <td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
 </tr>
 <tr class="even">
@@ -958,12 +1332,12 @@ art = sti.ART(coverage=df)</code></pre>
 <tr class="even">
 <td>newborn_test (</td>
 <td></td>
-<td>class:<code>InfantHIVTest</code>): if supplied, schedules an infant HIV test at delivery for unborn children of mothers who test positive (requires <a href="https://docs.starsim.org/api/networks.html#starsim.networks.MaternalNet" title="0"><code>ss.MaternalNet</code></a> and <a href="https://docs.starsim.org/api/demographics.html#starsim.demographics.Pregnancy" title="0"><code>ss.Pregnancy</code></a> in the sim).</td>
+<td>class:<code>InfantHIVTest</code>): if supplied, schedules an infant HIV test at delivery for unborn children of mothers who test positive (requires <a href="https://docs.starsim.org/api/networks.html#starsim.networks.PrenatalNet" title="0"><code>ss.PrenatalNet</code></a> and <a href="https://docs.starsim.org/api/demographics.html#starsim.demographics.Pregnancy" title="0"><code>ss.Pregnancy</code></a> in the sim).</td>
 <td><em>required</em></td>
 </tr>
 <tr class="odd">
 <td>dur_dx2tx</td>
-<td><code>ss</code>.<a href="https://docs.starsim.org/api/distributions.html#starsim.distributions.Dist">Dist</a></td>
+<td><code>ss</code>.<code>Dist</code></td>
 <td>delay from diagnosis to scheduled ART start (default: <code>ss.constant(0)</code>, no delay). May be passed directly or via the <code>pars</code> dict. Example: <code>ss.constant(ss.years(0.5))</code> for a 6-month delay.</td>
 <td><em>required</em></td>
 </tr>
@@ -994,24 +1368,19 @@ anc_test = sti.HIVTest(
     test_prob_data=0.9,
     dt_scale=False,
     name='anc_test',
-    eligibility=lambda sim: sim.demographics.pregnancy.tri1_uids[
-        ~sim.diseases.hiv.diagnosed[sim.demographics.pregnancy.tri1_uids]
-    ],
+    eligibility=lambda sim: (sim.demographics.pregnancy.P &amp; (sim.demographics.pregnancy.P.time_in &lt; ss.weeks(13))
+                             &amp; ~sim.diseases.hiv.diagnosed),
 )</code></pre>
 </section>
 </section>
 <section id="stisim.interventions.hiv_interventions.InfantHIVTest" class="level3">
 <h3 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.InfantHIVTest">InfantHIVTest</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.InfantHIVTest(</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    test_prob<span class="op">=</span><span class="fl">1.0</span>,</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.InfantHIVTest(name<span class="op">=</span><span class="va">None</span>, label<span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>HIV test for infants born to mothers diagnosed during pregnancy.</p>
 <p>Scheduled by :class:<code>HIVTest</code> (via <code>newborn_test=</code>) or :class:<code>ANCTest</code> when the mother tests positive. Fires only at the scheduled timestep. A positive result sets <code>hiv.diagnosed</code> on the infant, enabling ART linkage.</p>
-<section id="parameters-3" class="level4 doc-section doc-section-parameters">
-<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-3">Parameters</h4>
+<p>Every scheduled infant is tested.</p>
+<section id="parameters-5" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-5">Parameters</h4>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1023,12 +1392,6 @@ anc_test = sti.HIVTest(
 </thead>
 <tbody>
 <tr class="odd">
-<td>test_prob</td>
-<td><a href="https://docs.python.org/3/builtins/functions.html#float">float</a></td>
-<td>probability of the infant receiving the test once scheduled (default 1.0 — if scheduled, it happens)</td>
-<td><code>1.0</code></td>
-</tr>
-<tr class="even">
 <td>name, label</td>
 <td></td>
 <td>standard</td>
@@ -1040,23 +1403,23 @@ anc_test = sti.HIVTest(
 </section>
 <section id="stisim.interventions.hiv_interventions.Prep" class="level3">
 <h3 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.Prep">Prep</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.Prep(</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    pars<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    prep_eff<span class="op">=</span><span class="fl">0.8</span>,</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    prep_dur<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    prep_adh<span class="op">=</span><span class="fl">1.0</span>,</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    coverage<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    eligibility<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    smoothness<span class="op">=</span><span class="dv">0</span>,</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    format_priority<span class="op">=</span><span class="st">'n'</span>,</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.Prep(</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>    pars<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    prep_eff<span class="op">=</span><span class="fl">0.8</span>,</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>    prep_dur<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>    prep_adh<span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>    coverage<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>    eligibility<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>    smoothness<span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>    format_priority<span class="op">=</span><span class="st">'n'</span>,</span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Pre-exposure prophylaxis (PrEP).</p>
 <p>Any PrEP product (oral or injectable) is specified as a combination of three parameters: efficacy (<code>prep_eff</code>), adherence (<code>prep_adh</code>), and duration (<code>prep_dur</code>). <code>prep_adh</code> is a continuous multiplier which reduces the base efficacy (<code>prep_eff</code>), ranges from [0-1], default value is 1.0.</p>
 <p>The state of the intervention (<code>on_prep</code>/<code>prep_eff</code>/<code>prep_source</code>/<code></code>ti_prep_start<code>/</code>ti_prep_stop`<code>) lives on :class:</code>~stisim.diseases.hiv.HIV`. This excludes people from enrolling on multiple PrEP products at once.</p>
 <p>The <code>eligibility</code> callable defines the target population. It receives the <code>Sim</code> object and should return a boolean array over all agents. HIV-negative and not-already-on-PrEP filters are always applied on top, so eligibility only needs to express <em>who to target</em>, not the clinical preconditions.</p>
-<section id="parameters-4" class="level4 doc-section doc-section-parameters">
-<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-4">Parameters</h4>
+<section id="parameters-6" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-6">Parameters</h4>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1076,7 +1439,7 @@ anc_test = sti.HIVTest(
 <tr class="even">
 <td>prep_dur</td>
 <td></td>
-<td>course duration before renewal is needed, an <a href="https://docs.starsim.org/api/time.html#starsim.time.dur" title="0"><code>ss.dur</code></a>/Time value (default <code>ss.months(3)</code>)</td>
+<td>course duration before renewal is needed, an <code>ss.Duration</code>/Time value (default <code>ss.months(3)</code>)</td>
 <td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
 </tr>
 <tr class="odd">
@@ -1134,22 +1497,22 @@ interventions = [
 </section>
 <section id="stisim.interventions.hiv_interventions.VMMC" class="level3">
 <h3 class="anchored" data-anchor-id="stisim.interventions.hiv_interventions.VMMC">VMMC</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.VMMC(</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    pars<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    coverage<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    eligibility<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    smoothness<span class="op">=</span><span class="dv">0</span>,</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    format_priority<span class="op">=</span><span class="st">'n'</span>,</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>interventions.hiv_interventions.VMMC(</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>    pars<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    coverage<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>    eligibility<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>    smoothness<span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>    format_priority<span class="op">=</span><span class="st">'n'</span>,</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Voluntary medical male circumcision.</p>
-<p>Reduces male susceptibility to HIV acquisition (see <code>HIVPars.eff_circ</code>). Unlike ART, VMMC does not require diagnosis — it circumcises males up to a coverage target, prioritized by willingness (a random per-agent score).</p>
+<p>Reduces male susceptibility to HIV acquisition (see HIV’s <code>eff_circ</code>). Unlike ART, VMMC does not require diagnosis — it circumcises males up to a coverage target, prioritized by willingness (a random per-agent score).</p>
 <p>If no coverage is specified, VMMC does nothing. Coverage must be provided explicitly via the coverage parameter.</p>
 <p>Coverage is parsed by :func:<code>parse_coverage</code> (same formats as ART, using <code>n_vmmc</code>/<code>p_vmmc</code> column names). Age-only stratification is supported (no Gender column required, since VMMC is males-only).</p>
-<p>Circumcision status (<code>circumcised</code>/<code>circ_traditional</code>/<code>ti_circumcised</code>) and efficacy (<code>eff_circ</code>) live on :class:<a href="../api/diseases.hiv.html#stisim.diseases.hiv.HIV" title="0"><code>~stisim.diseases.hiv.HIV</code></a>, not on this intervention — see <code>HIV.circumcise()</code> and <code>HIVPars.eff_circ</code>. This lets other circumcision sources (e.g.&nbsp;non-program/traditional circumcision) share the same state and be included in this intervention’s “already circumcised” checks without going through VMMC at all.</p>
+<p>Circumcision status (<code>circumcised</code>/<code>circ_traditional</code>/<code>ti_circumcised</code>) and efficacy (<code>eff_circ</code>) live on :class:<a href="../api/diseases.hiv.html#stisim.diseases.hiv.HIV" title="0"><code>~stisim.diseases.hiv.HIV</code></a>, not on this intervention — see <code>HIV.circumcise()</code> and HIV’s <code>eff_circ</code>. This lets other circumcision sources (e.g.&nbsp;non-program/traditional circumcision) share the same state and be included in this intervention’s “already circumcised” checks without going through VMMC at all.</p>
 <p>In addition to program VMMC (the coverage-target logic above), this class can optionally also model non-program/traditional circumcision.</p>
-<section id="parameters-5" class="level4 doc-section doc-section-parameters">
-<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-5">Parameters</h4>
+<section id="parameters-7" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-7">Parameters</h4>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1221,15 +1584,50 @@ both = sti.VMMC(coverage=0.3, eligibility=lambda sim: sim.people.age &gt;= 25,
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1308,7 +1706,8 @@ both = sti.VMMC(coverage=0.3, eligibility=lambda sim: sim.people.age &gt;= 25,
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1317,8 +1716,69 @@ both = sti.VMMC(coverage=0.3, eligibility=lambda sim: sim.people.age &gt;= 25,
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1332,6 +1792,7 @@ both = sti.VMMC(coverage=0.3, eligibility=lambda sim: sim.people.age &gt;= 25,
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1494,44 +1955,54 @@ both = sti.VMMC(coverage=0.3, eligibility=lambda sim: sim.people.age &gt;= 25,
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1630,7 +2101,10 @@ both = sti.VMMC(coverage=0.3, eligibility=lambda sim: sim.people.age &gt;= 25,
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../api/interventions.gonorrhea_interventions.html" class="pagination-link" aria-label="gonorrhea_interventions">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">gonorrhea_interventions</span>
@@ -1649,7 +2123,7 @@ both = sti.VMMC(coverage=0.3, eligibility=lambda sim: sim.people.age &gt;= 25,
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for STIsim v1.7.0 (2026-09-29).<br>© 2024–2026, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for STIsim v2.0.0 (2026-12-11).<br>© 2024–2026, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/stisim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

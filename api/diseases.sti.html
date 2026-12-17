@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -76,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="..//assets/favicon.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-5a1953863e1f72ef3b996ef827f01ca7.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f147ff0edcba14fc1363cea39731a244.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-9d73b2f327211b430cd3ecc299e40db5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-f147ff0edcba14fc1363cea39731a244.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-1c599723a77879a8fd317e9cdd20ce79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -128,7 +129,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -151,6 +152,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -180,13 +182,19 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -280,6 +288,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -294,7 +303,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
@@ -302,8 +311,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <img src="../assets/starsim-logo.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -340,6 +348,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <a class="nav-link" href="../api/index.html"> 
 <span class="menu-text">API reference</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../parameters.html"> 
+<span class="menu-text">Parameters</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools tools-wide">
@@ -347,17 +359,18 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <a href="mailto:info@starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope-at-fill"></i></a>
     <a href="https://starsim-idm.slack.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-slack"></i></a>
     <a href="https://starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../api/diseases.sti.html"><strong>Diseases</strong></a></li><li class="breadcrumb-item"><a href="../api/diseases.sti.html">sti</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../api/diseases.sti.html"><strong>Diseases</strong></a></li><li class="breadcrumb-item"><a href="../api/diseases.sti.html">sti</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -365,7 +378,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -382,13 +395,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Core</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Core</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/sim.html" class="sidebar-item-text sidebar-link">
@@ -421,12 +431,6 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../api/calibration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">calibration</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../api/care_seeking.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">care_seeking</span></a>
   </div>
@@ -441,13 +445,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Diseases</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>Diseases</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/diseases.sti.html" class="sidebar-item-text sidebar-link active">
@@ -500,13 +501,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Interventions</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label"><strong>Interventions</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/interventions.base_interventions.html" class="sidebar-item-text sidebar-link">
@@ -541,36 +539,24 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Connectors</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label"><strong>Connectors</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/connectors.hiv_sti.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">connectors.hiv_sti</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../api/connectors.gud_syph.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">connectors.gud_syph</span></a>
-  </div>
-</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>HIVsim</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label"><strong>HIVsim</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/hivsim/sim.html" class="sidebar-item-text sidebar-link">
@@ -585,7 +571,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -593,40 +579,62 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   <ul>
   <li><a href="#classes" id="toc-classes" class="nav-link" data-scroll-target="#classes">Classes</a>
   <ul>
-  <li><a href="#stisim.diseases.sti.BaseSTI" id="toc-stisim.diseases.sti.BaseSTI" class="nav-link" data-scroll-target="#stisim.diseases.sti.BaseSTI">BaseSTI</a>
+  <li><a href="#stisim.diseases.sti.SEIS" id="toc-stisim.diseases.sti.SEIS" class="nav-link" data-scroll-target="#stisim.diseases.sti.SEIS">SEIS</a>
   <ul class="collapse">
   <li><a href="#parameters" id="toc-parameters" class="nav-link" data-scroll-target="#parameters">Parameters</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
   <li><a href="#attributes" id="toc-attributes" class="nav-link" data-scroll-target="#attributes">Attributes</a></li>
   <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a>
   <ul class="collapse">
-  <li><a href="#stisim.diseases.sti.BaseSTI.agehist" id="toc-stisim.diseases.sti.BaseSTI.agehist" class="nav-link" data-scroll-target="#stisim.diseases.sti.BaseSTI.agehist">agehist</a></li>
-  <li><a href="#stisim.diseases.sti.BaseSTI.init_results" id="toc-stisim.diseases.sti.BaseSTI.init_results" class="nav-link" data-scroll-target="#stisim.diseases.sti.BaseSTI.init_results">init_results</a></li>
-  <li><a href="#stisim.diseases.sti.BaseSTI.make_init_prev" id="toc-stisim.diseases.sti.BaseSTI.make_init_prev" class="nav-link" data-scroll-target="#stisim.diseases.sti.BaseSTI.make_init_prev">make_init_prev</a></li>
-  <li><a href="#stisim.diseases.sti.BaseSTI.set_outcomes" id="toc-stisim.diseases.sti.BaseSTI.set_outcomes" class="nav-link" data-scroll-target="#stisim.diseases.sti.BaseSTI.set_outcomes">set_outcomes</a></li>
-  <li><a href="#stisim.diseases.sti.BaseSTI.step" id="toc-stisim.diseases.sti.BaseSTI.step" class="nav-link" data-scroll-target="#stisim.diseases.sti.BaseSTI.step">step</a></li>
-  <li><a href="#stisim.diseases.sti.BaseSTI.validate_beta" id="toc-stisim.diseases.sti.BaseSTI.validate_beta" class="nav-link" data-scroll-target="#stisim.diseases.sti.BaseSTI.validate_beta">validate_beta</a></li>
+  <li><a href="#stisim.diseases.sti.SEIS.clear_infection" id="toc-stisim.diseases.sti.SEIS.clear_infection" class="nav-link" data-scroll-target="#stisim.diseases.sti.SEIS.clear_infection">clear_infection</a></li>
+  <li><a href="#stisim.diseases.sti.SEIS.init_results" id="toc-stisim.diseases.sti.SEIS.init_results" class="nav-link" data-scroll-target="#stisim.diseases.sti.SEIS.init_results">init_results</a></li>
+  <li><a href="#stisim.diseases.sti.SEIS.new_infected" id="toc-stisim.diseases.sti.SEIS.new_infected" class="nav-link" data-scroll-target="#stisim.diseases.sti.SEIS.new_infected">new_infected</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#stisim.diseases.sti.BaseSTIPars" id="toc-stisim.diseases.sti.BaseSTIPars" class="nav-link" data-scroll-target="#stisim.diseases.sti.BaseSTIPars">BaseSTIPars</a></li>
-  <li><a href="#stisim.diseases.sti.SEIS" id="toc-stisim.diseases.sti.SEIS" class="nav-link" data-scroll-target="#stisim.diseases.sti.SEIS">SEIS</a>
+  <li><a href="#stisim.diseases.sti.STIResults" id="toc-stisim.diseases.sti.STIResults" class="nav-link" data-scroll-target="#stisim.diseases.sti.STIResults">STIResults</a>
   <ul class="collapse">
-  <li><a href="#parameters-2" id="toc-parameters-2" class="nav-link" data-scroll-target="#parameters-2">Parameters</a></li>
   <li><a href="#methods-1" id="toc-methods-1" class="nav-link" data-scroll-target="#methods-1">Methods</a>
   <ul class="collapse">
-  <li><a href="#stisim.diseases.sti.SEIS.init_results" id="toc-stisim.diseases.sti.SEIS.init_results" class="nav-link" data-scroll-target="#stisim.diseases.sti.SEIS.init_results">init_results</a></li>
-  <li><a href="#stisim.diseases.sti.SEIS.set_prognoses" id="toc-stisim.diseases.sti.SEIS.set_prognoses" class="nav-link" data-scroll-target="#stisim.diseases.sti.SEIS.set_prognoses">set_prognoses</a></li>
-  <li><a href="#stisim.diseases.sti.SEIS.step_state" id="toc-stisim.diseases.sti.SEIS.step_state" class="nav-link" data-scroll-target="#stisim.diseases.sti.SEIS.step_state">step_state</a></li>
-  <li><a href="#stisim.diseases.sti.SEIS.wipe_dates" id="toc-stisim.diseases.sti.SEIS.wipe_dates" class="nav-link" data-scroll-target="#stisim.diseases.sti.SEIS.wipe_dates">wipe_dates</a></li>
+  <li><a href="#stisim.diseases.sti.STIResults.adults" id="toc-stisim.diseases.sti.STIResults.adults" class="nav-link" data-scroll-target="#stisim.diseases.sti.STIResults.adults">adults</a></li>
+  <li><a href="#stisim.diseases.sti.STIResults.age_strata" id="toc-stisim.diseases.sti.STIResults.age_strata" class="nav-link" data-scroll-target="#stisim.diseases.sti.STIResults.age_strata">age_strata</a></li>
+  <li><a href="#stisim.diseases.sti.STIResults.agehist" id="toc-stisim.diseases.sti.STIResults.agehist" class="nav-link" data-scroll-target="#stisim.diseases.sti.STIResults.agehist">agehist</a></li>
+  <li><a href="#stisim.diseases.sti.STIResults.define_sti_results" id="toc-stisim.diseases.sti.STIResults.define_sti_results" class="nav-link" data-scroll-target="#stisim.diseases.sti.STIResults.define_sti_results">define_sti_results</a></li>
+  <li><a href="#stisim.diseases.sti.STIResults.finalize_sti_results" id="toc-stisim.diseases.sti.STIResults.finalize_sti_results" class="nav-link" data-scroll-target="#stisim.diseases.sti.STIResults.finalize_sti_results">finalize_sti_results</a></li>
+  <li><a href="#stisim.diseases.sti.STIResults.record_sti_flows" id="toc-stisim.diseases.sti.STIResults.record_sti_flows" class="nav-link" data-scroll-target="#stisim.diseases.sti.STIResults.record_sti_flows">record_sti_flows</a></li>
+  <li><a href="#stisim.diseases.sti.STIResults.record_sti_stocks" id="toc-stisim.diseases.sti.STIResults.record_sti_stocks" class="nav-link" data-scroll-target="#stisim.diseases.sti.STIResults.record_sti_stocks">record_sti_stocks</a></li>
+  <li><a href="#stisim.diseases.sti.STIResults.set_age_results" id="toc-stisim.diseases.sti.STIResults.set_age_results" class="nav-link" data-scroll-target="#stisim.diseases.sti.STIResults.set_age_results">set_age_results</a></li>
+  <li><a href="#stisim.diseases.sti.STIResults.set_strata" id="toc-stisim.diseases.sti.STIResults.set_strata" class="nav-link" data-scroll-target="#stisim.diseases.sti.STIResults.set_strata">set_strata</a></li>
+  <li><a href="#stisim.diseases.sti.STIResults.sex_strata" id="toc-stisim.diseases.sti.STIResults.sex_strata" class="nav-link" data-scroll-target="#stisim.diseases.sti.STIResults.sex_strata">sex_strata</a></li>
+  <li><a href="#stisim.diseases.sti.STIResults.tally" id="toc-stisim.diseases.sti.STIResults.tally" class="nav-link" data-scroll-target="#stisim.diseases.sti.STIResults.tally">tally</a></li>
+  <li><a href="#stisim.diseases.sti.STIResults.transmitters" id="toc-stisim.diseases.sti.STIResults.transmitters" class="nav-link" data-scroll-target="#stisim.diseases.sti.STIResults.transmitters">transmitters</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#stisim.diseases.sti.STIPars" id="toc-stisim.diseases.sti.STIPars" class="nav-link" data-scroll-target="#stisim.diseases.sti.STIPars">STIPars</a></li>
+  </ul></li>
+  <li><a href="#functions" id="toc-functions" class="nav-link" data-scroll-target="#functions">Functions</a>
+  <ul>
+  <li><a href="#stisim.diseases.sti.by_sex" id="toc-stisim.diseases.sti.by_sex" class="nav-link" data-scroll-target="#stisim.diseases.sti.by_sex">by_sex</a>
+  <ul class="collapse">
+  <li><a href="#examples-1" id="toc-examples-1" class="nav-link" data-scroll-target="#examples-1">Examples</a></li>
+  </ul></li>
+  <li><a href="#stisim.diseases.sti.init_prev_by_group" id="toc-stisim.diseases.sti.init_prev_by_group" class="nav-link" data-scroll-target="#stisim.diseases.sti.init_prev_by_group">init_prev_by_group</a>
+  <ul class="collapse">
+  <li><a href="#parameters-1" id="toc-parameters-1" class="nav-link" data-scroll-target="#parameters-1">Parameters</a></li>
+  </ul></li>
+  <li><a href="#stisim.diseases.sti.lognorm_by_sex" id="toc-stisim.diseases.sti.lognorm_by_sex" class="nav-link" data-scroll-target="#stisim.diseases.sti.lognorm_by_sex">lognorm_by_sex</a>
+  <ul class="collapse">
+  <li><a href="#examples-2" id="toc-examples-2" class="nav-link" data-scroll-target="#examples-2">Examples</a></li>
+  </ul></li>
+  <li><a href="#stisim.diseases.sti.sexual_beta" id="toc-stisim.diseases.sti.sexual_beta" class="nav-link" data-scroll-target="#stisim.diseases.sti.sexual_beta">sexual_beta</a>
+  <ul class="collapse">
+  <li><a href="#parameters-2" id="toc-parameters-2" class="nav-link" data-scroll-target="#parameters-2">Parameters</a></li>
+  </ul></li>
   </ul></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/starsimhub/stisim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../api/diseases.sti.html"><strong>Diseases</strong></a></li><li class="breadcrumb-item"><a href="../api/diseases.sti.html">sti</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../api/diseases.sti.html"><strong>Diseases</strong></a></li><li class="breadcrumb-item"><a href="../api/diseases.sti.html">sti</a></li></ol></nav></header>
 
 
 
@@ -635,7 +643,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="stisim.diseases.sti" class="level1">
 <h1>diseases.sti</h1>
 <p><code>diseases.sti</code></p>
-<p>Template class for SEIS-type STIs Used for chlamydia, gonorrhea, and trich</p>
+<p>What STIsim’s diseases share: results by sex and age (<code>STIResults</code>), initial prevalence by group, and <code>SEIS</code>, the declared natural history of the curable STIs (chlamydia, gonorrhea, and trichomoniasis)</p>
 <section id="classes" class="level2">
 <h2 class="anchored" data-anchor-id="classes">Classes</h2>
 <table class="caption-top table">
@@ -647,36 +655,53 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="#stisim.diseases.sti.BaseSTI">BaseSTI</a></td>
-<td>Base class for sexually transmitted infections.</td>
-</tr>
-<tr class="even">
-<td><a href="#stisim.diseases.sti.BaseSTIPars">BaseSTIPars</a></td>
-<td>Base parameters shared by all STI disease modules.</td>
-</tr>
-<tr class="odd">
 <td><a href="#stisim.diseases.sti.SEIS">SEIS</a></td>
-<td>SEIS (Susceptible-Exposed-Infectious-Susceptible) disease template.</td>
+<td>The natural history of a curable STI, declared: susceptible, exposed, infectious, and susceptible again</td>
 </tr>
 <tr class="even">
-<td><a href="#stisim.diseases.sti.STIPars">STIPars</a></td>
-<td>Parameters for SEIS-type STI models.</td>
+<td><a href="#stisim.diseases.sti.STIResults">STIResults</a></td>
+<td>Results by sex and age group, shared by STIsim’s diseases</td>
 </tr>
 </tbody>
 </table>
-<section id="stisim.diseases.sti.BaseSTI" class="level3">
-<h3 class="anchored" data-anchor-id="stisim.diseases.sti.BaseSTI">BaseSTI</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.BaseSTI(</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    pars<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    init_prev_data<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    age_range<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    age_bins<span class="op">=</span>default_age_bins,</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    sex_keys<span class="op">=</span>default_sex_keys,</span>
+<section id="stisim.diseases.sti.SEIS" class="level3">
+<h3 class="anchored" data-anchor-id="stisim.diseases.sti.SEIS">SEIS</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.SEIS(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    pars<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    age_range<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    age_bins<span class="op">=</span>default_age_bins,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    sex_keys<span class="op">=</span>default_sex_keys,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    include_care<span class="op">=</span><span class="va">True</span>,</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Base class for sexually transmitted infections.</p>
-<p>Extends <a href="https://docs.starsim.org/api/diseases.html#starsim.diseases.Infection" title="0"><code>ss.Infection</code></a> with STI-specific transmission logic, including network-specific beta values, condom efficacy, and initial prevalence by sex and risk group. All STIsim disease modules inherit from this class.</p>
+<p>The natural history of a curable STI, declared: susceptible, exposed, infectious, and susceptible again</p>
+<p>People infected go through a latent period (<code>exposed</code>), then become infectious, with symptoms to come (<code>presymptomatic</code>) or with none (<code>asymptomatic</code>). Those with symptoms may seek care, and women may develop pelvic inflammatory disease (<code>pid</code>). Infections clear on their own, and everyone who clears is susceptible again. Used for chlamydia, gonorrhea, and trichomoniasis, which differ only in their parameters.</p>
+<p>States:</p>
+<ul>
+<li><code>susceptible</code></li>
+<li><code>exposed</code>: infected, not yet infectious</li>
+<li><code>presymptomatic</code>: infectious, with symptoms to come</li>
+<li><code>asymptomatic</code>: infectious, with no symptoms to come</li>
+<li><code>symptomatic</code>: infectious, with symptoms</li>
+<li><code>pid</code>: pelvic inflammatory disease (women)</li>
+</ul>
+<p><code>infectious</code> and <code>infected</code> (<code>exposed</code> too) are conditions over these.</p>
+<p>Transitions (each is an event that interventions can be triggered by, e.g.&nbsp;<code>who=ng.seek_care</code>):</p>
+<ul>
+<li><code>infection</code>: sexual transmission, from someone infectious</li>
+<li><code>mtct</code>: transmission from mother to child in pregnancy (if <code>beta_m2c</code> is given)</li>
+<li><code>onset</code>: the end of the latent period, <code>dur_exp</code> after infection, to <code>presymptomatic</code> (with probability <code>p_symp</code>) or <code>asymptomatic</code></li>
+<li><code>symptoms</code>: <code>dur_presymp</code> after becoming infectious</li>
+<li><code>seek_care</code>: a share <code>p_symp_care</code> of the symptomatic seek care, <code>dur_symp2care</code> after their symptoms start, if they still have them; they stay symptomatic</li>
+<li><code>clear_symp</code>: <code>dur_symp2clear</code> after symptoms start, whether or not they sought care</li>
+<li><code>clear_asymp</code>: <code>dur_asymp2clear</code> after becoming infectious</li>
+<li><code>persist</code>: a share <code>1 - p_clear</code> of asymptomatic women do not clear, for <code>dur_persist</code> (100 years by default)</li>
+<li><code>pid_onset</code>: a share <code>p_pid</code> of infected women develop PID, <code>dur_prepid</code> after becoming infectious</li>
+<li><code>seek_care_pid</code>: a share <code>p_pid_care</code> of women with PID seek care, <code>dur_pid2care</code> after PID starts</li>
+<li><code>clear_pid</code>: <code>dur_pid2clear</code> after PID starts</li>
+</ul>
+<p>Values that differ by sex are given with <code>sti.by_sex()</code> (e.g.&nbsp;<code>p_symp=sti.by_sex(0.35, 0.65)</code>), and lognormal durations that do with <code>sti.lognorm_by_sex()</code>.</p>
 <section id="parameters" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters">Parameters</h4>
 <table class="caption-top table">
@@ -690,49 +715,54 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </thead>
 <tbody>
 <tr class="odd">
-<td>name</td>
-<td><a href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></td>
-<td>Module name used for results and parameter routing.</td>
-<td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
-</tr>
-<tr class="even">
 <td>pars</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
-<td>Override default parameters from <code>BaseSTIPars</code>.</td>
-<td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
-</tr>
-<tr class="odd">
-<td>init_prev_data</td>
-<td></td>
-<td>Initial prevalence data (float or DataFrame by age/sex/risk group).</td>
+<td>parameter values, as for the keywords</td>
 <td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
 </tr>
 <tr class="even">
+<td>name</td>
+<td><a href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></td>
+<td>the name of the module</td>
+<td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
+</tr>
+<tr class="odd">
 <td>age_range</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></td>
-<td>Age range used for the main (adult) prevalence results. Default: [15, 50].</td>
+<td>age range of the main (adult) results, e.g.&nbsp;prevalence (default [15, 65])</td>
 <td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>age_bins</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></td>
-<td>Bin edges for age-stratified results; <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a> skips them entirely.</td>
+<td>bin edges for age-stratified results; <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a> skips them</td>
 <td><code>default_age_bins</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>sex_keys</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
-<td>Sex strata for results, mapping result suffix to a people attribute; <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a> skips sex-stratified results, keeping only the whole-population ones.</td>
+<td>sex strata for results; <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a> skips sex-stratified results</td>
 <td><code>default_sex_keys</code></td>
 </tr>
+<tr class="even">
+<td>include_care</td>
+<td><a href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></td>
+<td>whether to define the results of care (care seekers, test outcomes, treatments)</td>
+<td><a href="https://docs.python.org/3/builtins/constants.html#True" title="1"><code>True</code></a></td>
+</tr>
 <tr class="odd">
-<td>**kwargs</td>
-<td></td>
-<td>Additional parameters passed to <code>update_pars</code>.</td>
+<td>kwargs</td>
+<td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
+<td>parameter values (e.g.&nbsp;<code>beta_m2f=0.06</code>), <code>init_prev</code>, or <code>label</code></td>
 <td><code>{}</code></td>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="examples" class="level4 doc-section doc-section-examples">
+<h4 class="doc-section doc-section-examples anchored" data-anchor-id="examples">Examples</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>ng <span class="op">=</span> sti.Gonorrhea(beta_m2f<span class="op">=</span><span class="fl">0.08</span>, init_prev<span class="op">=</span><span class="fl">0.02</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(diseases<span class="op">=</span>ng, n_agents<span class="op">=</span><span class="dv">5000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="attributes" class="level4">
 <h4 class="anchored" data-anchor-id="attributes">Attributes</h4>
@@ -745,8 +775,16 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="#stisim.diseases.sti.BaseSTI.treatable">treatable</a></td>
-<td>Assume infected people are treatable, can be overwritten in subclasses</td>
+<td><a href="#stisim.diseases.sti.SEIS.infected">infected</a></td>
+<td>Who is infected, including the latent period</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.diseases.sti.SEIS.infectious">infectious</a></td>
+<td>Who is infectious: all but the latent period</td>
+</tr>
+<tr class="odd">
+<td><a href="#stisim.diseases.sti.SEIS.treatable">treatable</a></td>
+<td>Who a treatment can cure: everyone infected</td>
 </tr>
 </tbody>
 </table>
@@ -762,52 +800,208 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="#stisim.diseases.sti.BaseSTI.agehist">agehist</a></td>
-<td>Return an age histogram</td>
+<td><a href="#stisim.diseases.sti.SEIS.clear_infection">clear_infection</a></td>
+<td>Cure people (e.g.&nbsp;treated): they are susceptible again</td>
 </tr>
 <tr class="even">
-<td><a href="#stisim.diseases.sti.BaseSTI.init_results">init_results</a></td>
+<td><a href="#stisim.diseases.sti.SEIS.init_results">init_results</a></td>
 <td>Initialize results</td>
 </tr>
 <tr class="odd">
-<td><a href="#stisim.diseases.sti.BaseSTI.make_init_prev">make_init_prev</a></td>
-<td>Initialize prevalence by sex and risk group</td>
-</tr>
-<tr class="even">
-<td><a href="#stisim.diseases.sti.BaseSTI.set_outcomes">set_outcomes</a></td>
-<td>Set prognoses for newly infected agents and track transmission routes.</td>
-</tr>
-<tr class="odd">
-<td><a href="#stisim.diseases.sti.BaseSTI.step">step</a></td>
-<td>Override to pass network indices to set_outcomes for MTCT tracking</td>
-</tr>
-<tr class="even">
-<td><a href="#stisim.diseases.sti.BaseSTI.validate_beta">validate_beta</a></td>
-<td>Map disease-specific transmission parameters onto the betamap.</td>
+<td><a href="#stisim.diseases.sti.SEIS.new_infected">new_infected</a></td>
+<td>Who was infected in this step, as a boolean array: everyone who entered the latent period, by transmission or seeded at the start</td>
 </tr>
 </tbody>
 </table>
-<section id="stisim.diseases.sti.BaseSTI.agehist" class="level5">
-<h5 class="anchored" data-anchor-id="stisim.diseases.sti.BaseSTI.agehist">agehist</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.BaseSTI.agehist(a)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Return an age histogram</p>
+<section id="stisim.diseases.sti.SEIS.clear_infection" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.diseases.sti.SEIS.clear_infection">clear_infection</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.SEIS.clear_infection(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Cure people (e.g.&nbsp;treated): they are susceptible again</p>
 </section>
-<section id="stisim.diseases.sti.BaseSTI.init_results" class="level5">
-<h5 class="anchored" data-anchor-id="stisim.diseases.sti.BaseSTI.init_results">init_results</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.BaseSTI.init_results()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="stisim.diseases.sti.SEIS.init_results" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.diseases.sti.SEIS.init_results">init_results</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.SEIS.init_results()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Initialize results</p>
 </section>
-<section id="stisim.diseases.sti.BaseSTI.make_init_prev" class="level5">
-<h5 class="anchored" data-anchor-id="stisim.diseases.sti.BaseSTI.make_init_prev">make_init_prev</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.BaseSTI.make_init_prev(uids<span class="op">=</span><span class="va">None</span>, data<span class="op">=</span><span class="va">None</span>, active<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Initialize prevalence by sex and risk group</p>
+<section id="stisim.diseases.sti.SEIS.new_infected" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.diseases.sti.SEIS.new_infected">new_infected</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.SEIS.new_infected()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Who was infected in this step, as a boolean array: everyone who entered the latent period, by transmission or seeded at the start</p>
 </section>
-<section id="stisim.diseases.sti.BaseSTI.set_outcomes" class="level5">
-<h5 class="anchored" data-anchor-id="stisim.diseases.sti.BaseSTI.set_outcomes">set_outcomes</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.BaseSTI.set_outcomes(uids, sources, net_ids<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Set prognoses for newly infected agents and track transmission routes.</p>
-<section id="parameters-1" class="level6 doc-section doc-section-parameters">
-<h6 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-1">Parameters</h6>
+</section>
+</section>
+<section id="stisim.diseases.sti.STIResults" class="level3">
+<h3 class="anchored" data-anchor-id="stisim.diseases.sti.STIResults">STIResults</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.STIResults()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Results by sex and age group, shared by STIsim’s diseases</p>
+<p>A disease that uses it calls <code>set_strata()</code> when it is made; in a sim, it provides <code>infected</code> and <code>susceptible</code> (boolean arrays) and <code>new_infected()</code>, the people infected in the current step.</p>
+<section id="methods-1" class="level4">
+<h4 class="anchored" data-anchor-id="methods-1">Methods</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#stisim.diseases.sti.STIResults.adults">adults</a></td>
+<td>Who is in the age range of the main results</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.diseases.sti.STIResults.age_strata">age_strata</a></td>
+<td>The age groups, as pairs of bin edges</td>
+</tr>
+<tr class="odd">
+<td><a href="#stisim.diseases.sti.STIResults.agehist">agehist</a></td>
+<td>Return an age histogram</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.diseases.sti.STIResults.define_sti_results">define_sti_results</a></td>
+<td>Define the results of infection by sex and age, of care, and of the routes of transmission (those already defined, e.g.&nbsp;by <a href="https://docs.starsim.org/api/diseases.html#starsim.diseases.AgentDisease" title="0"><code>ss.AgentDisease</code></a>, are kept)</td>
+</tr>
+<tr class="odd">
+<td><a href="#stisim.diseases.sti.STIResults.finalize_sti_results">finalize_sti_results</a></td>
+<td>Total the new infections, once they are scaled</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.diseases.sti.STIResults.record_sti_flows">record_sti_flows</a></td>
+<td>Count the new infections of the step by sex and age (with <code>t</code> from <code>tally()</code>), and the incidence among those susceptible at its start; incidence is counted at acquisition, including the infections seeded at the start</td>
+</tr>
+<tr class="odd">
+<td><a href="#stisim.diseases.sti.STIResults.record_sti_stocks">record_sti_stocks</a></td>
+<td>Count infections by sex and age at the start of the step (with <code>t</code> from <code>tally()</code>), and the susceptible, for the incidence over the step</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.diseases.sti.STIResults.set_age_results">set_age_results</a></td>
+<td>Store results by age group (one value per group) for a sex stratum</td>
+</tr>
+<tr class="odd">
+<td><a href="#stisim.diseases.sti.STIResults.set_strata">set_strata</a></td>
+<td>The adult ages of the main results (e.g.&nbsp;prevalence), the age groups (or None), and the sex strata (or None, for the whole population only)</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.diseases.sti.STIResults.sex_strata">sex_strata</a></td>
+<td>For each sex stratum: the suffix of its results (’‘,’_f’, or ’_m’), its label, and the attribute of people it selects</td>
+</tr>
+<tr class="odd">
+<td><a href="#stisim.diseases.sti.STIResults.tally">tally</a></td>
+<td>How this step’s results count the living agents, each count in one pass: <code>vals(arr)</code>, their values as booleans; <code>count(mask)</code>, the</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.diseases.sti.STIResults.transmitters">transmitters</a></td>
+<td>Who infected others sexually in this step, and how many each: by the sexual transmission, <code>infection</code></td>
+</tr>
+</tbody>
+</table>
+<section id="stisim.diseases.sti.STIResults.adults" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.diseases.sti.STIResults.adults">adults</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.STIResults.adults()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Who is in the age range of the main results</p>
+</section>
+<section id="stisim.diseases.sti.STIResults.age_strata" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.diseases.sti.STIResults.age_strata">age_strata</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.STIResults.age_strata()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The age groups, as pairs of bin edges</p>
+</section>
+<section id="stisim.diseases.sti.STIResults.agehist" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.diseases.sti.STIResults.agehist">agehist</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.STIResults.agehist(a)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Return an age histogram</p>
+</section>
+<section id="stisim.diseases.sti.STIResults.define_sti_results" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.diseases.sti.STIResults.define_sti_results">define_sti_results</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.STIResults.define_sti_results(include_care<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Define the results of infection by sex and age, of care, and of the routes of transmission (those already defined, e.g.&nbsp;by <a href="https://docs.starsim.org/api/diseases.html#starsim.diseases.AgentDisease" title="0"><code>ss.AgentDisease</code></a>, are kept)</p>
+</section>
+<section id="stisim.diseases.sti.STIResults.finalize_sti_results" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.diseases.sti.STIResults.finalize_sti_results">finalize_sti_results</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.STIResults.finalize_sti_results()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Total the new infections, once they are scaled</p>
+</section>
+<section id="stisim.diseases.sti.STIResults.record_sti_flows" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.diseases.sti.STIResults.record_sti_flows">record_sti_flows</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.STIResults.record_sti_flows(t<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Count the new infections of the step by sex and age (with <code>t</code> from <code>tally()</code>), and the incidence among those susceptible at its start; incidence is counted at acquisition, including the infections seeded at the start</p>
+</section>
+<section id="stisim.diseases.sti.STIResults.record_sti_stocks" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.diseases.sti.STIResults.record_sti_stocks">record_sti_stocks</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.STIResults.record_sti_stocks(t<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Count infections by sex and age at the start of the step (with <code>t</code> from <code>tally()</code>), and the susceptible, for the incidence over the step</p>
+</section>
+<section id="stisim.diseases.sti.STIResults.set_age_results" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.diseases.sti.STIResults.set_age_results">set_age_results</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.STIResults.set_age_results(skk, <span class="op">**</span>values)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Store results by age group (one value per group) for a sex stratum</p>
+</section>
+<section id="stisim.diseases.sti.STIResults.set_strata" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.diseases.sti.STIResults.set_strata">set_strata</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.STIResults.set_strata(age_range, age_bins, sex_keys)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The adult ages of the main results (e.g.&nbsp;prevalence), the age groups (or None), and the sex strata (or None, for the whole population only)</p>
+</section>
+<section id="stisim.diseases.sti.STIResults.sex_strata" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.diseases.sti.STIResults.sex_strata">sex_strata</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.STIResults.sex_strata()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For each sex stratum: the suffix of its results (’‘,’_f’, or ’_m’), its label, and the attribute of people it selects</p>
+</section>
+<section id="stisim.diseases.sti.STIResults.tally" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.diseases.sti.STIResults.tally">tally</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.STIResults.tally()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>How this step’s results count the living agents, each count in one pass: <code>vals(arr)</code>, their values as booleans; <code>count(mask)</code>, the number for whom it holds (by weight, if agents’ weights differ); <code>hist(mask)</code>, the same by age group (as <a href="https://numpy.org/doc/stable/reference/generated/numpy.histogram.html#np.histogram" title="1"><code>np.histogram()</code></a> gives it, the last group including its upper edge); <code>div(a, b)</code> and <code>hdiv(a, b)</code>, a ratio of counts or of histograms (0 where b is); and <code>adults</code>, who is in the age range of the main results; <code>events(*transitions)</code>, who went through any of them in the step. A disease that works out who is infected itself can give it as <code>t.infected</code>, for <code>record_sti_stocks()</code></p>
+</section>
+<section id="stisim.diseases.sti.STIResults.transmitters" class="level5">
+<h5 class="anchored" data-anchor-id="stisim.diseases.sti.STIResults.transmitters">transmitters</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.STIResults.transmitters()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Who infected others sexually in this step, and how many each: by the sexual transmission, <code>infection</code></p>
+</section>
+</section>
+</section>
+</section>
+<section id="functions" class="level2">
+<h2 class="anchored" data-anchor-id="functions">Functions</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#stisim.diseases.sti.by_sex">by_sex</a></td>
+<td>A value for women and one for men, read from each person’s sex</td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.diseases.sti.init_prev_by_group">init_prev_by_group</a></td>
+<td>The initial prevalence of each of some agents, by risk group, sex, and sex work, from data</td>
+</tr>
+<tr class="odd">
+<td><a href="#stisim.diseases.sti.lognorm_by_sex">lognorm_by_sex</a></td>
+<td>A lognormal duration whose mean and standard deviation differ by sex, each given as <code>[mean, std]</code></td>
+</tr>
+<tr class="even">
+<td><a href="#stisim.diseases.sti.sexual_beta">sexual_beta</a></td>
+<td>A beta for each of STIsim’s sexual networks, by name: a probability per act from a man to a woman and the reverse</td>
+</tr>
+</tbody>
+</table>
+<section id="stisim.diseases.sti.by_sex" class="level3">
+<h3 class="anchored" data-anchor-id="stisim.diseases.sti.by_sex">by_sex</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.by_sex(female, male)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A value for women and one for men, read from each person’s sex</p>
+<p>Shorthand for <code>ss.by(sex=dict(female=female, male=male))</code>.</p>
+<section id="examples-1" class="level4 doc-section doc-section-examples">
+<h4 class="doc-section doc-section-examples anchored" data-anchor-id="examples-1">Examples</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>ng <span class="op">=</span> sti.Gonorrhea(p_symp<span class="op">=</span>sti.by_sex(<span class="fl">0.35</span>, <span class="fl">0.65</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="stisim.diseases.sti.init_prev_by_group" class="level3">
+<h3 class="anchored" data-anchor-id="stisim.diseases.sti.init_prev_by_group">init_prev_by_group</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.init_prev_by_group(sim, uids, data, rel_init_prev<span class="op">=</span><span class="dv">1</span>, active<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The initial prevalence of each of some agents, by risk group, sex, and sex work, from data</p>
+<section id="parameters-1" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-1">Parameters</h4>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -819,64 +1013,52 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </thead>
 <tbody>
 <tr class="odd">
-<td>uids</td>
-<td></td>
-<td>UIDs of agents newly infected this timestep (not all agents)</td>
+<td>sim</td>
+<td><a href="../api/sim.html#stisim.sim.Sim">Sim</a></td>
+<td>the sim</td>
 <td><em>required</em></td>
 </tr>
 <tr class="even">
-<td>sources</td>
-<td></td>
-<td>UIDs of the agents who transmitted to each new case</td>
+<td>uids</td>
+<td><code>uids</code></td>
+<td>the agents</td>
 <td><em>required</em></td>
 </tr>
 <tr class="odd">
-<td>net_ids</td>
-<td></td>
-<td>array of network indices indicating which network each infection came from (used to distinguish prenatal vs postnatal MTCT). Passed from step() via infect().</td>
-<td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
+<td>data</td>
+<td><a href="https://docs.python.org/3/builtins/functions.html#float">float</a> / <code>DataFrame</code></td>
+<td>a prevalence, or a DataFrame with columns risk_group, sex, sw, and init_prev</td>
+<td><em>required</em></td>
+</tr>
+<tr class="even">
+<td>rel_init_prev</td>
+<td><a href="https://docs.python.org/3/builtins/functions.html#float">float</a></td>
+<td>a multiplier on it</td>
+<td><code>1</code></td>
+</tr>
+<tr class="odd">
+<td>active</td>
+<td><a href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></td>
+<td>only for the sexually active</td>
+<td><a href="https://docs.python.org/3/builtins/constants.html#True" title="1"><code>True</code></a></td>
 </tr>
 </tbody>
 </table>
 </section>
 </section>
-<section id="stisim.diseases.sti.BaseSTI.step" class="level5">
-<h5 class="anchored" data-anchor-id="stisim.diseases.sti.BaseSTI.step">step</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.BaseSTI.step()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Override to pass network indices to set_outcomes for MTCT tracking</p>
-</section>
-<section id="stisim.diseases.sti.BaseSTI.validate_beta" class="level5">
-<h5 class="anchored" data-anchor-id="stisim.diseases.sti.BaseSTI.validate_beta">validate_beta</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.BaseSTI.validate_beta()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Map disease-specific transmission parameters onto the betamap.</p>
-<p>The parent class (ss.Infection) builds a betamap keyed by standardized network name, with [beta_p1→p2, beta_p2→p1] per network. Here we override entries for STI-specific networks using disease parameters:</p>
-<pre><code>- structuredsexual: beta_m2f (and rel_beta_f2m for female→male)
-- maternal: beta_m2c (prenatal MTCT)
-- breastfeeding: beta_breastfeed (postnatal MTCT, HIV only)
-- msm: beta_m2m (bidirectional)</code></pre>
+<section id="stisim.diseases.sti.lognorm_by_sex" class="level3">
+<h3 class="anchored" data-anchor-id="stisim.diseases.sti.lognorm_by_sex">lognorm_by_sex</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.lognorm_by_sex(female, male)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A lognormal duration whose mean and standard deviation differ by sex, each given as <code>[mean, std]</code></p>
+<section id="examples-2" class="level4 doc-section doc-section-examples">
+<h4 class="doc-section doc-section-examples anchored" data-anchor-id="examples-2">Examples</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>dur <span class="op">=</span> sti.lognorm_by_sex(female<span class="op">=</span>[ss.months(<span class="dv">8</span>), ss.months(<span class="dv">2</span>)], male<span class="op">=</span>[ss.months(<span class="dv">6</span>), ss.months(<span class="dv">3</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
-</section>
-<section id="stisim.diseases.sti.BaseSTIPars" class="level3">
-<h3 class="anchored" data-anchor-id="stisim.diseases.sti.BaseSTIPars">BaseSTIPars</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.BaseSTIPars(<span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Base parameters shared by all STI disease modules.</p>
-<p>Holds transmission parameters (beta values, condom efficacy), timestep settings, and initial prevalence configuration.</p>
-</section>
-<section id="stisim.diseases.sti.SEIS" class="level3">
-<h3 class="anchored" data-anchor-id="stisim.diseases.sti.SEIS">SEIS</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.SEIS(</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    pars<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    init_prev_data<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    age_range<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    age_bins<span class="op">=</span>default_age_bins,</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    sex_keys<span class="op">=</span>default_sex_keys,</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>SEIS (Susceptible-Exposed-Infectious-Susceptible) disease template.</p>
-<p>Provides the standard natural history framework for bacterial STIs: latent exposure period, sex-stratified symptom onset, symptomatic care-seeking, PID complications in females, and natural clearance. Used as the base class for chlamydia, gonorrhea, and trichomoniasis.</p>
-<p>Naming follows starsim’s <a href="https://docs.starsim.org/api/diseases.html#starsim.diseases.SEIR" title="0"><code>ss.SEIR</code></a>: <code>exposed</code> and <code>infectious</code> are the literal E and I compartments, and <code>infected</code> is derived as E plus I, so <code>n_infected</code> and <code>prevalence</code> count everyone carrying the infection while transmission depends on <code>infectious</code> alone. Correspondingly, <code>ti_exposed</code> is the time of acquisition and <code>ti_infectious</code> the time of becoming infectious. <code>ti_infected</code> is exposed as an alias for <code>ti_exposed</code> so cross-disease code can read time of acquisition uniformly regardless of whether the disease has a latent period; use <code>ti_exposed</code> inside SEIS itself to keep the E/I distinction unambiguous. Only <code>ti_exposed</code> is written exactly once per infection, so incidence is counted off that (see <code>BaseSTI.update_results</code>). Unlike <a href="https://docs.starsim.org/api/diseases.html#starsim.diseases.SEIR" title="0"><code>ss.SEIR</code></a>, <code>step_state()</code> below snaps <code>ti_infectious</code> forward to the timestep the transition actually happens, so it stays a truthful record of onset even when <code>dur_exp</code> is a fraction of a timestep.</p>
+<section id="stisim.diseases.sti.sexual_beta" class="level3">
+<h3 class="anchored" data-anchor-id="stisim.diseases.sti.sexual_beta">sexual_beta</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.sexual_beta(m2f, f2m, m2m<span class="op">=</span><span class="dv">0</span>, hetero<span class="op">=</span><span class="va">None</span>, msm<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A beta for each of STIsim’s sexual networks, by name: a probability per act from a man to a woman and the reverse on the networks between men and women, and one between men on the others; 0 on any other network (e.g.&nbsp;maternal)</p>
 <section id="parameters-2" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-2">Parameters</h4>
 <table class="caption-top table">
@@ -890,107 +1072,40 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </thead>
 <tbody>
 <tr class="odd">
-<td>pars</td>
-<td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
-<td>Override default parameters from <code>STIPars</code>.</td>
-<td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
+<td>m2f</td>
+<td><a href="https://docs.python.org/3/builtins/functions.html#float">float</a> / <code>par</code></td>
+<td>from a man to a woman</td>
+<td><em>required</em></td>
 </tr>
 <tr class="even">
-<td>name</td>
-<td><a href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></td>
-<td>Module name used for results and parameter routing.</td>
-<td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
+<td>f2m</td>
+<td><a href="https://docs.python.org/3/builtins/functions.html#float">float</a> / <code>par</code></td>
+<td>from a woman to a man</td>
+<td><em>required</em></td>
 </tr>
 <tr class="odd">
-<td>init_prev_data</td>
-<td></td>
-<td>Optional initial prevalence data by age/sex.</td>
-<td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
+<td>m2m</td>
+<td><a href="https://docs.python.org/3/builtins/functions.html#float">float</a> / <code>par</code></td>
+<td>between men</td>
+<td><code>0</code></td>
 </tr>
 <tr class="even">
-<td>age_range</td>
+<td>hetero</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></td>
-<td>Age range used for the main (adult) prevalence results. Default: [15, 65].</td>
+<td>the networks between men and women (default <code>sti.hetero_networks</code>)</td>
 <td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
 </tr>
 <tr class="odd">
-<td>age_bins</td>
+<td>msm</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></td>
-<td>Bin edges for age-stratified results; <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a> skips them entirely.</td>
-<td><code>default_age_bins</code></td>
-</tr>
-<tr class="even">
-<td>sex_keys</td>
-<td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
-<td>Sex strata for results; <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a> skips sex-stratified results.</td>
-<td><code>default_sex_keys</code></td>
-</tr>
-<tr class="odd">
-<td>**kwargs</td>
-<td></td>
-<td>Additional parameters passed to <code>update_pars</code>.</td>
-<td><code>{}</code></td>
+<td>the networks between men (default <code>sti.msm_networks</code>)</td>
+<td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="methods-1" class="level4">
-<h4 class="anchored" data-anchor-id="methods-1">Methods</h4>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Name</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><a href="#stisim.diseases.sti.SEIS.init_results">init_results</a></td>
-<td>Initialize results</td>
-</tr>
-<tr class="even">
-<td><a href="#stisim.diseases.sti.SEIS.set_prognoses">set_prognoses</a></td>
-<td>Set initial prognoses for adults newly infected</td>
-</tr>
-<tr class="odd">
-<td><a href="#stisim.diseases.sti.SEIS.step_state">step_state</a></td>
-<td>Updates for this timestep</td>
-</tr>
-<tr class="even">
-<td><a href="#stisim.diseases.sti.SEIS.wipe_dates">wipe_dates</a></td>
-<td>Clear all previous dates</td>
-</tr>
-</tbody>
-</table>
-<section id="stisim.diseases.sti.SEIS.init_results" class="level5">
-<h5 class="anchored" data-anchor-id="stisim.diseases.sti.SEIS.init_results">init_results</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.SEIS.init_results()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Initialize results</p>
-</section>
-<section id="stisim.diseases.sti.SEIS.set_prognoses" class="level5">
-<h5 class="anchored" data-anchor-id="stisim.diseases.sti.SEIS.set_prognoses">set_prognoses</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.SEIS.set_prognoses(uids, sources<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Set initial prognoses for adults newly infected</p>
-</section>
-<section id="stisim.diseases.sti.SEIS.step_state" class="level5">
-<h5 class="anchored" data-anchor-id="stisim.diseases.sti.SEIS.step_state">step_state</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.SEIS.step_state()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Updates for this timestep</p>
-</section>
-<section id="stisim.diseases.sti.SEIS.wipe_dates" class="level5">
-<h5 class="anchored" data-anchor-id="stisim.diseases.sti.SEIS.wipe_dates">wipe_dates</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.SEIS.wipe_dates(uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Clear all previous dates</p>
-</section>
-</section>
-</section>
-<section id="stisim.diseases.sti.STIPars" class="level3">
-<h3 class="anchored" data-anchor-id="stisim.diseases.sti.STIPars">STIPars</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>diseases.sti.STIPars(<span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Parameters for SEIS-type STI models.</p>
-<p>Extends <code>BaseSTIPars</code> with natural history parameters including symptom probabilities, care-seeking behavior, PID progression, and clearance durations. Used as the default parameter set for chlamydia, gonorrhea, and trichomoniasis.</p>
 
 
+</section>
 </section>
 </section>
 </section>
@@ -1000,15 +1115,50 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1087,7 +1237,8 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1096,8 +1247,69 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1111,6 +1323,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1273,44 +1486,54 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1409,7 +1632,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../api/utils.html" class="pagination-link" aria-label="utils">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">utils</span>
@@ -1428,7 +1654,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for STIsim v1.7.0 (2026-09-29).<br>© 2024–2026, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for STIsim v2.0.0 (2026-12-11).<br>© 2024–2026, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/stisim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

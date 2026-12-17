@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -41,18 +41,19 @@ ul.task-list li input[type="checkbox"] {
 <link href=".//assets/favicon.ico" rel="icon">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-5a1953863e1f72ef3b996ef827f01ca7.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f147ff0edcba14fc1363cea39731a244.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-9d73b2f327211b430cd3ecc299e40db5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-f147ff0edcba14fc1363cea39731a244.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-1c599723a77879a8fd317e9cdd20ce79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -93,7 +94,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -116,6 +117,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -145,13 +147,19 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -245,6 +253,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -259,7 +268,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
@@ -267,8 +276,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <img src="./assets/starsim-logo.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -305,6 +313,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <a class="nav-link" href="./api/index.html"> 
 <span class="menu-text">API reference</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./parameters.html"> 
+<span class="menu-text">Parameters</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools tools-wide">
@@ -312,17 +324,18 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     <a href="mailto:info@starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope-at-fill"></i></a>
     <a href="https://starsim-idm.slack.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-slack"></i></a>
     <a href="https://starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./whatsnew.html"><strong>What’s new</strong></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./whatsnew.html"><strong>What’s new</strong></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -330,7 +343,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -351,15 +364,18 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
  <span class="menu-text"><strong>API reference</strong></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./parameters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><strong>Parameters</strong></span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Tutorials</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Tutorials</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorials/index.html" class="sidebar-item-text sidebar-link">
@@ -400,13 +416,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>User guide</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>User guide</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./user_guide/index.html" class="sidebar-item-text sidebar-link">
@@ -421,13 +434,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Diseases</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Diseases</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./user_guide/diseases/index.html" class="sidebar-item-text sidebar-link">
@@ -480,13 +490,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Networks</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Networks</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./user_guide/networks/structured_sexual.html" class="sidebar-item-text sidebar-link">
@@ -509,13 +516,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Interventions</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Interventions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./user_guide/interventions/interventions.html" class="sidebar-item-text sidebar-link">
@@ -558,13 +562,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Examples</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label"><strong>Examples</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./examples/index.html" class="sidebar-item-text sidebar-link">
@@ -621,12 +622,25 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
   <li><a href="#whats-new" id="toc-whats-new" class="nav-link active" data-scroll-target="#whats-new">What’s new</a>
   <ul>
+  <li><a href="#version-2.0.0-2026-12-11" id="toc-version-2.0.0-2026-12-11" class="nav-link" data-scroll-target="#version-2.0.0-2026-12-11">Version 2.0.0 (2026-12-11)</a>
+  <ul>
+  <li><a href="#declared-diseases" id="toc-declared-diseases" class="nav-link" data-scroll-target="#declared-diseases">Declared diseases</a></li>
+  <li><a href="#hiv-treatment-and-care" id="toc-hiv-treatment-and-care" class="nav-link" data-scroll-target="#hiv-treatment-and-care">HIV treatment and care</a></li>
+  <li><a href="#calibration" id="toc-calibration" class="nav-link" data-scroll-target="#calibration">Calibration</a></li>
+  <li><a href="#other-changes" id="toc-other-changes" class="nav-link" data-scroll-target="#other-changes">Other changes</a></li>
+  </ul></li>
+  <li><a href="#version-1.7.2-2026-11-01" id="toc-version-1.7.2-2026-11-01" class="nav-link" data-scroll-target="#version-1.7.2-2026-11-01">Version 1.7.2 (2026-11-01)</a></li>
+  <li><a href="#version-1.7.1-2026-10-12" id="toc-version-1.7.1-2026-10-12" class="nav-link" data-scroll-target="#version-1.7.1-2026-10-12">Version 1.7.1 (2026-10-12)</a>
+  <ul>
+  <li><a href="#parameter-tables" id="toc-parameter-tables" class="nav-link" data-scroll-target="#parameter-tables">Parameter tables</a></li>
+  <li><a href="#installers-for-users-without-python" id="toc-installers-for-users-without-python" class="nav-link" data-scroll-target="#installers-for-users-without-python">Installers for users without Python</a></li>
+  </ul></li>
   <li><a href="#version-1.7.0-2026-09-29" id="toc-version-1.7.0-2026-09-29" class="nav-link" data-scroll-target="#version-1.7.0-2026-09-29">Version 1.7.0 (2026-09-29)</a>
   <ul>
   <li><a href="#stisim.ai-new-ai-plugin" id="toc-stisim.ai-new-ai-plugin" class="nav-link" data-scroll-target="#stisim.ai-new-ai-plugin">stisim.ai — new AI plugin</a></li>
@@ -717,7 +731,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   <ul>
   <li><a href="#bug-fixes-6" id="toc-bug-fixes-6" class="nav-link" data-scroll-target="#bug-fixes-6">Bug fixes</a></li>
   <li><a href="#parameter-handling" id="toc-parameter-handling" class="nav-link" data-scroll-target="#parameter-handling">Parameter handling</a></li>
-  <li><a href="#other-changes" id="toc-other-changes" class="nav-link" data-scroll-target="#other-changes">Other changes</a></li>
+  <li><a href="#other-changes-1" id="toc-other-changes-1" class="nav-link" data-scroll-target="#other-changes-1">Other changes</a></li>
   <li><a href="#tests-8" id="toc-tests-8" class="nav-link" data-scroll-target="#tests-8">Tests</a></li>
   <li><a href="#documentation-8" id="toc-documentation-8" class="nav-link" data-scroll-target="#documentation-8">Documentation</a></li>
   </ul></li>
@@ -758,7 +772,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <div class="toc-actions"><ul><li><a href="https://github.com/starsimhub/stisim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
@@ -767,6 +781,57 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="whats-new" class="level1">
 <h1>What’s new</h1>
 <p>All notable changes to the codebase are documented in this file.</p>
+<section id="version-2.0.0-2026-12-11" class="level2">
+<h2 class="anchored" data-anchor-id="version-2.0.0-2026-12-11">Version 2.0.0 (2026-12-11)</h2>
+<p>STIsim now runs on Starsim v4 (<code>starsim&gt;=4.0.0</code>) and is about 1.4 times faster.</p>
+<section id="declared-diseases" class="level3">
+<h3 class="anchored" data-anchor-id="declared-diseases">Declared diseases</h3>
+<ul>
+<li>Each disease’s states and transitions are now Starsim v4 <a href="https://docs.starsim.org/api/diseases.html#starsim.diseases.Disease" title="0"><code>ss.Disease</code></a> declarations; everything else (HIV’s CD4 count, syphilis serology, BV risk factors) is code in the same class. Chlamydia, gonorrhea and trichomoniasis build on <code>sti.SEIS</code>. Other modules act on diseases through their states, transitions and parameters (e.g.&nbsp;<code>hiv.hiv_death.hazard(uids)</code>, <code>ss.modify(hiv.pars.beta_m2f, ...)</code>).</li>
+<li>Betas are given per network by name (<code>sti.sexual_beta()</code>); <code>beta_m2c</code> and <code>beta_breastfeed</code> are now rates per month. HIV’s <code>include_aids_deaths</code> is now <code>p_aids_death</code>; BV’s <code>dur2clear</code> is now <code>dur_cst3</code>, <code>dur_cst4</code> and <code>dur_male</code>.</li>
+<li>Results are named after the state they count: <code>infected</code> (was <code>n_infected</code>), <code>hiv.on_art</code> (was <code>n_on_art</code>), <code>sim.results.alive</code> (was <code>n_alive</code>). When agents have different weights, results now count each agent by its weight.</li>
+<li>Diseases run by whole steps by default (<code>ss.solvers.abm(stepping='wholestep')</code>); pass <code>solver=ss.solvers.abm(stepping='midstep')</code> for Starsim’s default.</li>
+<li>Removed: <code>BaseSTI</code>, the <code>*Pars</code> classes, <code>ChlamydiaBL</code>, <code>sti.gud_syph</code> (it never had an effect), and HIV’s <code>make_p_hiv_death()</code> and <code>get_art_mortality_hazard()</code>.</li>
+<li><em>Regression information</em>: v3’s timing biases are gone. HIV’s acute stage now lasts its full 1.7 months, so early transmission is about 50% higher at the same <code>beta_m2f</code>. BV CST 4 prevalence is about 11% lower, symptomatic trichomoniasis about 13% higher, and congenital syphilis about 19% lower. Refit calibrated HIV betas and BV parameters.</li>
+</ul>
+</section>
+<section id="hiv-treatment-and-care" class="level3">
+<h3 class="anchored" data-anchor-id="hiv-treatment-and-care">HIV treatment and care</h3>
+<ul>
+<li><strong>ART is its own module</strong>, <code>sti.ART</code>, added with the interventions (<code>interventions=[sti.HIVTest(), sti.ART()]</code>). It holds treatment’s states, parameters and methods, and modifies HIV with <a href="https://docs.starsim.org/api/connectors.html#starsim.connectors.modify" title="0"><code>ss.modify()</code></a>. HIV’s own states are now its natural history only. ART parameters can still be given to HIV, and its states and methods can still be read through it (<code>hiv.on_effective_art</code>, <code>hiv.start_art()</code>). To change ART dropout or efficacy, modify <code>art.pars.rate_art_dropout</code> or <code>art.pars.effective_art_efficacy</code> (for some people too, with <code>who=</code>); <code>ss.modify(hiv.pars.rate_art_dropout, ...)</code> no longer applies. <code>sti.HIVTest</code> schedules ART in HIV’s own steps, so ART starts when HIV runs on a finer step than the test (e.g.&nbsp;in HPVsim).</li>
+<li><strong>HIV care</strong> (<code>sti.HIVCare</code>): linkage after referral, loss to follow-up before and on ART, and return to care. The defaults change nothing.</li>
+<li>New ART options: <code>art_priority</code>, <code>rate_failure</code>/<code>rate_regain</code> (loss and regain of suppression), <code>art_death_table</code> (mortality by time on ART and CD4 count at start; <code>sti.ART.emod_death_table</code> is EMOD’s IeDEA-SA table), and <code>dur_reengage</code> (delay before restarting ART). All are off by default.</li>
+<li>For your own care modules: <code>hiv.who_stage()</code>, <code>hiv.new_symptoms()</code>, <code>hiv.start_pmtct()</code>, <code>hiv.refer()</code>, and <code>art.start_art(uids, effective=)</code>. <code>HIVTest(test_prob_data=)</code> can be a function.</li>
+</ul>
+</section>
+<section id="calibration" class="level3">
+<h3 class="anchored" data-anchor-id="calibration">Calibration</h3>
+<p>Calibration now uses Starsim’s <code>sim.fit()</code>: give parameters as <code>ss.par(value, bounds=[low, high])</code>, attach data with <code>data=</code>, and call <code>sim.fit()</code>. <code>sti.Calibration</code> and its helpers (<code>make_calib_sims</code>, <code>set_sim_pars</code>, <code>compute_gof</code>, …) are removed; see the calibration tutorial.</p>
+</section>
+<section id="other-changes" class="level3">
+<h3 class="anchored" data-anchor-id="other-changes">Other changes</h3>
+<ul>
+<li>Pregnancy is now Starsim’s declared <a href="https://docs.starsim.org/api/demographics.html#starsim.demographics.Pregnancy" title="0"><code>ss.Pregnancy</code></a>. BV now raises the risk of preterm birth for women who acquire it while pregnant.</li>
+<li><a href="./api/utils.html#stisim.utils.parse_age_range" title="0"><code>sti.parse_age_range()</code></a> and <a href="./api/utils.html#stisim.utils.apply_age_range" title="0"><code>sti.apply_age_range()</code></a> moved here from Starsim.</li>
+<li>Fixes: connectors are auto-added for each disease pair again (broken since 1.5.5; pass <code>connectors=False</code> for none); connectors given module objects now act on the sim’s own copies, through the new <code>sti.Coinfection</code> base class; <code>sti.Sim(verbose=...)</code> reaches the sim; MSM networks now pair men with men; treatments write results at the disease’s own timestep; BV no longer clears everyone previously cleared at every step; demographic rates given per decade are interpolated by year.</li>
+</ul>
+</section>
+</section>
+<section id="version-1.7.2-2026-11-01" class="level2">
+<h2 class="anchored" data-anchor-id="version-1.7.2-2026-11-01">Version 1.7.2 (2026-11-01)</h2>
+<p>Require Starsim below 4 (<code>starsim&lt;4</code>), since this version does not run on Starsim 4.</p>
+</section>
+<section id="version-1.7.1-2026-10-12" class="level2">
+<h2 class="anchored" data-anchor-id="version-1.7.1-2026-10-12">Version 1.7.1 (2026-10-12)</h2>
+<section id="parameter-tables" class="level3">
+<h3 class="anchored" data-anchor-id="parameter-tables">Parameter tables</h3>
+<p>The user-guide pages for each disease, network and connector now have parameter tables (<code>Parameter | Default | Description | Source</code>), and a new <a href="docs/parameters.qmd">Parameters</a> reference page combines them into one table. The new <code>parameter-table</code> AI skill builds a manuscript parameter table (“Table S1”) from these, adding the values used by your sim(s) and flagging overridden values that still need a source. <code>tests/test_docs_parameters.py</code> checks that the tables match the code.</p>
+</section>
+<section id="installers-for-users-without-python" class="level3">
+<h3 class="anchored" data-anchor-id="installers-for-users-without-python">Installers for users without Python</h3>
+<p><code>install/install.sh</code> (Linux/macOS) and <code>install/install.bat</code> (Windows) install Miniforge (conda-forge) if it isn’t already present and then <code>pip install stisim jupyter</code> into the base conda env. Linux/macOS: <code>curl -LsSf https://stisim.org/install.sh | sh</code>. Windows: download <code>install.bat</code> from the latest GitHub release. See <a href="install/README.md"><code>install/README.md</code></a>. The PyPI release workflow now also creates the GitHub release with both installers attached.</p>
+</section>
+</section>
 <section id="version-1.7.0-2026-09-29" class="level2">
 <h2 class="anchored" data-anchor-id="version-1.7.0-2026-09-29">Version 1.7.0 (2026-09-29)</h2>
 <section id="stisim.ai-new-ai-plugin" class="level3">
@@ -1062,7 +1127,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <li>Split <code>StructuredSexual</code> into reusable <code>MFNetwork</code> (heterosexual) and <code>SWNetwork</code> (sex-work) networks built on a new <code>BaseNetwork</code>. <code>StructuredSexual</code> is preserved as the combined default. (#307, #445)</li>
 <li>Window sex-work participation by per-agent <code>age_sw_start</code> + <code>dur_sw</code> instead of lifetime; <code>fsw</code> / <code>client</code> / <code>age_sw_stop</code> are now derived properties. (#307, #445)</li>
 <li>Add <code>condom_smoothness</code> parameter forwarded to <a href="https://docs.sciris.org/api/sc_math.html#sciris.sc_math.smoothinterp" title="0"><code>sc.smoothinterp</code></a> for time-varying condom data. (#445)</li>
-<li>Replace shared <code>debut</code> / <code>debut_pars_f</code> / <code>debut_pars_m</code> with per-sex <code>debut_f</code> / <code>debut_m</code> distributions; supports scalar shortcuts, full <a href="https://docs.starsim.org/api/distributions.html#starsim.distributions.Dist" title="0"><code>ss.Dist</code></a> instances, and callables. (#397, #420, #423)</li>
+<li>Replace shared <code>debut</code> / <code>debut_pars_f</code> / <code>debut_pars_m</code> with per-sex <code>debut_f</code> / <code>debut_m</code> distributions; supports scalar shortcuts, full <code>ss.Dist</code> instances, and callables. (#397, #420, #423)</li>
 </ul>
 </section>
 <section id="interventions-5" class="level3">
@@ -1080,7 +1145,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <ul>
 <li>Update acute HIV defaults to Bellan 2015 central estimates: <code>rel_trans_acute=N(5.3, 0.5)</code>, <code>dur_acute=LogNorm(1.7 mo, 1 mo)</code>. EHM drops from 15 to ~7.3. (#396, #426)</li>
 <li>Add <code>rel_sus_age</code>: list of <code>(age_lo, age_hi, sex, multiplier)</code> tuples for age/sex-stratified susceptibility. Default <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a> preserves existing behaviour. (#395, #427)</li>
-<li>Remove <code>BaseSTI.infect()</code> override; inherits parent <a href="https://docs.starsim.org/api/diseases.html#starsim.diseases.Infection.infect" title="0"><code>ss.Infection.infect()</code></a> for free mixing-pool compatibility. (#412, #421, #422)</li>
+<li>Remove <code>BaseSTI.infect()</code> override; inherits parent <code>ss.Infection.infect()</code> for free mixing-pool compatibility. (#412, #421, #422)</li>
 </ul>
 </section>
 <section id="sim-parameter-routing-1" class="level3">
@@ -1123,7 +1188,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <h3 class="anchored" data-anchor-id="interventions-6">Interventions</h3>
 <ul>
 <li>Extract shared coverage-targeting logic into <code>interventions/utils.py</code>: <code>parse_coverage</code>, <code>age_sex_mask</code>, <code>compute_coverage_target</code> (#328)</li>
-<li>Replace <code>_parse_age_bin</code> with starsim’s <a href="https://docs.starsim.org/api/utils.html#starsim.utils.parse_age_range" title="0"><code>ss.parse_age_range</code></a> and <a href="https://docs.starsim.org/api/utils.html#starsim.utils.apply_age_range" title="0"><code>ss.apply_age_range</code></a> (#326)</li>
+<li>Replace <code>_parse_age_bin</code> with starsim’s <code>ss.parse_age_range</code> and <code>ss.apply_age_range</code> (#326)</li>
 <li>Expose <code>smoothness</code> parameter for coverage interpolation (default 0 = linear) (#327)</li>
 <li>Support mixed n/p coverage format: historical absolute numbers transitioning to projected proportions within a single DataFrame or dict (#383)</li>
 <li>Remove deprecated <code>coverage_data</code> and <code>future_coverage</code> parameters; use <code>coverage</code> instead (#383)</li>
@@ -1211,7 +1276,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <h3 class="anchored" data-anchor-id="bug-fixes-6">Bug fixes</h3>
 <ul>
 <li>Fix VMMC eligibility: pass <code>eligibility</code> to parent class and use <code>check_eligibility()</code> in <code>step()</code>, so user-supplied eligibility functions are no longer silently ignored (#353)</li>
-<li>Fix starsim compatibility: convert <code>ss.years</code>/<a href="https://docs.starsim.org/api/time.html#starsim.time.date" title="0"><code>ss.date</code></a> to <a href="https://docs.python.org/3/builtins/functions.html#int" title="1"><code>int</code></a> in <code>get_age_distribution()</code> for newer starsim <code>__len__</code> behavior</li>
+<li>Fix starsim compatibility: convert <code>ss.years</code>/<code>ss.date</code> to <a href="https://docs.python.org/3/builtins/functions.html#int" title="1"><code>int</code></a> in <code>get_age_distribution()</code> for newer starsim <code>__len__</code> behavior</li>
 <li>Fix rand_seed placement in beta transmission test (#354)</li>
 </ul>
 </section>
@@ -1225,8 +1290,8 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <li><code>mergepars()</code> now returns <a href="https://docs.sciris.org/api/sc_odict.html#sciris.sc_odict.objdict" title="0"><code>sc.objdict</code></a> for dot-notation access (#351)</li>
 </ul>
 </section>
-<section id="other-changes" class="level3">
-<h3 class="anchored" data-anchor-id="other-changes">Other changes</h3>
+<section id="other-changes-1" class="level3">
+<h3 class="anchored" data-anchor-id="other-changes-1">Other changes</h3>
 <ul>
 <li>Delete legacy <code>setup.py</code> (use <code>pyproject.toml</code>)</li>
 <li>Relax <a href="https://docs.sciris.org/api/sc_versioning.html#sciris.sc_versioning.require" title="0"><code>sc.require</code></a> to only check starsim, with <code>die=False</code></li>
@@ -1319,7 +1384,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <h2 class="anchored" data-anchor-id="version-1.4.9-2026-02-24">Version 1.4.9 (2026-02-24)</h2>
 <ul>
 <li>Add <code>default_build_fn</code> for calibration: routes parameters by prefix (<code>hiv_*</code>, <code>syph_*</code>, <code>nw_*</code>) to diseases and networks automatically, removing need for custom <code>build_fn</code></li>
-<li><a href="./api/calibration.html#stisim.calibration.Calibration" title="0"><code>sti.Calibration</code></a> now uses <code>default_build_fn</code> when no <code>build_fn</code> is provided</li>
+<li><code>sti.Calibration</code> now uses <code>default_build_fn</code> when no <code>build_fn</code> is provided</li>
 <li>Fix <code>make_df()</code> time column to use years from <code>timevec</code> instead of integer index</li>
 <li>Fix <code>parse_study()</code> to guard <code>sim_results</code> reordering when <code>save_results=False</code></li>
 <li>Fix calibration data column names to use dot notation (<code>hiv.prevalence</code>)</li>
@@ -1512,15 +1577,50 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1599,7 +1699,8 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1608,8 +1709,69 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1623,6 +1785,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1785,44 +1948,54 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1921,7 +2094,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./index.html" class="pagination-link" aria-label="**Home**">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><strong>Home</strong></span>
@@ -1940,7 +2116,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for STIsim v1.7.0 (2026-09-29).<br>© 2024–2026, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for STIsim v2.0.0 (2026-12-11).<br>© 2024–2026, Gates Foundation. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/stisim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
