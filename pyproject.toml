@@ -47,7 +47,7 @@ dev = [
     "jupyter",
     "jupyter-cache",
     "jupytext",
-    "quartodoc",
+    "quartopydoc",
     "sphobjinv",
 ]
 
