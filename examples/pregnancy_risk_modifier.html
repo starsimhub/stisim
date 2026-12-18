@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-59818c78fd2f5a73bfbe5cee3720b40e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-931db318d2d7f010e52070e60a6e1fdb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-fa1fa8826b07bf04cb58c0e84da2bd7e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-931db318d2d7f010e52070e60a6e1fdb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -700,7 +700,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <p>This example compares two scenarios — one with the modifier on and one with it off — and shows how it shifts incidence during the pregnancy/postpartum window.</p>
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
-<div id="412b5630" class="cell" data-execution_count="1">
+<div id="7f9ac90f" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
@@ -713,7 +713,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="tracking-pregnant-fsws" class="level2">
 <h2 class="anchored" data-anchor-id="tracking-pregnant-fsws">Tracking pregnant FSWs</h2>
 <p><code>PregnancyRiskReduction</code> doesn’t publish its own per-timestep results. A small analyzer records the number of agents who are simultaneously pregnant and FSW each step. <code>scale=True</code> on the <code>Result</code> ensures the count is multiplied by <code>sim.pop_scale</code> when reading via <code>sim.results</code> — so the trajectory plot is interpretable as a real population count, not an agent count.</p>
-<div id="371556b7" class="cell" data-execution_count="2">
+<div id="b9eea70d" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> <span class="fu">PregnantFswAnalyzer</span>(ss.Analyzer):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Record number of pregnant FSWs each timestep (population-scaled)."""</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -730,7 +730,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="building-the-sims" class="level2">
 <h2 class="anchored" data-anchor-id="building-the-sims">Building the sims</h2>
 <p>Both scenarios run the same HIV transmission model and same population structure; they differ only in whether <code>PregnancyRiskReduction</code> is included.</p>
-<div id="88b6ba61" class="cell" data-execution_count="3">
+<div id="f5cd0225" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>sim_kwargs <span class="op">=</span> <span class="bu">dict</span>(</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">n_agents</span><span class="op">=</span><span class="dv">10_000</span>, <span class="va">dur</span><span class="op">=</span><span class="dv">20</span>, <span class="va">start</span><span class="op">=</span><span class="dv">2005</span>, <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>, <span class="va">rand_seed</span><span class="op">=</span><span class="dv">1</span>,</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">networks</span><span class="op">=</span>[sti.<span class="fu">StructuredSexual</span>(), ss.<span class="fu">PrenatalNet</span>(), ss.<span class="fu">BreastfeedingNet</span>()],</span>
@@ -755,7 +755,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="pregnant-fsws-over-time" class="level2">
 <h2 class="anchored" data-anchor-id="pregnant-fsws-over-time">Pregnant FSWs over time</h2>
 <p>The clearest visual signal: with the modifier off, pregnant FSWs accumulate as the simulation runs (any female agent in her SW window who becomes pregnant remains FSW). With the modifier on, the intervention reversibly toggles <code>paused</code> on those agents and the count stays at zero.</p>
-<div id="63855a58" class="cell" data-execution_count="4">
+<div id="0c90fc6c" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>yearvec <span class="op">=</span> sims[<span class="dv">0</span>].t.yearvec</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.<span class="fu">subplots</span>(<span class="va">figsize</span><span class="op">=</span>(<span class="dv">8</span>, <span class="fl">4.5</span>))</span>
@@ -778,7 +778,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </section>
 <section id="hiv-incidence-comparison" class="level2">
 <h2 class="anchored" data-anchor-id="hiv-incidence-comparison">HIV incidence comparison</h2>
-<div id="5f983948" class="cell" data-execution_count="5">
+<div id="2f808d9d" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.<span class="fu">subplots</span>(<span class="va">figsize</span><span class="op">=</span>(<span class="dv">8</span>, <span class="fl">4.5</span>))</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> label, sim <span class="kw">in</span> results.<span class="fu">items</span>():</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    ax.<span class="fu">plot</span>(yearvec, sim.results.hiv.new_infections, <span class="va">label</span><span class="op">=</span>label, <span class="va">lw</span><span class="op">=</span><span class="dv">2</span>)</span>

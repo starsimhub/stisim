@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-59818c78fd2f5a73bfbe5cee3720b40e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-931db318d2d7f010e52070e60a6e1fdb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-fa1fa8826b07bf04cb58c0e84da2bd7e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-931db318d2d7f010e52070e60a6e1fdb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -699,7 +699,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <p>We’ll use a simple HIV sim spanning 1985-2025 with 10,000 agents, and compare two scenarios: a static debut distribution (default) vs a dynamic one whose mean declines linearly from 20 to 17 over the simulation period.</p>
-<div id="c2f5991f" class="cell" data-execution_count="1">
+<div id="64f00a19" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc</span>
@@ -716,7 +716,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <h2 class="anchored" data-anchor-id="baseline-static-debut">Baseline: static debut</h2>
 <p>In the default <code>StructuredSexual</code> network, <code>debut_f</code> and <code>debut_m</code> are lognormal distributions with a fixed mean (20 for women, 21 for men). Everyone who enters the simulation — at init or via births — draws their age of first sex from the same distribution.</p>
 <p>For simple overrides, you can pass a scalar (e.g.&nbsp;<code>debut_f=18</code>) and the default standard deviation is preserved. For anything more flexible (custom std, a different distribution family, or a callable mean), pass a full <a href="https://docs.starsim.org/api/distributions.html#starsim.distributions.lognormal" title="0"><code>ss.lognormal(...)</code></a> instead — see the next cell.</p>
-<div id="5f5dfa25" class="cell" data-execution_count="2">
+<div id="e2f3f722" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">make_sim</span>(debut_f, debut_m, label):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> hivsim.<span class="fu">demo</span>(</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">'simple'</span>, <span class="va">run</span><span class="op">=</span><span class="va">False</span>,</span>
@@ -742,7 +742,7 @@ debut_m=21 set only the mean of its default distribution, keeping the rest: it i
 <h2 class="anchored" data-anchor-id="time-varying-debut">Time-varying debut</h2>
 <p>Now we define a callable that returns the mean age at debut as a function of the current simulation year. The function can take any of <code>sim</code>, <code>self</code> / <code>module</code>, <code>uids</code>, <code>size</code>, <code>pars</code>, <code>states</code> as arguments — Starsim introspects the signature and passes what’s asked for.</p>
 <p>Here we keep it simple: linear decline from 20 in 1985 down to 17 by 2025, floored at 17 for any time outside the window.</p>
-<div id="5f96a6b8" class="cell" data-execution_count="3">
+<div id="4d41a48c" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">mean_afs_f</span>(sim):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Linear decline: 20 in 1985, 17 in 2025, clipped outside</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">float</span>(np.<span class="fu">clip</span>(<span class="dv">20</span> <span class="op">-</span> <span class="fl">0.075</span> <span class="op">*</span> (sim.now.years <span class="op">-</span> <span class="dv">1985</span>), <span class="dv">17</span>, <span class="dv">20</span>))</span>
@@ -762,7 +762,7 @@ debut_m=21 set only the mean of its default distribution, keeping the rest: it i
 <section id="run-and-compare" class="level2">
 <h2 class="anchored" data-anchor-id="run-and-compare">Run and compare</h2>
 <p>We run both sims in parallel, then compute mean debut age by birth-year cohort. In the static sim, cohorts should look identical. In the dynamic sim, later cohorts should show progressively lower mean AFS.</p>
-<div id="5926ebbb" class="cell" data-execution_count="4">
+<div id="c7ee8239" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.<span class="fu">parallel</span>(sim_static, sim_dynamic)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">afs_by_cohort</span>(sim, <span class="va">cohort_bin</span><span class="op">=</span><span class="dv">5</span>):</span>
@@ -800,7 +800,7 @@ debut_m=21 set only the mean of its default distribution, keeping the rest: it i
 <section id="visualize" class="level2">
 <h2 class="anchored" data-anchor-id="visualize">Visualize</h2>
 <p>Plot mean AFS by birth-year cohort for both scenarios and both sexes.</p>
-<div id="e0b32f62" class="cell" data-execution_count="5">
+<div id="1e042ac2" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> sc.options.<span class="fu">with_style</span>(<span class="st">'fancy'</span>):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    fig, axes <span class="op">=</span> plt.<span class="fu">subplots</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="va">figsize</span><span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>), <span class="va">sharey</span><span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    colors <span class="op">=</span> {<span class="st">'Static'</span>: <span class="st">'#888'</span>, <span class="st">'Dynamic'</span>: <span class="st">'#d62728'</span>}</span>

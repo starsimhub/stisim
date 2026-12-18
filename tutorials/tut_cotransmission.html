@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-59818c78fd2f5a73bfbe5cee3720b40e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-931db318d2d7f010e52070e60a6e1fdb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-fa1fa8826b07bf04cb58c0e84da2bd7e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-931db318d2d7f010e52070e60a6e1fdb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -702,7 +702,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="multiple-stis-on-a-shared-network" class="level2">
 <h2 class="anchored" data-anchor-id="multiple-stis-on-a-shared-network">Multiple STIs on a shared network</h2>
 <p>When you pass multiple diseases to a sim, they all transmit on the same <code>StructuredSexual</code> network. Each disease has its own transmission probability, natural history, and clearance dynamics – but the partnerships are shared.</p>
-<div id="03a4dda6" class="cell" data-execution_count="1">
+<div id="82b7ba85" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> stisim <span class="im">as</span> sti</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.<span class="fu">Sim</span>(</span>
@@ -726,7 +726,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="customizing-disease-parameters" class="level2">
 <h2 class="anchored" data-anchor-id="customizing-disease-parameters">Customizing disease parameters</h2>
 <p>Use <code>sti_pars</code> to override defaults for each disease:</p>
-<div id="211cdefe" class="cell" data-execution_count="2">
+<div id="48ef4c4f" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.<span class="fu">Sim</span>(</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">diseases</span><span class="op">=</span>[<span class="st">'ng'</span>, <span class="st">'ct'</span>, <span class="st">'tv'</span>],</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">sti_pars</span><span class="op">=</span><span class="bu">dict</span>(</span>
@@ -753,7 +753,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <h2 class="anchored" data-anchor-id="adding-hiv-with-connectors">Adding HIV with connectors</h2>
 <p>When diseases interact biologically – for example, having an STI increases susceptibility to HIV – you model this with <strong>connectors</strong>. STIsim provides connectors for HIV-STI coinfection interactions.</p>
 <p>Connectors modify <code>rel_sus</code> (relative susceptibility) and <code>rel_trans</code> (relative transmissibility) for coinfected agents at each timestep. For example, <code>hiv_ng</code> increases HIV susceptibility for agents who have gonorrhea.</p>
-<div id="c2ed83d4" class="cell" data-execution_count="3">
+<div id="8f47baad" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create disease modules</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>hiv <span class="op">=</span> sti.<span class="fu">HIV</span>(<span class="va">init_prev</span><span class="op">=</span><span class="fl">0.10</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>ng <span class="op">=</span> sti.<span class="fu">Gonorrhea</span>(<span class="va">init_prev</span><span class="op">=</span><span class="fl">0.03</span>)</span>
@@ -791,7 +791,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <p>To see the effect of coinfection interactions, we compare HIV and syphilis co-transmission with and without an <code>hiv_syph</code> connector.</p>
 <p>In reality, syphilis epidemics are sustained by cycles of treatment and reinfection – people with symptomatic (active) syphilis seek treatment, clearing the infection but leaving them susceptible to reinfection. Without treatment, most cases quickly progress to the latent stage, where they are far less infectious and the connector has little effect.</p>
 <p>To make the connector’s impact visible without adding treatment interventions, we artificially extend the primary stage duration. This keeps more agents in the active (primary + secondary) stages where the connector amplifies HIV susceptibility.</p>
-<div id="e93a745e" class="cell" data-execution_count="4">
+<div id="3024a305" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>

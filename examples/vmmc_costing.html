@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-59818c78fd2f5a73bfbe5cee3720b40e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-931db318d2d7f010e52070e60a6e1fdb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-fa1fa8826b07bf04cb58c0e84da2bd7e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-931db318d2d7f010e52070e60a6e1fdb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -733,7 +733,7 @@ window.Quarto = {
 <p>This example shows how to run a much-simplified version of that kind of analysis in STIsim: build with-/without-VMMC scenarios, attach unit costs, discount, and compute an incremental cost-effectiveness ratio (ICER). We then compare our ballpark to the published range. The same recipe works for any STIsim intervention.</p>
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
-<div id="73e7ede2" class="cell" data-execution_count="1">
+<div id="7909887f" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
@@ -747,7 +747,7 @@ window.Quarto = {
 <section id="costing-assumptions" class="level2">
 <h2 class="anchored" data-anchor-id="costing-assumptions">Costing assumptions</h2>
 <p>Matched to Bansi-Matharu et al.&nbsp;where possible. The lifetime HIV cost is a stand-in for the DALY-weighted health and treatment burden of an infection and is used only as a back-of-envelope cost-saving benchmark.</p>
-<div id="e4758630" class="cell" data-execution_count="2">
+<div id="6f4ad2f2" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>unit_cost_vmmc      <span class="op">=</span> <span class="dv">90</span>     <span class="co"># USD per procedure (Bansi-Matharu et al. 2022)</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>unit_cost_infection <span class="op">=</span> <span class="dv">3_000</span>  <span class="co"># USD per averted HIV infection (illustrative)</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>discount_rate       <span class="op">=</span> <span class="fl">0.03</span>   <span class="co"># 3% per year (standard)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -756,7 +756,7 @@ window.Quarto = {
 <section id="building-the-sims" class="level2">
 <h2 class="anchored" data-anchor-id="building-the-sims">Building the sims</h2>
 <p>We use the <code>hivsim</code> simple demo with <code>StructuredSexual</code> (heterosexual network with FSW/clients) so HIV transmission is sustained. The paper compares “continue VMMC for 5 more years” against “no further VMMC” starting from existing coverage; we approximate this by scaling VMMC from 0 to 60% coverage over the simulation window in the intervention scenario, and zero coverage in the comparator.</p>
-<div id="9ec9ff72" class="cell" data-execution_count="3">
+<div id="0719f93d" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>sim_kwargs <span class="op">=</span> <span class="bu">dict</span>(</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">n_agents</span><span class="op">=</span><span class="dv">5_000</span>, <span class="va">dur</span><span class="op">=</span><span class="dv">20</span>, <span class="va">start</span><span class="op">=</span><span class="dv">2005</span>, <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>,</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">init_prev</span><span class="op">=</span><span class="fl">0.05</span>, <span class="va">beta_m2f</span><span class="op">=</span><span class="fl">0.05</span>,</span>
@@ -780,7 +780,7 @@ window.Quarto = {
 </section>
 <section id="running-scenarios" class="level2">
 <h2 class="anchored" data-anchor-id="running-scenarios">Running scenarios</h2>
-<div id="4ebd05c2" class="cell" data-execution_count="4">
+<div id="74ea4849" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sims <span class="op">=</span> ss.<span class="fu">parallel</span>([<span class="fu">make_sim</span>(<span class="va">use_vmmc</span><span class="op">=</span><span class="va">False</span>), <span class="fu">make_sim</span>(<span class="va">use_vmmc</span><span class="op">=</span><span class="va">True</span>)]).sims</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> {sim.label: sim <span class="cf">for</span> sim <span class="kw">in</span> sims}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -788,7 +788,7 @@ window.Quarto = {
 <section id="per-timestep-counts" class="level2">
 <h2 class="anchored" data-anchor-id="per-timestep-counts">Per-timestep counts</h2>
 <p>VMMC publishes <code>new_circumcisions</code> each timestep; HIV publishes <code>new_infections</code>. Those are the only quantities we need.</p>
-<div id="a633e56f" class="cell" data-execution_count="5">
+<div id="c8598dfe" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>vmmc_sim <span class="op">=</span> results[<span class="st">'With VMMC'</span>]</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>yearvec  <span class="op">=</span> vmmc_sim.t.yearvec</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>new_circ <span class="op">=</span> vmmc_sim.results.vmmc.new_circumcisions</span>
@@ -807,14 +807,14 @@ New HIV infections, With VMMC:  693</code></pre>
 <section id="discounting" class="level2">
 <h2 class="anchored" data-anchor-id="discounting">Discounting</h2>
 <p>A 3% annual discount rate gives a per-timestep weight of <code>1 / (1 + r) ** (year - year0)</code>.</p>
-<div id="69e31c3a" class="cell" data-execution_count="6">
+<div id="2a153e89" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>year0 <span class="op">=</span> yearvec[<span class="dv">0</span>]</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>discount <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> discount_rate) <span class="op">**</span> (yearvec <span class="op">-</span> year0)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="costs-and-effects" class="level2">
 <h2 class="anchored" data-anchor-id="costs-and-effects">Costs and effects</h2>
-<div id="a67cd76e" class="cell" data-execution_count="7">
+<div id="f36db734" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Costs: VMMC procedures only (the HIV cost is captured through the effect side)</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>cost_vmmc_programme <span class="op">=</span> <span class="bu">float</span>(np.<span class="bu">sum</span>(new_circ <span class="op">*</span> unit_cost_vmmc <span class="op">*</span> discount))</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -835,7 +835,7 @@ Discounted infections averted:  15.1</code></pre>
 <h2 class="anchored" data-anchor-id="icer">ICER</h2>
 <p>The incremental cost-effectiveness ratio is the incremental cost divided by the incremental effect:</p>
 <p><span class="math display">\[\text{ICER} = \frac{\Delta\text{Cost}}{\Delta\text{Infections averted}}\]</span></p>
-<div id="17ea938c" class="cell" data-execution_count="8">
+<div id="5ecd99f9" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> infections_averted <span class="op">&gt;</span> <span class="dv">0</span>:</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    icer <span class="op">=</span> cost_vmmc_programme <span class="op">/</span> infections_averted</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'ICER: $</span><span class="sc">{</span><span class="bu">int</span>(icer)<span class="sc">:n}</span><span class="ss"> per HIV infection averted'</span>)</span>
@@ -848,7 +848,7 @@ Discounted infections averted:  15.1</code></pre>
 </section>
 <section id="visualizing-the-cascade" class="level2">
 <h2 class="anchored" data-anchor-id="visualizing-the-cascade">Visualizing the cascade</h2>
-<div id="9318036e" class="cell" data-execution_count="9">
+<div id="bc74d3c8" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fig, (ax0, ax1, ax2) <span class="op">=</span> plt.<span class="fu">subplots</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="va">figsize</span><span class="op">=</span>(<span class="dv">13</span>, <span class="dv">4</span>))</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Left: cumulative VMMCs</span></span>
