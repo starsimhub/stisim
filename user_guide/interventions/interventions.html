@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-1c599723a77879a8fd317e9cdd20ce79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-59818c78fd2f5a73bfbe5cee3720b40e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -722,11 +722,11 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="stitest" class="level3">
 <h3 class="anchored" data-anchor-id="stitest">STITest</h3>
 <p>The base testing class. Controls who gets tested, how often, and with what diagnostic.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>test <span class="op">=</span> sti.STITest(</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    product<span class="op">=</span>my_diagnostic,      <span class="co"># Diagnostic product (required)</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    test_prob_data<span class="op">=</span><span class="fl">0.1</span>,         <span class="co"># Annual testing rate (10% per year)</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    eligibility<span class="op">=</span><span class="kw">lambda</span> sim: sim.people.female,  <span class="co"># Who is eligible</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    start<span class="op">=</span><span class="dv">2015</span>,                 <span class="co"># When testing begins</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>test <span class="op">=</span> sti.<span class="fu">STITest</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">product</span><span class="op">=</span>my_diagnostic,      <span class="co"># Diagnostic product (required)</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">test_prob_data</span><span class="op">=</span><span class="fl">0.1</span>,         <span class="co"># Annual testing rate (10% per year)</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">eligibility</span><span class="op">=</span><span class="kw">lambda</span> sim: sim.people.female,  <span class="co"># Who is eligible</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">start</span><span class="op">=</span><span class="dv">2015</span>,                 <span class="co"># When testing begins</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Key parameters:</p>
 <table class="caption-top table">
@@ -774,16 +774,16 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="hivtest" class="level3">
 <h3 class="anchored" data-anchor-id="hivtest">HIVTest</h3>
 <p>HIV-specific testing. Defaults to testing only undiagnosed agents and using a perfect diagnostic.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>hiv_test <span class="op">=</span> sti.HIVTest(test_prob_data<span class="op">=</span><span class="fl">0.1</span>, start<span class="op">=</span><span class="dv">2000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>hiv_test <span class="op">=</span> sti.<span class="fu">HIVTest</span>(<span class="va">test_prob_data</span><span class="op">=</span><span class="fl">0.1</span>, <span class="va">start</span><span class="op">=</span><span class="dv">2000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>On a positive result, sets <code>sim.diseases.hiv.diagnosed = True</code>.</p>
 </section>
 <section id="symptomatictesting" class="level3">
 <h3 class="anchored" data-anchor-id="symptomatictesting">SymptomaticTesting</h3>
 <p>Syndromic management: test symptomatic care-seekers and route them to treatment based on results. Used for bacterial STIs where lab confirmation may not be available.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>syndromic <span class="op">=</span> sti.SymptomaticTesting(</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span>[<span class="st">'ng'</span>, <span class="st">'ct'</span>, <span class="st">'tv'</span>],</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    treatments<span class="op">=</span>[ng_tx, ct_tx, metro],</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    disease_treatment_map<span class="op">=</span>{<span class="st">'ng'</span>: ng_tx, <span class="st">'ct'</span>: ct_tx, <span class="st">'tv'</span>: metro},</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>syndromic <span class="op">=</span> sti.<span class="fu">SymptomaticTesting</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">diseases</span><span class="op">=</span>[<span class="st">'ng'</span>, <span class="st">'ct'</span>, <span class="st">'tv'</span>],</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">treatments</span><span class="op">=</span>[ng_tx, ct_tx, metro],</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">disease_treatment_map</span><span class="op">=</span>{<span class="st">'ng'</span>: ng_tx, <span class="st">'ct'</span>: ct_tx, <span class="st">'tv'</span>: metro},</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="syphtest" class="level3">
@@ -791,7 +791,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <p>Base class for syphilis testing (<code>ANCSyphTest</code> and <code>NewbornSyphTest</code> subclass it). In addition to the scalar/array/<code>TimeSeries</code> forms <code>test_prob_data</code> accepts everywhere else, <code>SyphTest</code> also accepts a long-format <code>DataFrame</code> stratified by risk group, sex, and sex-work status – one row per <code>(year, risk_group, sex, sw)</code> combination:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>test_prob_data <span class="op">=</span> pd.DataFrame([</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>test_prob_data <span class="op">=</span> pd.<span class="fu">DataFrame</span>([</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    {<span class="st">'year'</span>: <span class="dv">2000</span>, <span class="st">'risk_group'</span>: <span class="dv">0</span>, <span class="st">'sex'</span>: <span class="st">'female'</span>, <span class="st">'sw'</span>: <span class="dv">0</span>, <span class="st">'symp_test_prob'</span>: <span class="fl">0.15</span>},</span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    {<span class="st">'year'</span>: <span class="dv">2000</span>, <span class="st">'risk_group'</span>: <span class="dv">1</span>, <span class="st">'sex'</span>: <span class="st">'female'</span>, <span class="st">'sw'</span>: <span class="dv">0</span>, <span class="st">'symp_test_prob'</span>: <span class="fl">0.15</span>},</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    {<span class="st">'year'</span>: <span class="dv">2000</span>, <span class="st">'risk_group'</span>: <span class="dv">2</span>, <span class="st">'sex'</span>: <span class="st">'female'</span>, <span class="st">'sw'</span>: <span class="dv">0</span>, <span class="st">'symp_test_prob'</span>: <span class="fl">0.38</span>},</span>
@@ -801,10 +801,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ... one row per (year, risk_group, sex, sw) stratum</span></span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>])</span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>symp_test <span class="op">=</span> sti.SyphTest(</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    product<span class="op">=</span>syph_dx,</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    test_prob_data<span class="op">=</span>test_prob_data,</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    start<span class="op">=</span><span class="dv">2000</span>,</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>symp_test <span class="op">=</span> sti.<span class="fu">SyphTest</span>(</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="va">product</span><span class="op">=</span>syph_dx,</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="va">test_prob_data</span><span class="op">=</span>test_prob_data,</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="va">start</span><span class="op">=</span><span class="dv">2000</span>,</span>
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
@@ -848,10 +848,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="stitreatment" class="level3">
 <h3 class="anchored" data-anchor-id="stitreatment">STITreatment</h3>
 <p>The base treatment class. Clears infection for eligible agents with a given efficacy.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>ct_tx <span class="op">=</span> sti.STITreatment(</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span><span class="st">'ct'</span>,         <span class="co"># Which disease(s) to treat</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    treat_eff<span class="op">=</span><span class="fl">0.95</span>,        <span class="co"># 95% efficacy</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="st">'ct_tx'</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>ct_tx <span class="op">=</span> sti.<span class="fu">STITreatment</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">diseases</span><span class="op">=</span><span class="st">'ct'</span>,         <span class="co"># Which disease(s) to treat</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">treat_eff</span><span class="op">=</span><span class="fl">0.95</span>,        <span class="co"># 95% efficacy</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">name</span><span class="op">=</span><span class="st">'ct_tx'</span>,</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Key parameters:</p>
 <table class="caption-top table">
@@ -959,13 +959,13 @@ hiv.ti_diagnosed = ti         │
 <section id="hivtest-1" class="level3">
 <h3 class="anchored" data-anchor-id="hivtest-1">HIVTest</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test 20% of undiagnosed agents per year</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>hiv_test <span class="op">=</span> sti.HIVTest(test_prob_data<span class="op">=</span><span class="fl">0.2</span>, start<span class="op">=</span><span class="dv">2000</span>, name<span class="op">=</span><span class="st">'hiv_test'</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>hiv_test <span class="op">=</span> sti.<span class="fu">HIVTest</span>(<span class="va">test_prob_data</span><span class="op">=</span><span class="fl">0.2</span>, <span class="va">start</span><span class="op">=</span><span class="dv">2000</span>, <span class="va">name</span><span class="op">=</span><span class="st">'hiv_test'</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Higher rate for FSWs</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>fsw_test <span class="op">=</span> sti.HIVTest(</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    test_prob_data<span class="op">=</span><span class="fl">0.5</span>,</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="st">'fsw_test'</span>,</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    eligibility<span class="op">=</span><span class="kw">lambda</span> sim: sim.networks.structuredsexual.fsw <span class="op">&amp;</span> <span class="op">~</span>sim.diseases.hiv.diagnosed,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>fsw_test <span class="op">=</span> sti.<span class="fu">HIVTest</span>(</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">test_prob_data</span><span class="op">=</span><span class="fl">0.5</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">name</span><span class="op">=</span><span class="st">'fsw_test'</span>,</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="va">eligibility</span><span class="op">=</span><span class="kw">lambda</span> sim: sim.networks.structuredsexual.fsw <span class="op">&amp;</span> <span class="op">~</span>sim.diseases.hiv.diagnosed,</span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
@@ -1003,31 +1003,31 @@ hiv.ti_diagnosed = ti         │
 <h3 class="anchored" data-anchor-id="art">ART</h3>
 <p>ART accepts coverage in multiple formats:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># No coverage target — 90% of newly diagnosed initiate ART (default)</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.ART()</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.<span class="fu">ART</span>()</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Treat ALL diagnosed, no coverage constraint</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.ART(art_initiation<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.<span class="fu">ART</span>(<span class="va">art_initiation</span><span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Constant proportion of infected</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.ART(coverage<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.<span class="fu">ART</span>(<span class="va">coverage</span><span class="op">=</span><span class="fl">0.8</span>)</span>
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Time-varying proportion</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.ART(coverage<span class="op">=</span>{<span class="st">'year'</span>: [<span class="dv">2000</span>, <span class="dv">2010</span>, <span class="dv">2025</span>], <span class="st">'value'</span>: [<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="fl">0.9</span>]})</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.<span class="fu">ART</span>(<span class="va">coverage</span><span class="op">=</span>{<span class="st">'year'</span>: [<span class="dv">2000</span>, <span class="dv">2010</span>, <span class="dv">2025</span>], <span class="st">'value'</span>: [<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="fl">0.9</span>]})</span>
 <span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co"># From a DataFrame (absolute numbers)</span></span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.ART(coverage<span class="op">=</span>pd.read_csv(<span class="st">'art_data.csv'</span>).set_index(<span class="st">'year'</span>))</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.<span class="fu">ART</span>(<span class="va">coverage</span><span class="op">=</span>pd.<span class="fu">read_csv</span>(<span class="st">'art_data.csv'</span>).<span class="fu">set_index</span>(<span class="st">'year'</span>))</span>
 <span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Historical absolute numbers then projected proportions (mixed n/p format)</span></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">'n_art.csv'</span>).set_index(<span class="st">'year'</span>)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.<span class="fu">read_csv</span>(<span class="st">'n_art.csv'</span>).<span class="fu">set_index</span>(<span class="st">'year'</span>)</span>
 <span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'p_art'</span>] <span class="op">=</span> np.nan</span>
 <span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>df.loc[<span class="dv">2023</span>:, <span class="st">'p_art'</span>] <span class="op">=</span> <span class="fl">0.90</span></span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.ART(coverage<span class="op">=</span>df)</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.<span class="fu">ART</span>(<span class="va">coverage</span><span class="op">=</span>df)</span>
 <span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Age/sex stratified (columns: Year, Gender/Sex, AgeBin, + value)</span></span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.ART(coverage<span class="op">=</span>stratified_df)</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.<span class="fu">ART</span>(<span class="va">coverage</span><span class="op">=</span>stratified_df)</span>
 <span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Smoother interpolation (default 0 = linear)</span></span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.ART(coverage<span class="op">=</span>{<span class="st">'year'</span>: [<span class="dv">2000</span>, <span class="dv">2025</span>], <span class="st">'value'</span>: [<span class="dv">0</span>, <span class="fl">0.9</span>]}, smoothness<span class="op">=</span><span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.<span class="fu">ART</span>(<span class="va">coverage</span><span class="op">=</span>{<span class="st">'year'</span>: [<span class="dv">2000</span>, <span class="dv">2025</span>], <span class="st">'value'</span>: [<span class="dv">0</span>, <span class="fl">0.9</span>]}, <span class="va">smoothness</span><span class="op">=</span><span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1090,8 +1090,8 @@ hiv.ti_diagnosed = ti         │
 <h3 class="anchored" data-anchor-id="hivcare">HIVCare</h3>
 <p><code>sti.HIVCare</code> adds being in care to the pipeline: people referred by testing are in care after <code>dur_link</code>, and can be lost to follow-up and return. With it, ART starts only for people in care. ART runs it at the start of its own step, so its place in the list doesn’t matter. Its defaults reproduce the pipeline without it: people are in care as soon as they are referred, and stay.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A year to link to care on average, 10% a year lost before ART, 5% a year lost on ART (stopping it), 30% a year returning</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>care <span class="op">=</span> sti.HIVCare(dur_link<span class="op">=</span>ss.expon(ss.years(<span class="dv">1</span>)), rate_loss<span class="op">=</span>ss.peryear(<span class="fl">0.1</span>), rate_loss_art<span class="op">=</span>ss.peryear(<span class="fl">0.05</span>), rate_return<span class="op">=</span>ss.peryear(<span class="fl">0.3</span>))</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(diseases<span class="op">=</span><span class="st">'hiv'</span>, interventions<span class="op">=</span>[sti.HIVTest(test_prob_data<span class="op">=</span><span class="fl">0.2</span>), care, sti.ART()])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>care <span class="op">=</span> sti.<span class="fu">HIVCare</span>(<span class="va">dur_link</span><span class="op">=</span>ss.<span class="fu">expon</span>(ss.<span class="fu">years</span>(<span class="dv">1</span>)), <span class="va">rate_loss</span><span class="op">=</span>ss.<span class="fu">peryear</span>(<span class="fl">0.1</span>), <span class="va">rate_loss_art</span><span class="op">=</span>ss.<span class="fu">peryear</span>(<span class="fl">0.05</span>), <span class="va">rate_return</span><span class="op">=</span>ss.<span class="fu">peryear</span>(<span class="fl">0.3</span>))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.<span class="fu">Sim</span>(<span class="va">diseases</span><span class="op">=</span><span class="st">'hiv'</span>, <span class="va">interventions</span><span class="op">=</span>[sti.<span class="fu">HIVTest</span>(<span class="va">test_prob_data</span><span class="op">=</span><span class="fl">0.2</span>), care, sti.<span class="fu">ART</span>()])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1138,8 +1138,8 @@ hiv.ti_diagnosed = ti         │
 <section id="vmmc" class="level3">
 <h3 class="anchored" data-anchor-id="vmmc">VMMC</h3>
 <p>Voluntary medical male circumcision. Targets all males by default; reduces susceptibility to HIV acquisition by 60%.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>vmmc <span class="op">=</span> sti.VMMC(coverage<span class="op">=</span><span class="fl">0.3</span>)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>vmmc <span class="op">=</span> sti.VMMC(coverage<span class="op">=</span>{<span class="st">'year'</span>: [<span class="dv">2010</span>, <span class="dv">2025</span>], <span class="st">'value'</span>: [<span class="dv">0</span>, <span class="fl">0.4</span>]})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>vmmc <span class="op">=</span> sti.<span class="fu">VMMC</span>(<span class="va">coverage</span><span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>vmmc <span class="op">=</span> sti.<span class="fu">VMMC</span>(<span class="va">coverage</span><span class="op">=</span>{<span class="st">'year'</span>: [<span class="dv">2010</span>, <span class="dv">2025</span>], <span class="st">'value'</span>: [<span class="dv">0</span>, <span class="fl">0.4</span>]})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1208,12 +1208,12 @@ hiv.ti_diagnosed = ti         │
 <p>State (<code>prep_naive</code>/<code>on_prep</code>/<code>prep_discontinued</code>/<code>prep_eff</code>/<code>prep_source</code>/<code>ti_prep_start</code>/<code>ti_prep_stop</code>) lives on the <code>HIV</code> disease module. This lets multiple <code>Prep</code> instances (one per product) share the same PrEP history, so a person on one product is automatically excluded from starting another, and their history (naive/on/discontinued) is tracked consistently no matter which product they used.</p>
 <p><code>prep_naive</code> flips to <a href="https://docs.python.org/3/builtins/constants.html#False" title="1"><code>False</code></a> once, permanently, on first-ever enrollment; <code>prep_discontinued</code> clears if a course is later restarted. <code>prep_discontinued</code> allows a user to target individuals who have already used PrEP for additional future PrEP initiation. <code>prep_source</code> is a per-agent number recording of which instance of <code>Prep</code> enrolled this agent.</p>
 <p>Coverage is a <em>prevalence</em> (stock) target, like VMMC and ART.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>prep <span class="op">=</span> sti.Prep(coverage<span class="op">=</span>[<span class="dv">0</span>, <span class="fl">0.5</span>], years<span class="op">=</span>[<span class="dv">2020</span>, <span class="dv">2025</span>])</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>prep <span class="op">=</span> sti.<span class="fu">Prep</span>(<span class="va">coverage</span><span class="op">=</span>[<span class="dv">0</span>, <span class="fl">0.5</span>], <span class="va">years</span><span class="op">=</span>[<span class="dv">2020</span>, <span class="dv">2025</span>])</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># A long-acting product alongside oral PrEP (distinct names required)</span></span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>interventions <span class="op">=</span> [</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    sti.Prep(prep_eff<span class="op">=</span><span class="fl">0.8</span>, prep_dur<span class="op">=</span>ss.months(<span class="dv">3</span>), prep_adh<span class="op">=</span><span class="fl">0.7</span>, coverage<span class="op">=</span><span class="fl">0.3</span>, name<span class="op">=</span><span class="st">'prep_oral'</span>),</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    sti.Prep(prep_eff<span class="op">=</span><span class="fl">0.9</span>, prep_dur<span class="op">=</span>ss.months(<span class="dv">12</span>), prep_adh<span class="op">=</span><span class="fl">1.0</span>, coverage<span class="op">=</span><span class="fl">0.1</span>, name<span class="op">=</span><span class="st">'prep_cab_la'</span>),</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    sti.<span class="fu">Prep</span>(<span class="va">prep_eff</span><span class="op">=</span><span class="fl">0.8</span>, <span class="va">prep_dur</span><span class="op">=</span>ss.<span class="fu">months</span>(<span class="dv">3</span>), <span class="va">prep_adh</span><span class="op">=</span><span class="fl">0.7</span>, <span class="va">coverage</span><span class="op">=</span><span class="fl">0.3</span>, <span class="va">name</span><span class="op">=</span><span class="st">'prep_oral'</span>),</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    sti.<span class="fu">Prep</span>(<span class="va">prep_eff</span><span class="op">=</span><span class="fl">0.9</span>, <span class="va">prep_dur</span><span class="op">=</span>ss.<span class="fu">months</span>(<span class="dv">12</span>), <span class="va">prep_adh</span><span class="op">=</span><span class="fl">1.0</span>, <span class="va">coverage</span><span class="op">=</span><span class="fl">0.1</span>, <span class="va">name</span><span class="op">=</span><span class="st">'prep_cab_la'</span>),</span>
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
@@ -1261,10 +1261,10 @@ hiv.ti_diagnosed = ti         │
 <section id="syndromic-management" class="level2">
 <h2 class="anchored" data-anchor-id="syndromic-management">Syndromic management</h2>
 <p><code>SyndromicManagement</code> treats vaginal/urethral discharge syndromes presumptively, without a confirmatory lab test: symptomatic care-seekers are routed to treatment based on the syndrome rather than a diagnosis. Use it for bacterial STIs in settings where point-of-care diagnostics are unavailable.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>sm <span class="op">=</span> sti.SyndromicManagement(</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span>[<span class="st">'ng'</span>, <span class="st">'ct'</span>, <span class="st">'tv'</span>],      <span class="co"># diseases by NAME (resolved against sim.diseases)</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    treatments<span class="op">=</span>[ng_tx, ct_tx, metro],</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    outcome_tx_map<span class="op">=</span>{<span class="st">'discharge'</span>: [ng_tx, ct_tx]},</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>sm <span class="op">=</span> sti.<span class="fu">SyndromicManagement</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">diseases</span><span class="op">=</span>[<span class="st">'ng'</span>, <span class="st">'ct'</span>, <span class="st">'tv'</span>],      <span class="co"># diseases by NAME (resolved against sim.diseases)</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">treatments</span><span class="op">=</span>[ng_tx, ct_tx, metro],</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">outcome_tx_map</span><span class="op">=</span>{<span class="st">'discharge'</span>: [ng_tx, ct_tx]},</span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
@@ -1299,19 +1299,19 @@ hiv.ti_diagnosed = ti         │
 <section id="antenatal-and-infant-screening-pmtct" class="level2">
 <h2 class="anchored" data-anchor-id="antenatal-and-infant-screening-pmtct">Antenatal and infant screening (PMTCT)</h2>
 <p>STIsim supports single-visit antenatal care (ANC) screening that auto-schedules newborn/infant follow-up, used for preventing mother-to-child transmission (PMTCT) of HIV and congenital syphilis. Requires an <a href="https://docs.starsim.org/api/demographics.html#starsim.demographics.Pregnancy" title="0"><code>ss.Pregnancy</code></a> demographics module (and <a href="https://docs.starsim.org/api/networks.html#starsim.networks.PrenatalNet" title="0"><code>ss.PrenatalNet</code></a> — plus <a href="https://docs.starsim.org/api/networks.html#starsim.networks.BreastfeedingNet" title="0"><code>ss.BreastfeedingNet</code></a> for postnatal protection — for infant scheduling).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>infant_hiv <span class="op">=</span> sti.InfantHIVTest(name<span class="op">=</span><span class="st">'infant_hiv'</span>)   <span class="co"># HIV test for newborns</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>infant_hiv <span class="op">=</span> sti.<span class="fu">InfantHIVTest</span>(<span class="va">name</span><span class="op">=</span><span class="st">'infant_hiv'</span>)   <span class="co"># HIV test for newborns</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>anc <span class="op">=</span> sti.ANCTest(</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    visit_prob<span class="op">=</span><span class="fl">0.9</span>,                       <span class="co"># ANC attendance probability</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    newborn_tests<span class="op">=</span>{<span class="st">'hiv'</span>: infant_hiv},    <span class="co"># disease name -&gt; newborn test intervention</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>anc <span class="op">=</span> sti.<span class="fu">ANCTest</span>(</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">visit_prob</span><span class="op">=</span><span class="fl">0.9</span>,                       <span class="co"># ANC attendance probability</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">newborn_tests</span><span class="op">=</span>{<span class="st">'hiv'</span>: infant_hiv},    <span class="co"># disease name -&gt; newborn test intervention</span></span>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># disease_names left unset -&gt; auto-detects HIV and/or syphilis if present in sim.diseases</span></span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.ART(coverage<span class="op">=</span><span class="fl">0.6</span>)               <span class="co"># picks up ANC-diagnosed mothers automatically</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>art <span class="op">=</span> sti.<span class="fu">ART</span>(<span class="va">coverage</span><span class="op">=</span><span class="fl">0.6</span>)               <span class="co"># picks up ANC-diagnosed mothers automatically</span></span>
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(diseases<span class="op">=</span>[sti.HIV()], demographics<span class="op">=</span>[ss.Pregnancy(), ss.Deaths()],</span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>              networks<span class="op">=</span>[sti.StructuredSexual(), ss.PrenatalNet(), ss.BreastfeedingNet()],</span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>              interventions<span class="op">=</span>[anc, infant_hiv, art])   <span class="co"># anc/infant_hiv before art</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.<span class="fu">Sim</span>(<span class="va">diseases</span><span class="op">=</span>[sti.<span class="fu">HIV</span>()], <span class="va">demographics</span><span class="op">=</span>[ss.<span class="fu">Pregnancy</span>(), ss.<span class="fu">Deaths</span>()],</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>              <span class="va">networks</span><span class="op">=</span>[sti.<span class="fu">StructuredSexual</span>(), ss.<span class="fu">PrenatalNet</span>(), ss.<span class="fu">BreastfeedingNet</span>()],</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>              <span class="va">interventions</span><span class="op">=</span>[anc, infant_hiv, art])   <span class="co"># anc/infant_hiv before art</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 53%">
@@ -1350,7 +1350,7 @@ hiv.ti_diagnosed = ti         │
 <ol type="1">
 <li>When a woman becomes pregnant, <code>ANCTest</code> schedules one ANC visit at a random gestational month (1–7); <code>visit_prob</code> gates whether she actually attends.</li>
 <li>At the visit, she is tested for every disease in <code>ANCTest.active_diseases</code> (HIV and syphilis auto-detected from <code>sim.diseases</code> unless <code>disease_names</code> is given explicitly), each with its own <code>test_sensitivity</code> (default 1.0).</li>
-<li><strong>HIV positives are handled specially</strong>: <code>ANCTest</code> sets <code>hiv.diagnosed</code> and schedules <code>hiv.ti_art = ti</code> — immediate ART start, no delay — the same mechanism <code>HIVTest</code> uses via its <code>dur_dx2tx</code> parameter (default <code>ss.constant(0)</code>). Any <code>ART</code> intervention present in the sim’s <code>interventions</code> list picks these agents up passively; HIV is <strong>not</strong> routed through <code>disease_treatment_map</code> (that map is only consulted for non-HIV diseases such as syphilis).</li>
+<li><strong>HIV positives are handled specially</strong>: <code>ANCTest</code> sets <code>hiv.diagnosed</code> and schedules <code>hiv.ti_art = ti</code> — immediate ART start, no delay — the same mechanism <code>HIVTest</code> uses via its <code>dur_dx2tx</code> parameter (default <a href="https://docs.starsim.org/api/distributions.html#starsim.distributions.constant" title="0"><code>ss.constant(0)</code></a>). Any <code>ART</code> intervention present in the sim’s <code>interventions</code> list picks these agents up passively; HIV is <strong>not</strong> routed through <code>disease_treatment_map</code> (that map is only consulted for non-HIV diseases such as syphilis).</li>
 <li>If <code>newborn_tests</code> includes an entry for a disease the mother tested positive for, the corresponding test (e.g.&nbsp;<code>InfantHIVTest</code>) is scheduled for her unborn child at the modeled delivery timestep, via the <a href="https://docs.starsim.org/api/networks.html#starsim.networks.PrenatalNet" title="0"><code>ss.PrenatalNet</code></a> edge.</li>
 <li>Once a mother is on ART, <code>maternal_care_scale</code> (default 2, see the <a href="../../user_guide/diseases/hiv.html#care-seeking">HIV disease page</a>) doubles her care-seeking behaviour for the duration of pregnancy, making her much less likely to default off treatment before delivery.</li>
 </ol>
@@ -1359,10 +1359,10 @@ hiv.ti_diagnosed = ti         │
 <section id="partner-notification" class="level2">
 <h2 class="anchored" data-anchor-id="partner-notification">Partner notification</h2>
 <p><code>PartnerNotification</code> reaches the sexual partners of newly diagnosed index cases and offers them follow-up testing. It works over two channels — the current sexual network and an optional prior-partner recall network — each with separate notification and attendance probabilities.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>pn <span class="op">=</span> sti.PartnerNotification(</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    eligibility<span class="op">=</span><span class="kw">lambda</span> sim: sim.diseases.hiv.ti_diagnosed <span class="op">==</span> sim.ti,  <span class="co"># index cases</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    test<span class="op">=</span>sti.HIVTest(test_prob_data<span class="op">=</span><span class="fl">1.0</span>),                            <span class="co"># offered to attendees</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    pars<span class="op">=</span><span class="bu">dict</span>(p_notify_current<span class="op">=</span><span class="fl">0.6</span>, p_attends_current<span class="op">=</span><span class="fl">0.5</span>),</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>pn <span class="op">=</span> sti.<span class="fu">PartnerNotification</span>(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">eligibility</span><span class="op">=</span><span class="kw">lambda</span> sim: sim.diseases.hiv.ti_diagnosed <span class="op">==</span> sim.ti,  <span class="co"># index cases</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">test</span><span class="op">=</span>sti.<span class="fu">HIVTest</span>(<span class="va">test_prob_data</span><span class="op">=</span><span class="fl">1.0</span>),                            <span class="co"># offered to attendees</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">pars</span><span class="op">=</span><span class="bu">dict</span>(<span class="va">p_notify_current</span><span class="op">=</span><span class="fl">0.6</span>, <span class="va">p_attends_current</span><span class="op">=</span><span class="fl">0.5</span>),</span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <thead>
@@ -1393,10 +1393,10 @@ hiv.ti_diagnosed = ti         │
 <section id="pregnancy-driven-risk-reduction" class="level2">
 <h2 class="anchored" data-anchor-id="pregnancy-driven-risk-reduction">Pregnancy-driven risk reduction</h2>
 <p><code>PregnancyRiskReduction</code> lowers sexual-risk behaviour during pregnancy and restores it afterwards — useful when behaviour change during pregnancy materially affects transmission.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>prr <span class="op">=</span> sti.PregnancyRiskReduction(pars<span class="op">=</span><span class="bu">dict</span>(</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    fsw_redux<span class="op">=</span><span class="va">True</span>,          <span class="co"># clear FSW status while pregnant</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    high_risk_redux<span class="op">=</span><span class="va">True</span>,    <span class="co"># drop high-risk-group membership</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    concurrency_redux<span class="op">=</span><span class="va">True</span>,  <span class="co"># zero concurrency</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>prr <span class="op">=</span> sti.<span class="fu">PregnancyRiskReduction</span>(<span class="va">pars</span><span class="op">=</span><span class="bu">dict</span>(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">fsw_redux</span><span class="op">=</span><span class="va">True</span>,          <span class="co"># clear FSW status while pregnant</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">high_risk_redux</span><span class="op">=</span><span class="va">True</span>,    <span class="co"># drop high-risk-group membership</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">concurrency_redux</span><span class="op">=</span><span class="va">True</span>,  <span class="co"># zero concurrency</span></span>
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>During pregnancy the module optionally clears FSW status, drops high-risk-group membership to <code>default_risk_group</code>, and/or zeros concurrency; each agent’s prior state is restored once the pregnancy ends.</p>
 <blockquote class="blockquote">
@@ -1406,9 +1406,9 @@ hiv.ti_diagnosed = ti         │
 <section id="combining-interventions" class="level2">
 <h2 class="anchored" data-anchor-id="combining-interventions">Combining interventions</h2>
 <p>Interventions are passed to the sim as a list:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span><span class="st">'ng'</span>,</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    interventions<span class="op">=</span>[test, treatment],</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.<span class="fu">Sim</span>(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">diseases</span><span class="op">=</span><span class="st">'ng'</span>,</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">interventions</span><span class="op">=</span>[test, treatment],</span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For a complete worked example, see the <a href="../../tutorials/tut_interventions.html">Interventions tutorial</a>.</p>
 
@@ -1539,6 +1539,28 @@ hiv.ti_diagnosed = ti         │
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1555,6 +1577,9 @@ hiv.ti_diagnosed = ti         │
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

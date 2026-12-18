@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-1c599723a77879a8fd317e9cdd20ce79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-59818c78fd2f5a73bfbe5cee3720b40e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -651,7 +651,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </table>
 <section id="stisim.utils.TimeSeries" class="level3">
 <h3 class="anchored" data-anchor-id="stisim.utils.TimeSeries">TimeSeries</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries(t<span class="op">=</span><span class="va">None</span>, vals<span class="op">=</span><span class="va">None</span>, units<span class="op">=</span><span class="va">None</span>, assumption<span class="op">=</span><span class="va">None</span>, sigma<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>utils.<span class="fu">TimeSeries</span>(<span class="va">t</span><span class="op">=</span><span class="va">None</span>, <span class="va">vals</span><span class="op">=</span><span class="va">None</span>, <span class="va">units</span><span class="op">=</span><span class="va">None</span>, <span class="va">assumption</span><span class="op">=</span><span class="va">None</span>, <span class="va">sigma</span><span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Store time-series data.</p>
 <p>Internally values are stored as lists rather than numpy arrays because insert/remove operations on lists tend to be faster (and working with sparse data is a key role of TimeSeries objects). Note that methods like <code>interpolate()</code> return numpy arrays, so the output types from such functions should generally match up with what is required by the calling function.</p>
 <section id="parameters" class="level4 doc-section doc-section-parameters">
@@ -774,13 +774,13 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </table>
 <section id="stisim.utils.TimeSeries.copy" class="level5">
 <h5 class="anchored" data-anchor-id="stisim.utils.TimeSeries.copy">copy</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.<span class="fu">copy</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Return a copy of the <code>TimeSeries</code></p>
 <p>:return: An independent copy of the <code>TimeSeries</code></p>
 </section>
 <section id="stisim.utils.TimeSeries.get" class="level5">
 <h5 class="anchored" data-anchor-id="stisim.utils.TimeSeries.get">get</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.get(t)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.<span class="fu">get</span>(t)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Retrieve value at a particular time</p>
 <p>This function will automatically retrieve the value of the assumption if no time specific values have been provided, or if any time specific values are provided, will return the value entered at that time. If time specific values have been entered and the requested time is not explicitly present, an error will be raised.</p>
 <p>This function may be deprecated in future because generally it is more useful to either call <code>TimeSeries.interpolate()</code> if interested in getting values at arbitrary times, or <code>TimeSeries.get_arrays()</code> if interested in retrieving values that have been entered.</p>
@@ -788,21 +788,21 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </section>
 <section id="stisim.utils.TimeSeries.get_arrays" class="level5">
 <h5 class="anchored" data-anchor-id="stisim.utils.TimeSeries.get_arrays">get_arrays</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.get_arrays()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.<span class="fu">get_arrays</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Return arrays with the contents of this TimeSeries</p>
 <p>The TimeSeries instance may have time values, or may simply have an assumption. If obtaining raw arrays is desired, this function will return arrays with values extracted from the appropriate attribute of the TimeSeries. However, in general, it is usually <code>.interpolate()</code> that is desired, rather than <code>.get_arrays()</code></p>
 <p>:return: Tuple with two arrays - the first item is times (with a single NaN if the TimeSeries only has an assumption) and the second item is values</p>
 </section>
 <section id="stisim.utils.TimeSeries.insert" class="level5">
 <h5 class="anchored" data-anchor-id="stisim.utils.TimeSeries.insert">insert</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.insert(t, v)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.<span class="fu">insert</span>(t, v)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Insert a value or list of at a particular time</p>
 <p>If the value already exists in the <code>TimeSeries</code>, it will be overwritten/updated. The arrays are internally sorted by time value, and this order will be maintained.</p>
 <p>:param t: Time value to insert or update. If <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a>, the value will be assigned to the assumption :param v: Value to insert. If <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a>, this function will return immediately without doing anything</p>
 </section>
 <section id="stisim.utils.TimeSeries.interpolate" class="level5">
 <h5 class="anchored" data-anchor-id="stisim.utils.TimeSeries.interpolate">interpolate</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.interpolate(t2, method<span class="op">=</span><span class="st">'linear'</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.<span class="fu">interpolate</span>(t2, <span class="va">method</span><span class="op">=</span><span class="st">'linear'</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Return interpolated values</p>
 <p>This method returns interpolated values from the time series at time points <code>t2</code> according to a given interpolation method. There are 4 possibilities for the method</p>
 <ul>
@@ -831,32 +831,32 @@ return c(t2)</code></pre>
 </section>
 <section id="stisim.utils.TimeSeries.remove" class="level5">
 <h5 class="anchored" data-anchor-id="stisim.utils.TimeSeries.remove">remove</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.remove(t)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.<span class="fu">remove</span>(t)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Remove single time point</p>
 <p>:param t: Time value to remove. Set to <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a> to remove the assumption</p>
 </section>
 <section id="stisim.utils.TimeSeries.remove_after" class="level5">
 <h5 class="anchored" data-anchor-id="stisim.utils.TimeSeries.remove_after">remove_after</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.remove_after(t_remove)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.<span class="fu">remove_after</span>(t_remove)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Remove times from start</p>
 <p>:param tval: Remove times up to but not including this time</p>
 </section>
 <section id="stisim.utils.TimeSeries.remove_before" class="level5">
 <h5 class="anchored" data-anchor-id="stisim.utils.TimeSeries.remove_before">remove_before</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.remove_before(t_remove)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.<span class="fu">remove_before</span>(t_remove)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Remove times from start</p>
 <p>:param tval: Remove times up to but not including this time</p>
 </section>
 <section id="stisim.utils.TimeSeries.remove_between" class="level5">
 <h5 class="anchored" data-anchor-id="stisim.utils.TimeSeries.remove_between">remove_between</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.remove_between(t_remove)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.<span class="fu">remove_between</span>(t_remove)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Remove a range of times</p>
 <p>Note that the endpoints are not included</p>
 <p>:param t_remove: two element iterable e.g.&nbsp;array, with [min,max] times</p>
 </section>
 <section id="stisim.utils.TimeSeries.sample" class="level5">
 <h5 class="anchored" data-anchor-id="stisim.utils.TimeSeries.sample">sample</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.sample(constant<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>utils.TimeSeries.<span class="fu">sample</span>(<span class="va">constant</span><span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Return a sampled copy of the TimeSeries</p>
 <p>This method returns a copy of the TimeSeries in which the values have been perturbed based on the uncertainty value.</p>
 <p>:param constant: If True, time series will be perturbed by a single constant offset. If False, an different perturbation will be applied to each time specific value independently. :return: A copied <code>TimeSeries</code> with perturbed values</p>
@@ -894,7 +894,7 @@ return c(t2)</code></pre>
 </table>
 <section id="stisim.utils.apply_age_range" class="level3">
 <h3 class="anchored" data-anchor-id="stisim.utils.apply_age_range">apply_age_range</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>utils.apply_age_range(age_string, arr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>utils.<span class="fu">apply_age_range</span>(age_string, arr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Return a boolean mask for values in <code>arr</code> that fall within the age range.</p>
 <p>For bracket/interval notation, respects inclusive <code>[</code> <code>]</code> vs exclusive <code>(</code> <code>)</code> bounds. For other formats, uses standard conventions:</p>
 <pre><code>- `'5-9'`, `'5 to 9'` → `[5, 9)` (inclusive lower, exclusive upper)
@@ -911,6 +911,12 @@ array([False,  True,  True,  True, False])</code></pre>
 <section id="parameters-1" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-1">Parameters</h4>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 12%">
+<col style="width: 48%">
+<col style="width: 18%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Name</th>
@@ -938,6 +944,11 @@ array([False,  True,  True,  True, False])</code></pre>
 <section id="returns" class="level4 doc-section doc-section-returns">
 <h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns">Returns</h4>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 63%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Name</th>
@@ -957,12 +968,12 @@ array([False,  True,  True,  True, False])</code></pre>
 </section>
 <section id="stisim.utils.count" class="level3">
 <h3 class="anchored" data-anchor-id="stisim.utils.count">count</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>utils.count(arr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>utils.<span class="fu">count</span>(arr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The number of agents for whom arr is True, each counted by its weight if agents’ weights differ</p>
 </section>
 <section id="stisim.utils.parse_age_range" class="level3">
 <h3 class="anchored" data-anchor-id="stisim.utils.parse_age_range">parse_age_range</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>utils.parse_age_range(age_string)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>utils.<span class="fu">parse_age_range</span>(age_string)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Parse an age range string into lower and upper bounds.</p>
 <p>Extracts the numeric bounds from a variety of age range formats. Note that bracket/interval notation (e.g.&nbsp;<code>[15,25)</code> vs <code>(15,25]</code>) is accepted but the brackets are stripped — all formats return a plain <code>(lower, upper)</code> tuple. To get a boolean mask that respects bracket semantics (inclusive vs exclusive bounds), use :func:<code>apply_age_range</code> instead.</p>
 <p>Example usage::</p>
@@ -985,6 +996,12 @@ array([False,  True,  True,  True, False])</code></pre>
 <section id="parameters-2" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-2">Parameters</h4>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 12%">
+<col style="width: 48%">
+<col style="width: 18%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Name</th>
@@ -1025,16 +1042,16 @@ array([False,  True,  True,  True, False])</code></pre>
 </section>
 <section id="stisim.utils.route_pars" class="level3">
 <h3 class="anchored" data-anchor-id="stisim.utils.route_pars">route_pars</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>utils.route_pars(</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    pars<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    sim_pars<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    sti_pars<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    nw_pars<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    dem_pars<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    connector_pars<span class="op">=</span><span class="va">None</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>utils.<span class="fu">route_pars</span>(</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">pars</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">sim_pars</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">sti_pars</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">nw_pars</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">dem_pars</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">connector_pars</span><span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">*</span>,</span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    strict<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    verbose<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    <span class="va">strict</span><span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    <span class="va">verbose</span><span class="op">=</span><span class="va">True</span>,</span>
 <span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
 <span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Sort mixed user-supplied pars into categories (sim, sti, nw, dem, connector).</p>
@@ -1042,8 +1059,8 @@ array([False,  True,  True,  True, False])</code></pre>
 <p>Design — when does broadcasting happen?</p>
 <p>STIsim’s par-name registry (<code>stisim/parameters.py</code>) is intentionally designed so that names <em>do not collide across categories</em> — except in two deliberate cases where broadcasting is the desired behavior:</p>
 <ol type="1">
-<li><p><strong>Universal pars</strong> (e.g.&nbsp;<code>dt</code>). Every module has these, and Starsim already broadcasts them: <code>sti.Sim(dt=ss.years(0.5))</code> sets <code>dt</code> on every module. This isn’t STIsim doing anything new.</p></li>
-<li><p><strong>Multi-disease shared pars</strong> (e.g.&nbsp;<code>beta_m2f</code>, <code>init_prev</code>). Several STI disease modules register the same par name on purpose. <code>sti.Sim(diseases=['hiv','syph'], beta_m2f=0.04)</code> sets <code>beta_m2f</code> on both — that’s the convenience the registry is built for. Override per-disease via <code>sti_pars=dict(hiv=dict(beta_m2f=...), syph=...)</code> or by passing instances: <code>diseases=[sti.HIV(beta_m2f=...), ...]</code>.</p></li>
+<li><p><strong>Universal pars</strong> (e.g.&nbsp;<code>dt</code>). Every module has these, and Starsim already broadcasts them: <a href="../api/sim.html#stisim.sim.Sim" title="0"><code>sti.Sim(dt=ss.years(0.5))</code></a> sets <code>dt</code> on every module. This isn’t STIsim doing anything new.</p></li>
+<li><p><strong>Multi-disease shared pars</strong> (e.g.&nbsp;<code>beta_m2f</code>, <code>init_prev</code>). Several STI disease modules register the same par name on purpose. <a href="../api/sim.html#stisim.sim.Sim" title="0"><code>sti.Sim(diseases=['hiv','syph'], beta_m2f=0.04)</code></a> sets <code>beta_m2f</code> on both — that’s the convenience the registry is built for. Override per-disease via <code>sti_pars=dict(hiv=dict(beta_m2f=...), syph=...)</code> or by passing instances: <code>diseases=[sti.HIV(beta_m2f=...), ...]</code>.</p></li>
 </ol>
 <p>Custom modules supplied by the user can introduce <em>unintended</em> name clashes with the built-in registry. In that case <code>route_pars</code> prints a one-line note (<code>verbose=True</code>) listing the categories the key landed in. This is allowed, not an error — the print is the documentation.</p>
 <section id="parameters-3" class="level4 doc-section doc-section-parameters">
@@ -1068,7 +1085,7 @@ array([False,  True,  True,  True, False])</code></pre>
 <td>sim_pars, sti_pars, nw_pars, dem_pars, connector_pars</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>Pre-categorized pars; merged into their bucket as-is.</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>strict</td>
@@ -1086,7 +1103,7 @@ array([False,  True,  True,  True, False])</code></pre>
 <td>**kwargs</td>
 <td></td>
 <td>Same routing as <code>pars</code>.</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1097,7 +1114,7 @@ array([False,  True,  True,  True, False])</code></pre>
 <colgroup>
 <col style="width: 9%">
 <col style="width: 9%">
-<col style="width: 81%">
+<col style="width: 79%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1249,6 +1266,28 @@ array([False,  True,  True,  True, False])</code></pre>
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1265,6 +1304,9 @@ array([False,  True,  True,  True, False])</code></pre>
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

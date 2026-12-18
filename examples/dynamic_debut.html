@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-1c599723a77879a8fd317e9cdd20ce79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-59818c78fd2f5a73bfbe5cee3720b40e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -699,7 +699,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <p>We’ll use a simple HIV sim spanning 1985-2025 with 10,000 agents, and compare two scenarios: a static debut distribution (default) vs a dynamic one whose mean declines linearly from 20 to 17 over the simulation period.</p>
-<div id="47779def" class="cell" data-execution_count="1">
+<div id="c2f5991f" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc</span>
@@ -708,26 +708,26 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hivsim</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>sc.options(dpi<span class="op">=</span><span class="dv">110</span>)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>sc.<span class="fu">options</span>(<span class="va">dpi</span><span class="op">=</span><span class="dv">110</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>np.random.<span class="fu">seed</span>(<span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="baseline-static-debut" class="level2">
 <h2 class="anchored" data-anchor-id="baseline-static-debut">Baseline: static debut</h2>
 <p>In the default <code>StructuredSexual</code> network, <code>debut_f</code> and <code>debut_m</code> are lognormal distributions with a fixed mean (20 for women, 21 for men). Everyone who enters the simulation — at init or via births — draws their age of first sex from the same distribution.</p>
-<p>For simple overrides, you can pass a scalar (e.g.&nbsp;<code>debut_f=18</code>) and the default standard deviation is preserved. For anything more flexible (custom std, a different distribution family, or a callable mean), pass a full <code>ss.lognormal(...)</code> instead — see the next cell.</p>
-<div id="4ac85a50" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_sim(debut_f, debut_m, label):</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> hivsim.demo(</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">'simple'</span>, run<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        n_agents<span class="op">=</span><span class="dv">10_000</span>, start<span class="op">=</span><span class="dv">1985</span>, stop<span class="op">=</span><span class="dv">2025</span>, rand_seed<span class="op">=</span><span class="dv">1</span>, verbose<span class="op">=</span><span class="dv">0</span>,</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        debut_f<span class="op">=</span>debut_f, debut_m<span class="op">=</span>debut_m,</span>
+<p>For simple overrides, you can pass a scalar (e.g.&nbsp;<code>debut_f=18</code>) and the default standard deviation is preserved. For anything more flexible (custom std, a different distribution family, or a callable mean), pass a full <a href="https://docs.starsim.org/api/distributions.html#starsim.distributions.lognormal" title="0"><code>ss.lognormal(...)</code></a> instead — see the next cell.</p>
+<div id="5f5dfa25" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">make_sim</span>(debut_f, debut_m, label):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> hivsim.<span class="fu">demo</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">'simple'</span>, <span class="va">run</span><span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">n_agents</span><span class="op">=</span><span class="dv">10_000</span>, <span class="va">start</span><span class="op">=</span><span class="dv">1985</span>, <span class="va">stop</span><span class="op">=</span><span class="dv">2025</span>, <span class="va">rand_seed</span><span class="op">=</span><span class="dv">1</span>, <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">debut_f</span><span class="op">=</span>debut_f, <span class="va">debut_m</span><span class="op">=</span>debut_m,</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    sim.label <span class="op">=</span> label</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sim</span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>sim_static <span class="op">=</span> make_sim(debut_f<span class="op">=</span><span class="dv">20</span>, debut_m<span class="op">=</span><span class="dv">21</span>, label<span class="op">=</span><span class="st">'Static'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>sim_static <span class="op">=</span> <span class="fu">make_sim</span>(<span class="va">debut_f</span><span class="op">=</span><span class="dv">20</span>, <span class="va">debut_m</span><span class="op">=</span><span class="dv">21</span>, <span class="va">label</span><span class="op">=</span><span class="st">'Static'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/starsim/internals/parameters.py:319: RuntimeWarning: 
 debut_f=20 set only the mean of its default distribution, keeping the rest: it is now ss.lognormal(mean=20, std=3). For a single value, give debut_f=ss.constant(20); for another distribution, give it, e.g. debut_f=ss.lognormal(...)
@@ -742,30 +742,30 @@ debut_m=21 set only the mean of its default distribution, keeping the rest: it i
 <h2 class="anchored" data-anchor-id="time-varying-debut">Time-varying debut</h2>
 <p>Now we define a callable that returns the mean age at debut as a function of the current simulation year. The function can take any of <code>sim</code>, <code>self</code> / <code>module</code>, <code>uids</code>, <code>size</code>, <code>pars</code>, <code>states</code> as arguments — Starsim introspects the signature and passes what’s asked for.</p>
 <p>Here we keep it simple: linear decline from 20 in 1985 down to 17 by 2025, floored at 17 for any time outside the window.</p>
-<div id="85cc4b50" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mean_afs_f(sim):</span>
+<div id="5f96a6b8" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">mean_afs_f</span>(sim):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Linear decline: 20 in 1985, 17 in 2025, clipped outside</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">float</span>(np.clip(<span class="dv">20</span> <span class="op">-</span> <span class="fl">0.075</span> <span class="op">*</span> (sim.now.years <span class="op">-</span> <span class="dv">1985</span>), <span class="dv">17</span>, <span class="dv">20</span>))</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">float</span>(np.<span class="fu">clip</span>(<span class="dv">20</span> <span class="op">-</span> <span class="fl">0.075</span> <span class="op">*</span> (sim.now.years <span class="op">-</span> <span class="dv">1985</span>), <span class="dv">17</span>, <span class="dv">20</span>))</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mean_afs_m(sim):</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">float</span>(np.clip(<span class="dv">21</span> <span class="op">-</span> <span class="fl">0.075</span> <span class="op">*</span> (sim.now.years <span class="op">-</span> <span class="dv">1985</span>), <span class="dv">18</span>, <span class="dv">21</span>))</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">mean_afs_m</span>(sim):</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">float</span>(np.<span class="fu">clip</span>(<span class="dv">21</span> <span class="op">-</span> <span class="fl">0.075</span> <span class="op">*</span> (sim.now.years <span class="op">-</span> <span class="dv">1985</span>), <span class="dv">18</span>, <span class="dv">21</span>))</span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>sim_dynamic <span class="op">=</span> make_sim(</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    debut_f<span class="op">=</span>ss.lognormal(mean<span class="op">=</span>mean_afs_f, std<span class="op">=</span><span class="dv">3</span>),</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    debut_m<span class="op">=</span>ss.lognormal(mean<span class="op">=</span>mean_afs_m, std<span class="op">=</span><span class="dv">3</span>),</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="st">'Dynamic'</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>sim_dynamic <span class="op">=</span> <span class="fu">make_sim</span>(</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="va">debut_f</span><span class="op">=</span>ss.<span class="fu">lognormal</span>(<span class="va">mean</span><span class="op">=</span>mean_afs_f, <span class="va">std</span><span class="op">=</span><span class="dv">3</span>),</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="va">debut_m</span><span class="op">=</span>ss.<span class="fu">lognormal</span>(<span class="va">mean</span><span class="op">=</span>mean_afs_m, <span class="va">std</span><span class="op">=</span><span class="dv">3</span>),</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="va">label</span><span class="op">=</span><span class="st">'Dynamic'</span>,</span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="run-and-compare" class="level2">
 <h2 class="anchored" data-anchor-id="run-and-compare">Run and compare</h2>
 <p>We run both sims in parallel, then compute mean debut age by birth-year cohort. In the static sim, cohorts should look identical. In the dynamic sim, later cohorts should show progressively lower mean AFS.</p>
-<div id="5ab0d5af" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.parallel(sim_static, sim_dynamic)</span>
+<div id="5926ebbb" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.<span class="fu">parallel</span>(sim_static, sim_dynamic)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> afs_by_cohort(sim, cohort_bin<span class="op">=</span><span class="dv">5</span>):</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">afs_by_cohort</span>(sim, <span class="va">cohort_bin</span><span class="op">=</span><span class="dv">5</span>):</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    ppl <span class="op">=</span> sim.people</span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    net <span class="op">=</span> sim.networks.mfnetwork</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># .values gives numpy arrays for active agents only</span></span>
@@ -780,7 +780,7 @@ debut_m=21 set only the mean of its default distribution, keeping the rest: it i
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    debut  <span class="op">=</span> debut[has_debut]</span>
 <span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    female <span class="op">=</span> female[has_debut]</span>
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    bin_edges   <span class="op">=</span> np.arange(<span class="dv">1960</span>, <span class="dv">2011</span>, cohort_bin)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    bin_edges   <span class="op">=</span> np.<span class="fu">arange</span>(<span class="dv">1960</span>, <span class="dv">2011</span>, cohort_bin)</span>
 <span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    bin_centers <span class="op">=</span> bin_edges[:<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> cohort_bin <span class="op">/</span> <span class="dv">2</span></span>
 <span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    out <span class="op">=</span> {}</span>
@@ -788,34 +788,34 @@ debut_m=21 set only the mean of its default distribution, keeping the rest: it i
 <span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>        means <span class="op">=</span> []</span>
 <span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> lo, hi <span class="kw">in</span> <span class="bu">zip</span>(bin_edges[:<span class="op">-</span><span class="dv">1</span>], bin_edges[<span class="dv">1</span>:]):</span>
 <span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>            in_bin <span class="op">=</span> mask <span class="op">&amp;</span> (born <span class="op">&gt;=</span> lo) <span class="op">&amp;</span> (born <span class="op">&lt;</span> hi)</span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>            means.append(np.nan <span class="cf">if</span> <span class="kw">not</span> in_bin.<span class="bu">any</span>() <span class="cf">else</span> debut[in_bin].mean())</span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>        out[sex_name] <span class="op">=</span> np.array(means)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>            means.<span class="fu">append</span>(np.nan <span class="cf">if</span> <span class="kw">not</span> in_bin.<span class="bu">any</span>() <span class="cf">else</span> debut[in_bin].<span class="fu">mean</span>())</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>        out[sex_name] <span class="op">=</span> np.<span class="fu">array</span>(means)</span>
 <span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> bin_centers, out</span>
 <span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>cohorts_static,  means_static  <span class="op">=</span> afs_by_cohort(msim.sims[<span class="dv">0</span>])</span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>cohorts_dynamic, means_dynamic <span class="op">=</span> afs_by_cohort(msim.sims[<span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>cohorts_static,  means_static  <span class="op">=</span> <span class="fu">afs_by_cohort</span>(msim.sims[<span class="dv">0</span>])</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>cohorts_dynamic, means_dynamic <span class="op">=</span> <span class="fu">afs_by_cohort</span>(msim.sims[<span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="visualize" class="level2">
 <h2 class="anchored" data-anchor-id="visualize">Visualize</h2>
 <p>Plot mean AFS by birth-year cohort for both scenarios and both sexes.</p>
-<div id="7182972e" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> sc.options.with_style(<span class="st">'fancy'</span>):</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
+<div id="e0b32f62" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> sc.options.<span class="fu">with_style</span>(<span class="st">'fancy'</span>):</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    fig, axes <span class="op">=</span> plt.<span class="fu">subplots</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="va">figsize</span><span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>), <span class="va">sharey</span><span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    colors <span class="op">=</span> {<span class="st">'Static'</span>: <span class="st">'#888'</span>, <span class="st">'Dynamic'</span>: <span class="st">'#d62728'</span>}</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ax, sex <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="st">'Female'</span>, <span class="st">'Male'</span>]):</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        ax.plot(cohorts_static,  means_static[sex],  <span class="st">'o-'</span>, color<span class="op">=</span>colors[<span class="st">'Static'</span>],  label<span class="op">=</span><span class="st">'Static'</span>)</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        ax.plot(cohorts_dynamic, means_dynamic[sex], <span class="st">'o-'</span>, color<span class="op">=</span>colors[<span class="st">'Dynamic'</span>], label<span class="op">=</span><span class="st">'Dynamic'</span>)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        ax.set_title(<span class="ss">f'</span><span class="sc">{</span>sex<span class="sc">}</span><span class="ss"> — mean AFS by birth cohort'</span>)</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        ax.set_xlabel(<span class="st">'Birth year'</span>)</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>        ax.set_ylabel(<span class="st">'Mean age at first sex'</span>)</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        ax.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>        ax.legend()</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        ax.<span class="fu">plot</span>(cohorts_static,  means_static[sex],  <span class="st">'o-'</span>, <span class="va">color</span><span class="op">=</span>colors[<span class="st">'Static'</span>],  <span class="va">label</span><span class="op">=</span><span class="st">'Static'</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        ax.<span class="fu">plot</span>(cohorts_dynamic, means_dynamic[sex], <span class="st">'o-'</span>, <span class="va">color</span><span class="op">=</span>colors[<span class="st">'Dynamic'</span>], <span class="va">label</span><span class="op">=</span><span class="st">'Dynamic'</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        ax.<span class="fu">set_title</span>(<span class="ss">f'</span><span class="sc">{</span>sex<span class="sc">}</span><span class="ss"> — mean AFS by birth cohort'</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        ax.<span class="fu">set_xlabel</span>(<span class="st">'Birth year'</span>)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>        ax.<span class="fu">set_ylabel</span>(<span class="st">'Mean age at first sex'</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        ax.<span class="fu">grid</span>(<span class="va">alpha</span><span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>        ax.<span class="fu">legend</span>()</span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    fig.tight_layout()</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    fig.<span class="fu">tight_layout</span>()</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    plt.<span class="fu">show</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -960,6 +960,28 @@ debut_m=21 set only the mean of its default distribution, keeping the rest: it i
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -976,6 +998,9 @@ debut_m=21 set only the mean of its default distribution, keeping the rest: it i
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

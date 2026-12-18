@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-1c599723a77879a8fd317e9cdd20ce79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-59818c78fd2f5a73bfbe5cee3720b40e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -690,14 +690,14 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <li><strong>Calibration parameters</strong>: what to vary and over what range, given as <code>ss.par(value, bounds=[low, high])</code> in place of the parameter’s value.</li>
 <li><strong>Data</strong>: a dataframe with a <a href="https://docs.python.org/3/library/time.html#module-time" title="1"><code>time</code></a> or <code>year</code> column and a column named after each result to fit, attached to the sim with <code>data=</code>.</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span><span class="st">'hiv'</span>,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    hiv<span class="op">=</span><span class="bu">dict</span>(beta_m2f<span class="op">=</span>ss.par(<span class="fl">0.05</span>, bounds<span class="op">=</span>[<span class="fl">0.02</span>, <span class="fl">0.10</span>])),</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>data_df,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.<span class="fu">Sim</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">diseases</span><span class="op">=</span><span class="st">'hiv'</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">hiv</span><span class="op">=</span><span class="bu">dict</span>(<span class="va">beta_m2f</span><span class="op">=</span>ss.<span class="fu">par</span>(<span class="fl">0.05</span>, <span class="va">bounds</span><span class="op">=</span>[<span class="fl">0.02</span>, <span class="fl">0.10</span>])),</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">data</span><span class="op">=</span>data_df,</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sim.fit(</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    weights<span class="op">=</span>{<span class="st">'hiv.prevalence'</span>: <span class="fl">1.0</span>, <span class="st">'hiv.on_art'</span>: <span class="fl">0.5</span>},</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    method<span class="op">=</span>ss.fitting.method(<span class="st">'optuna'</span>, n_trials<span class="op">=</span><span class="dv">200</span>, workers<span class="op">=</span><span class="dv">4</span>),</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sim.<span class="fu">fit</span>(</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">weights</span><span class="op">=</span>{<span class="st">'hiv.prevalence'</span>: <span class="fl">1.0</span>, <span class="st">'hiv.on_art'</span>: <span class="fl">0.5</span>},</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="va">method</span><span class="op">=</span>ss.fitting.<span class="fu">method</span>(<span class="st">'optuna'</span>, <span class="va">n_trials</span><span class="op">=</span><span class="dv">200</span>, <span class="va">workers</span><span class="op">=</span><span class="dv">4</span>),</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="calibration-parameters" class="level2">
@@ -726,28 +726,28 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 </tr>
 <tr class="odd">
 <td><code>gof=fn</code></td>
-<td>A function of the sim that returns the loss, e.g.&nbsp;one that returns <a href="https://numpy.org/doc/stable/reference/constants.html#np.inf" title="1"><code>np.inf</code></a> for implausible runs and <code>ss.fitting.mismatch(sim)</code> otherwise</td>
+<td>A function of the sim that returns the loss, e.g.&nbsp;one that returns <a href="https://numpy.org/doc/stable/reference/constants.html#np.inf" title="1"><code>np.inf</code></a> for implausible runs and <a href="https://docs.starsim.org/api/internals.fitting.html#starsim.internals.fitting.mismatch" title="0"><code>ss.fitting.mismatch(sim)</code></a> otherwise</td>
 </tr>
 <tr class="even">
 <td><code>likelihood=dict(...)</code></td>
-<td>A likelihood for each data series (e.g.&nbsp;<code>ss.binom(n=...)</code>), for a fit that maximizes the likelihood</td>
+<td>A likelihood for each data series (e.g.&nbsp;<a href="https://docs.starsim.org/api/distributions.html#starsim.distributions.binom" title="0"><code>ss.binom(n=...)</code></a>), for a fit that maximizes the likelihood</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="running-the-calibration" class="level2">
 <h2 class="anchored" data-anchor-id="running-the-calibration">Running the calibration</h2>
-<p><code>sim.fit()</code> runs Optuna trials for an agent-based sim (in parallel with <code>ss.fitting.method('optuna', workers=...)</code>), and returns a fit with the best values as <code>fit.pars</code> and the calibrated sim, already run, as <code>fit.sim</code>. After calibration:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>fit.summarize()               <span class="co"># Goodness of fit before and after, and the estimates</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>fit.plot()                    <span class="co"># Each result with data, before and after</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>sim2 <span class="op">=</span> sim.new(pars<span class="op">=</span>fit.pars) <span class="co"># A new sim with the best-fit values</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> fit.to_df()          <span class="co"># Every trial: the values and the score (objective)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>With <code>ss.fitting.method('optuna', storage='fit.log')</code>, the trials are kept in a file, and calling the fit again resumes it.</p>
+<p><code>sim.fit()</code> runs Optuna trials for an agent-based sim (in parallel with <a href="https://docs.starsim.org/api/internals.fitting.html#starsim.internals.fitting.method" title="0"><code>ss.fitting.method('optuna', workers=...)</code></a>), and returns a fit with the best values as <code>fit.pars</code> and the calibrated sim, already run, as <code>fit.sim</code>. After calibration:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>fit.<span class="fu">summarize</span>()               <span class="co"># Goodness of fit before and after, and the estimates</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>fit.<span class="fu">plot</span>()                    <span class="co"># Each result with data, before and after</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>sim2 <span class="op">=</span> sim.<span class="fu">new</span>(<span class="va">pars</span><span class="op">=</span>fit.pars) <span class="co"># A new sim with the best-fit values</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> fit.<span class="fu">to_df</span>()          <span class="co"># Every trial: the values and the score (objective)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>With <a href="https://docs.starsim.org/api/internals.fitting.html#starsim.internals.fitting.method" title="0"><code>ss.fitting.method('optuna', storage='fit.log')</code></a>, the trials are kept in a file, and calling the fit again resumes it.</p>
 </section>
 <section id="running-the-best-parameter-sets" class="level2">
 <h2 class="anchored" data-anchor-id="running-the-best-parameter-sets">Running the best parameter sets</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>par_sets <span class="op">=</span> fit.to_df().nsmallest(<span class="dv">50</span>, <span class="st">'objective'</span>).drop(columns<span class="op">=</span><span class="st">'objective'</span>).to_dict(<span class="st">'records'</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.parallel(fit.sim, pars<span class="op">=</span>par_sets, n_runs<span class="op">=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>par_sets <span class="op">=</span> fit.<span class="fu">to_df</span>().<span class="fu">nsmallest</span>(<span class="dv">50</span>, <span class="st">'objective'</span>).<span class="fu">drop</span>(<span class="va">columns</span><span class="op">=</span><span class="st">'objective'</span>).<span class="fu">to_dict</span>(<span class="st">'records'</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.<span class="fu">parallel</span>(fit.sim, <span class="va">pars</span><span class="op">=</span>par_sets, <span class="va">n_runs</span><span class="op">=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Each parameter set is a scenario of its own in the results (<code>msim.results</code>), run <code>n_runs</code> times with different seeds.</p>
 </section>
 <section id="api-reference" class="level2">
@@ -885,6 +885,28 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -901,6 +923,9 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

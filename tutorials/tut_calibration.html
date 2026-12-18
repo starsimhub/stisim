@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-1c599723a77879a8fd317e9cdd20ce79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-59818c78fd2f5a73bfbe5cee3720b40e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -719,7 +719,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="setup-generate-synthetic-data" class="level2">
 <h2 class="anchored" data-anchor-id="setup-generate-synthetic-data">Setup: generate synthetic data</h2>
 <p>To demonstrate calibration without external data files, we’ll generate synthetic targets from a simulation with known “true” parameters, with <code>sim.to_synthetic_data()</code>. In practice, you’d load survey data (e.g., DHS, PHIA) instead.</p>
-<div id="c40e4986" class="cell" data-execution_count="1">
+<div id="0b32038b" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc</span>
@@ -731,16 +731,16 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>true_condom <span class="op">=</span> <span class="fl">0.6</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Create and run a sim with the true parameters</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>true_sim <span class="op">=</span> sti.Sim(</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span>sti.Gonorrhea(beta_m2f<span class="op">=</span>true_beta, eff_condom<span class="op">=</span>true_condom),</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    n_agents<span class="op">=</span><span class="dv">2000</span>, start<span class="op">=</span><span class="dv">2010</span>, stop<span class="op">=</span><span class="dv">2030</span>, verbose<span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>true_sim <span class="op">=</span> sti.<span class="fu">Sim</span>(</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="va">diseases</span><span class="op">=</span>sti.<span class="fu">Gonorrhea</span>(<span class="va">beta_m2f</span><span class="op">=</span>true_beta, <span class="va">eff_condom</span><span class="op">=</span>true_condom),</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="va">n_agents</span><span class="op">=</span><span class="dv">2000</span>, <span class="va">start</span><span class="op">=</span><span class="dv">2010</span>, <span class="va">stop</span><span class="op">=</span><span class="dv">2030</span>, <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>,</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>true_sim.run()</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>true_sim.<span class="fu">run</span>()</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract yearly prevalence and new infections as our "data"</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> true_sim.to_synthetic_data([<span class="st">'ng.prevalence'</span>, <span class="st">'ng.new_infections'</span>], resample<span class="op">=</span><span class="st">'year'</span>, noise<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> true_sim.<span class="fu">to_synthetic_data</span>([<span class="st">'ng.prevalence'</span>, <span class="st">'ng.new_infections'</span>], <span class="va">resample</span><span class="op">=</span><span class="st">'year'</span>, <span class="va">noise</span><span class="op">=</span><span class="va">None</span>)</span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Generated </span><span class="sc">{</span><span class="bu">len</span>(data)<span class="sc">}</span><span class="ss"> data points'</span>)</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>data.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>data.<span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Generated 20 data points</code></pre>
 </div>
@@ -798,30 +798,30 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="defining-calibration-parameters" class="level2">
 <h2 class="anchored" data-anchor-id="defining-calibration-parameters">Defining calibration parameters</h2>
 <p>A parameter to fit is given as <code>ss.par()</code> with its starting value and bounds, in place of its value. It can be given to the module itself, or to <a href="../api/sim.html#stisim.sim.Sim" title="0"><code>sti.Sim</code></a> by name, as any other parameter:</p>
-<div id="c21e2e5d" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ng <span class="op">=</span> sti.Gonorrhea(</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    beta_m2f<span class="op">=</span>ss.par(<span class="fl">0.08</span>, bounds<span class="op">=</span>[<span class="fl">0.04</span>, <span class="fl">0.2</span>]),</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    eff_condom<span class="op">=</span>ss.par(<span class="fl">0.5</span>, bounds<span class="op">=</span>[<span class="fl">0.3</span>, <span class="fl">0.9</span>]),</span>
+<div id="bc3c5491" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ng <span class="op">=</span> sti.<span class="fu">Gonorrhea</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">beta_m2f</span><span class="op">=</span>ss.<span class="fu">par</span>(<span class="fl">0.08</span>, <span class="va">bounds</span><span class="op">=</span>[<span class="fl">0.04</span>, <span class="fl">0.2</span>]),</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">eff_condom</span><span class="op">=</span>ss.<span class="fu">par</span>(<span class="fl">0.5</span>, <span class="va">bounds</span><span class="op">=</span>[<span class="fl">0.3</span>, <span class="fl">0.9</span>]),</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The same works for every module, so calibrating several modules at once is a matter of giving each parameter its bounds:</p>
-<div id="e04c3141" class="cell" data-execution_count="3">
+<div id="1be93a18" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Multi-module example (not run here -- just to show the pattern)</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>multi_sim <span class="op">=</span> sti.Sim(</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span>[<span class="st">'hiv'</span>, <span class="st">'syph'</span>],</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    hiv<span class="op">=</span><span class="bu">dict</span>(beta_m2f<span class="op">=</span>ss.par(<span class="fl">0.006</span>, bounds<span class="op">=</span>[<span class="fl">0.002</span>, <span class="fl">0.014</span>]), eff_condom<span class="op">=</span>ss.par(<span class="fl">0.75</span>, bounds<span class="op">=</span>[<span class="fl">0.5</span>, <span class="fl">0.9</span>])),</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    syph<span class="op">=</span><span class="bu">dict</span>(beta_m2f<span class="op">=</span>ss.par(<span class="fl">0.2</span>, bounds<span class="op">=</span>[<span class="fl">0.15</span>, <span class="fl">0.35</span>])),</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    prop_f0<span class="op">=</span>ss.par(<span class="fl">0.7</span>, bounds<span class="op">=</span>[<span class="fl">0.55</span>, <span class="fl">0.9</span>]), <span class="co"># A network parameter</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    m1_conc<span class="op">=</span>ss.par(<span class="fl">0.15</span>, bounds<span class="op">=</span>[<span class="fl">0.05</span>, <span class="fl">0.3</span>]),</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>multi_sim <span class="op">=</span> sti.<span class="fu">Sim</span>(</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">diseases</span><span class="op">=</span>[<span class="st">'hiv'</span>, <span class="st">'syph'</span>],</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">hiv</span><span class="op">=</span><span class="bu">dict</span>(<span class="va">beta_m2f</span><span class="op">=</span>ss.<span class="fu">par</span>(<span class="fl">0.006</span>, <span class="va">bounds</span><span class="op">=</span>[<span class="fl">0.002</span>, <span class="fl">0.014</span>]), <span class="va">eff_condom</span><span class="op">=</span>ss.<span class="fu">par</span>(<span class="fl">0.75</span>, <span class="va">bounds</span><span class="op">=</span>[<span class="fl">0.5</span>, <span class="fl">0.9</span>])),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">syph</span><span class="op">=</span><span class="bu">dict</span>(<span class="va">beta_m2f</span><span class="op">=</span>ss.<span class="fu">par</span>(<span class="fl">0.2</span>, <span class="va">bounds</span><span class="op">=</span>[<span class="fl">0.15</span>, <span class="fl">0.35</span>])),</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">prop_f0</span><span class="op">=</span>ss.<span class="fu">par</span>(<span class="fl">0.7</span>, <span class="va">bounds</span><span class="op">=</span>[<span class="fl">0.55</span>, <span class="fl">0.9</span>]), <span class="co"># A network parameter</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">m1_conc</span><span class="op">=</span>ss.<span class="fu">par</span>(<span class="fl">0.15</span>, <span class="va">bounds</span><span class="op">=</span>[<span class="fl">0.05</span>, <span class="fl">0.3</span>]),</span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="running-a-calibration" class="level2">
 <h2 class="anchored" data-anchor-id="running-a-calibration">Running a calibration</h2>
 <p>Attach the data to the sim, and fit:</p>
-<div id="98eac1a6" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(diseases<span class="op">=</span>ng, n_agents<span class="op">=</span><span class="dv">2000</span>, start<span class="op">=</span><span class="dv">2010</span>, stop<span class="op">=</span><span class="dv">2030</span>, data<span class="op">=</span>data, verbose<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sim.fit(method<span class="op">=</span>ss.fitting.method(<span class="st">'optuna'</span>, n_trials<span class="op">=</span><span class="dv">20</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="72350037" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.<span class="fu">Sim</span>(<span class="va">diseases</span><span class="op">=</span>ng, <span class="va">n_agents</span><span class="op">=</span><span class="dv">2000</span>, <span class="va">start</span><span class="op">=</span><span class="dv">2010</span>, <span class="va">stop</span><span class="op">=</span><span class="dv">2030</span>, <span class="va">data</span><span class="op">=</span>data, <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sim.<span class="fu">fit</span>(<span class="va">method</span><span class="op">=</span>ss.fitting.<span class="fu">method</span>(<span class="st">'optuna'</span>, <span class="va">n_trials</span><span class="op">=</span><span class="dv">20</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Scoring each point by one run, with fresh seeds at each point (override with sim.fit(method="optuna", particles=..., n_runs=..., reseed=...))
 Not converged: the best of the 20 trials was trial 8, one of the first 10, which are random, so the search did not improve on them; try more trials (n_trials=)
@@ -829,9 +829,9 @@ The loss of one run is 0.5206 at the best values and 0.2895 at the initial value
 </div>
 </div>
 <p>The fit found parameters that minimize the mismatch between model output and data. Let’s see how they compare to the true values:</p>
-<div id="f4c162f9" class="cell" data-execution_count="5">
+<div id="9f2c930d" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>true_pars <span class="op">=</span> {<span class="st">'beta_m2f'</span>: true_beta, <span class="st">'eff_condom'</span>: true_condom}</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> par, true_val <span class="kw">in</span> true_pars.items():</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> par, true_val <span class="kw">in</span> true_pars.<span class="fu">items</span>():</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>par<span class="sc">}</span><span class="ss">: true=</span><span class="sc">{</span>true_val<span class="sc">:.3f}</span><span class="ss">, calibrated=</span><span class="sc">{</span>fit<span class="sc">.</span>pars[par]<span class="sc">:.3f}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>beta_m2f: true=0.120, calibrated=0.044
@@ -842,8 +842,8 @@ eff_condom: true=0.600, calibrated=0.702</code></pre>
 <section id="visualizing-the-calibration" class="level2">
 <h2 class="anchored" data-anchor-id="visualizing-the-calibration">Visualizing the calibration</h2>
 <p><code>fit.summarize()</code> gives the goodness of fit before and after, and the estimates; <code>fit.plot()</code> plots each result that has data, with the initial and the best-fit values.</p>
-<div id="e13fd642" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fit.summarize()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="8914b2f9" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fit.<span class="fu">summarize</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Fitted 2 parameter(s) by optuna, with 20 evaluations
 Loss of one run: 0.2895 before, 0.5206 after
@@ -895,8 +895,8 @@ spread_lower and spread_upper: the range of the best 10% of the trials, an indic
 </div>
 </div>
 </div>
-<div id="2c661e85" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fit.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="1ee79a3b" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fit.<span class="fu">plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -906,8 +906,8 @@ spread_lower and spread_upper: the range of the best 10% of the trials, an indic
 </div>
 </div>
 <p><code>fit.sim</code> is the calibrated sim, already run, so it can be plotted or analyzed as any other:</p>
-<div id="01fed4d5" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fit.sim.plot(<span class="st">'ng'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="99e528a0" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fit.sim.<span class="fu">plot</span>(<span class="st">'ng'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/IPython/core/pylabtools.py:158: UserWarning: Tight layout not applied. tight_layout cannot make Axes height small enough to accommodate all Axes decorations.
   fig.canvas.print_figure(bytes_io, **kw)</code></pre>
@@ -920,14 +920,14 @@ spread_lower and spread_upper: the range of the best 10% of the trials, an indic
 </div>
 </div>
 </div>
-<p>With only 20 trials and 2000 agents, recovery won’t be perfect. In practice, you’d use 1000-2000 trials with 5000-10000 agents (and <code>ss.fitting.method('optuna', workers=...)</code> to run the trials in parallel).</p>
+<p>With only 20 trials and 2000 agents, recovery won’t be perfect. In practice, you’d use 1000-2000 trials with 5000-10000 agents (and <a href="https://docs.starsim.org/api/internals.fitting.html#starsim.internals.fitting.method" title="0"><code>ss.fitting.method('optuna', workers=...)</code></a> to run the trials in parallel).</p>
 </section>
 <section id="extracting-calibrated-parameters" class="level2">
 <h2 class="anchored" data-anchor-id="extracting-calibrated-parameters">Extracting calibrated parameters</h2>
 <p>The best-fit values are <code>fit.pars</code>, ready to feed back into a sim (<code>sim.new(pars=fit.pars)</code>). Every trial is in <code>fit.to_df()</code>, with its score (<code>objective</code>), so the top parameter sets are:</p>
-<div id="669f9b47" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> fit.to_df()</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>top <span class="op">=</span> trials.nsmallest(<span class="dv">3</span>, <span class="st">'objective'</span>)</span>
+<div id="3c3ced9f" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> fit.<span class="fu">to_df</span>()</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>top <span class="op">=</span> trials.<span class="fu">nsmallest</span>(<span class="dv">3</span>, <span class="st">'objective'</span>)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>top</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="9">
 <div>
@@ -971,9 +971,9 @@ spread_lower and spread_upper: the range of the best 10% of the trials, an indic
 <section id="running-calibrated-sims" class="level2">
 <h2 class="anchored" data-anchor-id="running-calibrated-sims">Running calibrated sims</h2>
 <p>The most common post-calibration task is running the top N parameter sets to generate results with uncertainty. <a href="https://docs.starsim.org/api/run.html#starsim.run.parallel" title="0"><code>ss.parallel()</code></a> runs a sim with each set of values given as <code>pars=</code> (each set is a scenario of its own, labeled by its values):</p>
-<div id="16120614" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>par_sets <span class="op">=</span> top.drop(columns<span class="op">=</span><span class="st">'objective'</span>).to_dict(<span class="st">'records'</span>)</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.parallel(fit.sim, pars<span class="op">=</span>par_sets, verbose<span class="op">=</span><span class="dv">0</span>)</span>
+<div id="ce3208df" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>par_sets <span class="op">=</span> top.<span class="fu">drop</span>(<span class="va">columns</span><span class="op">=</span><span class="st">'objective'</span>).<span class="fu">to_dict</span>(<span class="st">'records'</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.<span class="fu">parallel</span>(fit.sim, <span class="va">pars</span><span class="op">=</span>par_sets, <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Ran </span><span class="sc">{</span><span class="bu">len</span>(msim.sims)<span class="sc">}</span><span class="ss"> simulations'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Ran 3 simulations</code></pre>
@@ -982,10 +982,10 @@ spread_lower and spread_upper: the range of the best 10% of the trials, an indic
 <section id="multiple-seeds-per-parameter-set" class="level3">
 <h3 class="anchored" data-anchor-id="multiple-seeds-per-parameter-set">Multiple seeds per parameter set</h3>
 <p>For stochastic robustness, run each parameter set with several random seeds, with <code>n_runs=</code>:</p>
-<div id="b298b490" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.parallel(fit.sim, pars<span class="op">=</span>par_sets, n_runs<span class="op">=</span><span class="dv">2</span>, verbose<span class="op">=</span><span class="dv">0</span>)</span>
+<div id="ec2385d4" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.<span class="fu">parallel</span>(fit.sim, <span class="va">pars</span><span class="op">=</span>par_sets, <span class="va">n_runs</span><span class="op">=</span><span class="dv">2</span>, <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Ran </span><span class="sc">{</span><span class="bu">len</span>(msim.sims)<span class="sc">}</span><span class="ss"> simulations'</span>)</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>msim.plot(<span class="st">'ng_prevalence'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>msim.<span class="fu">plot</span>(<span class="st">'ng_prevalence'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Ran 6 simulations</code></pre>
 </div>
@@ -1001,21 +1001,21 @@ spread_lower and spread_upper: the range of the best 10% of the trials, an indic
 <section id="filtering-implausible-runs" class="level3">
 <h3 class="anchored" data-anchor-id="filtering-implausible-runs">Filtering implausible runs</h3>
 <p>Some parameter combinations may produce epidemiologically implausible results (e.g., disease die-out). Filter the runs afterwards:</p>
-<div id="11a26904" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> check_ng_alive(sim):</span>
+<div id="66bf2282" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">check_ng_alive</span>(sim):</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Reject sims where gonorrhea died out."""</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">float</span>(sim.results.ng.new_infections[<span class="op">-</span><span class="dv">12</span>:].<span class="bu">sum</span>()) <span class="op">&gt;</span> <span class="dv">0</span></span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>kept <span class="op">=</span> [s <span class="cf">for</span> s <span class="kw">in</span> msim.sims <span class="cf">if</span> check_ng_alive(s)]</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>kept <span class="op">=</span> [s <span class="cf">for</span> s <span class="kw">in</span> msim.sims <span class="cf">if</span> <span class="fu">check_ng_alive</span>(s)]</span>
 <span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Kept </span><span class="sc">{</span><span class="bu">len</span>(kept)<span class="sc">}</span><span class="ss"> of </span><span class="sc">{</span><span class="bu">len</span>(msim.sims)<span class="sc">}</span><span class="ss"> sims after filtering'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Kept 2 of 6 sims after filtering</code></pre>
 </div>
 </div>
 <p>Or reject them during the calibration itself, with a goodness of fit of your own that scores them as infinitely bad and the rest as the default does:</p>
-<div id="4cb422d6" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gof(sim):</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ss.fitting.mismatch(sim) <span class="cf">if</span> check_ng_alive(sim) <span class="cf">else</span> np.inf</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="c6b1ea1c" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">gof</span>(sim):</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ss.fitting.<span class="fu">mismatch</span>(sim) <span class="cf">if</span> <span class="fu">check_ng_alive</span>(sim) <span class="cf">else</span> np.inf</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>and <code>sim.fit(gof=gof)</code>.</p>
 </section>
@@ -1023,26 +1023,26 @@ spread_lower and spread_upper: the range of the best 10% of the trials, an indic
 <section id="saving-and-resuming" class="level2">
 <h2 class="anchored" data-anchor-id="saving-and-resuming">Saving and resuming</h2>
 <p>Give <code>storage=</code> to the method to keep the trials in a file: calling the fit again with the same storage resumes it, e.g.&nbsp;after a crash, running only the trials still to do. The fit itself can be saved as any object:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sim.fit(method<span class="op">=</span>ss.fitting.method(<span class="st">'optuna'</span>, n_trials<span class="op">=</span><span class="dv">2000</span>, workers<span class="op">=</span><span class="dv">8</span>, storage<span class="op">=</span><span class="st">'results/fit.log'</span>))</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>sc.save(<span class="st">'results/fit.obj'</span>, fit)</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>fit.to_df().to_csv(<span class="st">'results/trials.csv'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sim.<span class="fu">fit</span>(<span class="va">method</span><span class="op">=</span>ss.fitting.<span class="fu">method</span>(<span class="st">'optuna'</span>, <span class="va">n_trials</span><span class="op">=</span><span class="dv">2000</span>, <span class="va">workers</span><span class="op">=</span><span class="dv">8</span>, <span class="va">storage</span><span class="op">=</span><span class="st">'results/fit.log'</span>))</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>sc.<span class="fu">save</span>(<span class="st">'results/fit.obj'</span>, fit)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>fit.<span class="fu">to_df</span>().<span class="fu">to_csv</span>(<span class="st">'results/trials.csv'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="fitting-to-any-target-if-you-can-measure-it-you-can-fit-to-it" class="level2">
 <h2 class="anchored" data-anchor-id="fitting-to-any-target-if-you-can-measure-it-you-can-fit-to-it">Fitting to any target: if you can measure it, you can fit to it</h2>
 <p>Any result of the sim can be a calibration target: you just need to include a column with the same name in your data.</p>
 <p>Built-in disease results (prevalence, incidence, etc.) are always available. But what if you need something custom – say, HIV-syphilis coinfection prevalence among adolescent girls? Any module (analyzers, interventions, connectors, etc.) can define custom results using <code>define_results</code> – see <a href="../tutorials/tut_results.html#custom-results">Custom results</a> for the full explanation. Add the result to your sim, add a matching column to your data, and the fit uses it.</p>
 <p>Here’s an example using an analyzer:</p>
-<div id="cb847119" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> CoinfectionPrev(ss.Analyzer):</span>
+<div id="c70fe025" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> <span class="fu">CoinfectionPrev</span>(ss.Analyzer):</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Measure HIV-syphilis coinfection prevalence among 15-24 year old females."""</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> init_pre(<span class="va">self</span>, sim):</span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().init_pre(sim)</span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.define_results(</span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>            ss.Result(<span class="st">'coinf_prev_f_15_24'</span>, dtype<span class="op">=</span><span class="bu">float</span>, scale<span class="op">=</span><span class="va">False</span>, label<span class="op">=</span><span class="st">'Coinfection prev (F 15-24)'</span>),</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">init_pre</span>(<span class="va">self</span>, sim):</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">init_pre</span>(sim)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.<span class="fu">define_results</span>(</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>            ss.<span class="fu">Result</span>(<span class="st">'coinf_prev_f_15_24'</span>, <span class="va">dtype</span><span class="op">=</span><span class="bu">float</span>, <span class="va">scale</span><span class="op">=</span><span class="va">False</span>, <span class="va">label</span><span class="op">=</span><span class="st">'Coinfection prev (F 15-24)'</span>),</span>
 <span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>        )</span>
 <span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> step(<span class="va">self</span>):</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">step</span>(<span class="va">self</span>):</span>
 <span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>        ppl <span class="op">=</span> <span class="va">self</span>.sim.people                                                    <span class="co"># Get the people object</span></span>
 <span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>        target <span class="op">=</span> ppl.female <span class="op">&amp;</span> (ppl.age <span class="op">&gt;=</span> <span class="dv">15</span>) <span class="op">&amp;</span> (ppl.age <span class="op">&lt;</span> <span class="dv">25</span>)                  <span class="co"># Boolean mask: alive females aged 15-24</span></span>
 <span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>        n_target <span class="op">=</span> target.<span class="bu">sum</span>()                                                <span class="co"># Count how many match</span></span>
@@ -1054,11 +1054,11 @@ spread_lower and spread_upper: the range of the best 10% of the trials, an indic
 </div>
 <p>Now include this analyzer when creating your sim, and add the corresponding column to your data file:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Add the analyzer to your sim</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span>[sti.HIV(), sti.Syphilis()],</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    n_agents<span class="op">=</span><span class="dv">500</span>, start<span class="op">=</span><span class="dv">2010</span>, stop<span class="op">=</span><span class="dv">2030</span>, verbose<span class="op">=</span><span class="dv">0</span>,</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    analyzers<span class="op">=</span>[CoinfectionPrev()],</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span><span class="st">'data/calibration_targets.csv'</span>,</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.<span class="fu">Sim</span>(</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">diseases</span><span class="op">=</span>[sti.<span class="fu">HIV</span>(), sti.<span class="fu">Syphilis</span>()],</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">n_agents</span><span class="op">=</span><span class="dv">500</span>, <span class="va">start</span><span class="op">=</span><span class="dv">2010</span>, <span class="va">stop</span><span class="op">=</span><span class="dv">2030</span>, <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">analyzers</span><span class="op">=</span>[<span class="fu">CoinfectionPrev</span>()],</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">data</span><span class="op">=</span><span class="st">'data/calibration_targets.csv'</span>,</span>
 <span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Your data CSV just needs a matching column:</span></span>
@@ -1104,7 +1104,7 @@ spread_lower and spread_upper: the range of the best 10% of the trials, an indic
 </table>
 <p>Missing years are fine: the fit only compares at the times where data exists. With whole years, a flow (e.g.&nbsp;new infections) is summed over the year, and a stock or ratio averaged over it. A column that matches no result is an error, which lists the closest result names.</p>
 <p>Not all targets are equally informative. Use <code>weights</code> to tell the fit which data series matter most – for example, if you have high-quality survey data for syphilis but only routine program data for HIV:</p>
-<div id="2f422007" class="cell" data-execution_count="15">
+<div id="d04cd317" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> {</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'hiv.prevalence'</span>: <span class="fl">2.0</span>,                <span class="co"># Routine data -- moderate weight</span></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'syph.symptomatic_prevalence'</span>: <span class="fl">10.0</span>,  <span class="co"># PHIA survey -- high weight</span></span>
@@ -1117,21 +1117,21 @@ spread_lower and spread_upper: the range of the best 10% of the trials, an indic
 <h2 class="anchored" data-anchor-id="typical-production-workflow">Typical production workflow</h2>
 <p>A complete calibration analysis typically has three scripts:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. run_calibrations.py -- find best parameters</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.Sim(</span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span><span class="st">'hiv'</span>, n_agents<span class="op">=</span><span class="dv">5000</span>, start<span class="op">=</span><span class="dv">1990</span>, stop<span class="op">=</span><span class="dv">2025</span>, verbose<span class="op">=</span><span class="dv">0</span>,</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    hiv<span class="op">=</span><span class="bu">dict</span>(beta_m2f<span class="op">=</span>ss.par(<span class="fl">0.006</span>, bounds<span class="op">=</span>[<span class="fl">0.002</span>, <span class="fl">0.014</span>])),</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    prop_f0<span class="op">=</span>ss.par(<span class="fl">0.7</span>, bounds<span class="op">=</span>[<span class="fl">0.55</span>, <span class="fl">0.9</span>]),</span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>pd.read_csv(<span class="st">'data/calibration_targets.csv'</span>),</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sti.<span class="fu">Sim</span>(</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">diseases</span><span class="op">=</span><span class="st">'hiv'</span>, <span class="va">n_agents</span><span class="op">=</span><span class="dv">5000</span>, <span class="va">start</span><span class="op">=</span><span class="dv">1990</span>, <span class="va">stop</span><span class="op">=</span><span class="dv">2025</span>, <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">hiv</span><span class="op">=</span><span class="bu">dict</span>(<span class="va">beta_m2f</span><span class="op">=</span>ss.<span class="fu">par</span>(<span class="fl">0.006</span>, <span class="va">bounds</span><span class="op">=</span>[<span class="fl">0.002</span>, <span class="fl">0.014</span>])),</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">prop_f0</span><span class="op">=</span>ss.<span class="fu">par</span>(<span class="fl">0.7</span>, <span class="va">bounds</span><span class="op">=</span>[<span class="fl">0.55</span>, <span class="fl">0.9</span>]),</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">data</span><span class="op">=</span>pd.<span class="fu">read_csv</span>(<span class="st">'data/calibration_targets.csv'</span>),</span>
 <span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sim.fit(weights<span class="op">=</span>{<span class="st">'hiv.prevalence'</span>: <span class="fl">5.0</span>}, method<span class="op">=</span>ss.fitting.method(<span class="st">'optuna'</span>, n_trials<span class="op">=</span><span class="dv">2000</span>, workers<span class="op">=</span><span class="dv">8</span>, storage<span class="op">=</span><span class="st">'results/fit.log'</span>))</span>
-<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>fit.to_df().to_csv(<span class="st">'results/trials.csv'</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sim.<span class="fu">fit</span>(<span class="va">weights</span><span class="op">=</span>{<span class="st">'hiv.prevalence'</span>: <span class="fl">5.0</span>}, <span class="va">method</span><span class="op">=</span>ss.fitting.<span class="fu">method</span>(<span class="st">'optuna'</span>, <span class="va">n_trials</span><span class="op">=</span><span class="dv">2000</span>, <span class="va">workers</span><span class="op">=</span><span class="dv">8</span>, <span class="va">storage</span><span class="op">=</span><span class="st">'results/fit.log'</span>))</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>fit.<span class="fu">to_df</span>().<span class="fu">to_csv</span>(<span class="st">'results/trials.csv'</span>, <span class="va">index</span><span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. run_msim.py -- run top parameter sets with full results</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> pd.read_csv(<span class="st">'results/trials.csv'</span>)</span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>par_sets <span class="op">=</span> trials.nsmallest(<span class="dv">50</span>, <span class="st">'objective'</span>).drop(columns<span class="op">=</span><span class="st">'objective'</span>).to_dict(<span class="st">'records'</span>)</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.parallel(sim, pars<span class="op">=</span>par_sets)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> pd.<span class="fu">read_csv</span>(<span class="st">'results/trials.csv'</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>par_sets <span class="op">=</span> trials.<span class="fu">nsmallest</span>(<span class="dv">50</span>, <span class="st">'objective'</span>).<span class="fu">drop</span>(<span class="va">columns</span><span class="op">=</span><span class="st">'objective'</span>).<span class="fu">to_dict</span>(<span class="st">'records'</span>)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.<span class="fu">parallel</span>(sim, <span class="va">pars</span><span class="op">=</span>par_sets)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. run_scenarios.py -- compare interventions</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>scenarios <span class="op">=</span> <span class="bu">dict</span>(baseline<span class="op">=</span>sim, intervention<span class="op">=</span>sim.new(interventions<span class="op">=</span>[sti.HIVTest(), sti.ART(coverage<span class="op">=</span><span class="fl">0.9</span>)]))</span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.parallel(scenarios, pars<span class="op">=</span>par_sets, n_runs<span class="op">=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>scenarios <span class="op">=</span> <span class="bu">dict</span>(<span class="va">baseline</span><span class="op">=</span>sim, <span class="va">intervention</span><span class="op">=</span>sim.<span class="fu">new</span>(<span class="va">interventions</span><span class="op">=</span>[sti.<span class="fu">HIVTest</span>(), sti.<span class="fu">ART</span>(<span class="va">coverage</span><span class="op">=</span><span class="fl">0.9</span>)]))</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.<span class="fu">parallel</span>(scenarios, <span class="va">pars</span><span class="op">=</span>par_sets, <span class="va">n_runs</span><span class="op">=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="further-reading" class="level2">
 <h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
@@ -1266,6 +1266,28 @@ spread_lower and spread_upper: the range of the best 10% of the trials, an indic
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1282,6 +1304,9 @@ spread_lower and spread_upper: the range of the best 10% of the trials, an indic
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

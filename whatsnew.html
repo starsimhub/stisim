@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -46,14 +46,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-1c599723a77879a8fd317e9cdd20ce79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-c13c56b3262dccebb3d06708af17b7b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-59818c78fd2f5a73bfbe5cee3720b40e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-7f642561c5b09ec5ddf1e0c322618a99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -787,10 +787,10 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="declared-diseases" class="level3">
 <h3 class="anchored" data-anchor-id="declared-diseases">Declared diseases</h3>
 <ul>
-<li>Each disease’s states and transitions are now Starsim v4 <a href="https://docs.starsim.org/api/diseases.html#starsim.diseases.Disease" title="0"><code>ss.Disease</code></a> declarations; everything else (HIV’s CD4 count, syphilis serology, BV risk factors) is code in the same class. Chlamydia, gonorrhea and trichomoniasis build on <code>sti.SEIS</code>. Other modules act on diseases through their states, transitions and parameters (e.g.&nbsp;<code>hiv.hiv_death.hazard(uids)</code>, <code>ss.modify(hiv.pars.beta_m2f, ...)</code>).</li>
+<li>Each disease’s states and transitions are now Starsim v4 <a href="https://docs.starsim.org/api/diseases.html#starsim.diseases.Disease" title="0"><code>ss.Disease</code></a> declarations; everything else (HIV’s CD4 count, syphilis serology, BV risk factors) is code in the same class. Chlamydia, gonorrhea and trichomoniasis build on <code>sti.SEIS</code>. Other modules act on diseases through their states, transitions and parameters (e.g.&nbsp;<code>hiv.hiv_death.hazard(uids)</code>, <a href="https://docs.starsim.org/api/connectors.html#starsim.connectors.modify" title="0"><code>ss.modify(hiv.pars.beta_m2f, ...)</code></a>).</li>
 <li>Betas are given per network by name (<code>sti.sexual_beta()</code>); <code>beta_m2c</code> and <code>beta_breastfeed</code> are now rates per month. HIV’s <code>include_aids_deaths</code> is now <code>p_aids_death</code>; BV’s <code>dur2clear</code> is now <code>dur_cst3</code>, <code>dur_cst4</code> and <code>dur_male</code>.</li>
 <li>Results are named after the state they count: <code>infected</code> (was <code>n_infected</code>), <code>hiv.on_art</code> (was <code>n_on_art</code>), <code>sim.results.alive</code> (was <code>n_alive</code>). When agents have different weights, results now count each agent by its weight.</li>
-<li>Diseases run by whole steps by default (<code>ss.solvers.abm(stepping='wholestep')</code>); pass <code>solver=ss.solvers.abm(stepping='midstep')</code> for Starsim’s default.</li>
+<li>Diseases run by whole steps by default (<a href="https://docs.starsim.org/api/solvers.choose.html#starsim.solvers.choose.abm" title="0"><code>ss.solvers.abm(stepping='wholestep')</code></a>); pass <code>solver=ss.solvers.abm(stepping='midstep')</code> for Starsim’s default.</li>
 <li>Removed: <code>BaseSTI</code>, the <code>*Pars</code> classes, <code>ChlamydiaBL</code>, <code>sti.gud_syph</code> (it never had an effect), and HIV’s <code>make_p_hiv_death()</code> and <code>get_art_mortality_hazard()</code>.</li>
 <li><em>Regression information</em>: v3’s timing biases are gone. HIV’s acute stage now lasts its full 1.7 months, so early transmission is about 50% higher at the same <code>beta_m2f</code>. BV CST 4 prevalence is about 11% lower, symptomatic trichomoniasis about 13% higher, and congenital syphilis about 19% lower. Refit calibrated HIV betas and BV parameters.</li>
 </ul>
@@ -798,7 +798,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <section id="hiv-treatment-and-care" class="level3">
 <h3 class="anchored" data-anchor-id="hiv-treatment-and-care">HIV treatment and care</h3>
 <ul>
-<li><strong>ART is its own module</strong>, <code>sti.ART</code>, added with the interventions (<code>interventions=[sti.HIVTest(), sti.ART()]</code>). It holds treatment’s states, parameters and methods, and modifies HIV with <a href="https://docs.starsim.org/api/connectors.html#starsim.connectors.modify" title="0"><code>ss.modify()</code></a>. HIV’s own states are now its natural history only. ART parameters can still be given to HIV, and its states and methods can still be read through it (<code>hiv.on_effective_art</code>, <code>hiv.start_art()</code>). To change ART dropout or efficacy, modify <code>art.pars.rate_art_dropout</code> or <code>art.pars.effective_art_efficacy</code> (for some people too, with <code>who=</code>); <code>ss.modify(hiv.pars.rate_art_dropout, ...)</code> no longer applies. <code>sti.HIVTest</code> schedules ART in HIV’s own steps, so ART starts when HIV runs on a finer step than the test (e.g.&nbsp;in HPVsim).</li>
+<li><strong>ART is its own module</strong>, <code>sti.ART</code>, added with the interventions (<code>interventions=[sti.HIVTest(), sti.ART()]</code>). It holds treatment’s states, parameters and methods, and modifies HIV with <a href="https://docs.starsim.org/api/connectors.html#starsim.connectors.modify" title="0"><code>ss.modify()</code></a>. HIV’s own states are now its natural history only. ART parameters can still be given to HIV, and its states and methods can still be read through it (<code>hiv.on_effective_art</code>, <code>hiv.start_art()</code>). To change ART dropout or efficacy, modify <code>art.pars.rate_art_dropout</code> or <code>art.pars.effective_art_efficacy</code> (for some people too, with <code>who=</code>); <a href="https://docs.starsim.org/api/connectors.html#starsim.connectors.modify" title="0"><code>ss.modify(hiv.pars.rate_art_dropout, ...)</code></a> no longer applies. <code>sti.HIVTest</code> schedules ART in HIV’s own steps, so ART starts when HIV runs on a finer step than the test (e.g.&nbsp;in HPVsim).</li>
 <li><strong>HIV care</strong> (<code>sti.HIVCare</code>): linkage after referral, loss to follow-up before and on ART, and return to care. The defaults change nothing.</li>
 <li>New ART options: <code>art_priority</code>, <code>rate_failure</code>/<code>rate_regain</code> (loss and regain of suppression), <code>art_death_table</code> (mortality by time on ART and CD4 count at start; <code>sti.ART.emod_death_table</code> is EMOD’s IeDEA-SA table), and <code>dur_reengage</code> (delay before restarting ART). All are off by default.</li>
 <li>For your own care modules: <code>hiv.who_stage()</code>, <code>hiv.new_symptoms()</code>, <code>hiv.start_pmtct()</code>, <code>hiv.refer()</code>, and <code>art.start_art(uids, effective=)</code>. <code>HIVTest(test_prob_data=)</code> can be a function.</li>
@@ -813,7 +813,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <ul>
 <li>Pregnancy is now Starsim’s declared <a href="https://docs.starsim.org/api/demographics.html#starsim.demographics.Pregnancy" title="0"><code>ss.Pregnancy</code></a>. BV now raises the risk of preterm birth for women who acquire it while pregnant.</li>
 <li><a href="./api/utils.html#stisim.utils.parse_age_range" title="0"><code>sti.parse_age_range()</code></a> and <a href="./api/utils.html#stisim.utils.apply_age_range" title="0"><code>sti.apply_age_range()</code></a> moved here from Starsim.</li>
-<li>Fixes: connectors are auto-added for each disease pair again (broken since 1.5.5; pass <code>connectors=False</code> for none); connectors given module objects now act on the sim’s own copies, through the new <code>sti.Coinfection</code> base class; <code>sti.Sim(verbose=...)</code> reaches the sim; MSM networks now pair men with men; treatments write results at the disease’s own timestep; BV no longer clears everyone previously cleared at every step; demographic rates given per decade are interpolated by year.</li>
+<li>Fixes: connectors are auto-added for each disease pair again (broken since 1.5.5; pass <code>connectors=False</code> for none); connectors given module objects now act on the sim’s own copies, through the new <code>sti.Coinfection</code> base class; <a href="./api/sim.html#stisim.sim.Sim" title="0"><code>sti.Sim(verbose=...)</code></a> reaches the sim; MSM networks now pair men with men; treatments write results at the disease’s own timestep; BV no longer clears everyone previously cleared at every step; demographic rates given per decade are interpolated by year.</li>
 </ul>
 </section>
 </section>
@@ -854,7 +854,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <ul>
 <li><strong><code>vls_coverage</code> is now a stock target, not a per-initiation flow.</strong> Previously, VLS status was set once at ART initiation and never revisited, so a time-varying <code>vls_coverage</code> affected only newly-enrolled agents. <code>ART.vls_stock_correction()</code> now runs each step, ranking on-ART agents by a persistent <code>suppression_propensity</code> and correcting the suppressed set (per stratum) to the target — bidirectional, since suppression is reversible. Aligns ART with the stock-target semantics VMMC (1.5.9) and PrEP (1.5.11) already use. <code>vls_coverage=None</code> still means 100% suppressed, so the default is untouched. (#597)</li>
 <li>New <code>n_vls</code> / <code>p_vls</code> / <code>p_vls_given_art</code> results (aggregate, per sex, per age-sex band) on the <code>art_coverage</code> analyzer. <code>p_vls_given_art</code> is the <em>input</em> (ART-conditional suppression); <code>p_vls</code> is the cascade <em>outcome</em> over all PLHIV (GAM 1.3, the “third 95”). Also adds per-age-sex-band <code>new_infections</code>, <code>n_susceptible</code>, and <code>incidence</code>, so stratified incidence is computable from standard outputs. (#597)</li>
-<li><strong>Partner counts drifted under concurrency.</strong> In <code>MFNetwork</code>, <code>arr[uids] += 1</code> with duplicated UIDs writes each duplicate only once (NumPy fancy-indexing gotcha), so agents starting or ending more than one edge of the same type on the same timestep had counters updated by 1 rather than by edge count. Fixed via <code>np.unique(return_counts=True)</code>. Baseline endpoints shift &lt;1%. (#601)</li>
+<li><strong>Partner counts drifted under concurrency.</strong> In <code>MFNetwork</code>, <code>arr[uids] += 1</code> with duplicated UIDs writes each duplicate only once (NumPy fancy-indexing gotcha), so agents starting or ending more than one edge of the same type on the same timestep had counters updated by 1 rather than by edge count. Fixed via <a href="https://numpy.org/doc/stable/reference/generated/numpy.unique.html#np.unique" title="1"><code>np.unique(return_counts=True)</code></a>. Baseline endpoints shift &lt;1%. (#601)</li>
 <li><strong><code>ti_infected</code> returns as an alias for <code>ti_exposed</code> on <code>SEIS</code> diseases</strong> (chlamydia, gonorrhea, trichomoniasis), so cross-disease code iterating over <code>sim.diseases</code> can read time of acquisition uniformly without branching on the disease. Read-through only; no numerical change. (#599, #603)</li>
 </ul>
 </section>
@@ -870,7 +870,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <ul>
 <li><strong>Gonorrhea and trichomoniasis over-reported incidence by ~1.9x.</strong> <code>BaseSTI.update_results</code> counted new infections as <code>ti_infected == ti</code>, but <code>SEIS</code> writes <code>ti_infected</code> twice: <code>set_exposure()</code> schedules the exposed-&gt;infectious time, then <code>step_state()</code> overwrites it with the realized one. With <code>dur_exp = 0</code> (the default for both diseases) those fall on different timesteps, so each infection was counted twice. Incidence is now counted at acquisition via <code>ti_exposed</code>, which is written exactly once and never rewritten, so the test is correct by construction; <code>ti_exposed</code> moved up to <code>BaseSTI</code>, and <code>ti_infected</code> again means only “became infectious”. Against a direct count of <code>set_prognoses()</code> calls, the two diseases reported 1.93x and 1.86x the true infections and now report 1.00x. All incidence-derived results were affected; transmission dynamics were not. <em>Regression</em>: both were calibrated to roughly double the true incidence. Chlamydia’s totals are unchanged but shift one timestep earlier.</li>
 <li><strong>SEIS <code>prevalence</code> and <code>n_infected</code> excluded the latent period.</strong> <code>SEIS</code> used <code>infected</code> for the I compartment alone, so <code>n_infected</code>, <code>prevalence</code> and every age/sex-stratified variant silently dropped exposed agents. Following Starsim v3.6.0’s <a href="https://docs.starsim.org/api/diseases.html#starsim.diseases.SEIR" title="0"><code>ss.SEIR</code></a>, <code>infectious</code> is now the literal I compartment and <code>infected</code> is derived as E plus I; <code>ti_infected</code> is replaced by <code>ti_infectious</code> (time of becoming infectious), with <code>ti_exposed</code> remaining the time of acquisition. Transmission still depends on <code>infectious</code> alone, so no dynamics change: over a 5000-agent/20-year sim the infection counts are identical, but reported prevalence rises 7.0% (ct), 14.6% (ng) and 7.6% (tv) relative. A new <code>n_infectious</code> result gives the transmitting compartment on its own. <em>Migration</em>: <code>disease.ti_infected</code> on <code>ct</code>/<code>ng</code>/<code>tv</code> no longer exists (use <code>ti_infectious</code> or <code>ti_exposed</code>), and <code>disease.infected</code> now includes exposed agents; <code>SEIS.treatable</code> was already E plus I, so it is now just <code>infected</code> and the override is gone. <code>Chlamydia</code>’s bacterial-load update and the HIV coinfection connectors were switched to <code>infectious</code>, preserving their previous behaviour. <code>ANCTest</code> keys its detection off <code>infected</code>, so if it is pointed at an SEIS disease (<code>disease_names=['ct']</code>; the auto-detected defaults are HIV and syphilis) it now detects exposed agents too, matching the <code>treatable</code> pathway the other test interventions use.</li>
-<li><strong>The syphilis latent transmissibility half-life had no effect.</strong> <code>set_latent_trans()</code> computed <code>np.exp(-np.log(2)/pars.rel_trans_latent_half_life * dur_latent)</code>; under starsim &lt; 3.6.0 the ufunc discarded the rate’s denominator, so every half-life gave identical decay and latent <code>rel_trans</code> halved every timestep regardless. The half-life is now converted to timesteps with <code>to_dt()</code>, making decay 12x slower at monthly <code>dt</code>. <em>Regression</em>: over a 5000-agent/20-year sim, endpoint prevalence rose from 0.142 to 0.202 and cumulative infections from 493 to 674 (mean of 3 seeds); syphilis calibrations need redoing.</li>
+<li><strong>The syphilis latent transmissibility half-life had no effect.</strong> <code>set_latent_trans()</code> computed <a href="https://numpy.org/doc/stable/reference/generated/numpy.exp.html#np.exp" title="1"><code>np.exp(-np.log(2)/pars.rel_trans_latent_half_life * dur_latent)</code></a>; under starsim &lt; 3.6.0 the ufunc discarded the rate’s denominator, so every half-life gave identical decay and latent <code>rel_trans</code> halved every timestep regardless. The half-life is now converted to timesteps with <code>to_dt()</code>, making decay 12x slower at monthly <code>dt</code>. <em>Regression</em>: over a 5000-agent/20-year sim, endpoint prevalence rose from 0.142 to 0.202 and cumulative infections from 493 to 674 (mean of 3 seeds); syphilis calibrations need redoing.</li>
 <li><strong>Trichomoniasis “persistent” female infections lasted 8.3 years instead of 100.</strong> <code>set_duration</code> added <code>pars.dur_persist</code> (<code>ss.years(100)</code>) to a timestep index without converting to the module’s <code>dt</code>, so the bare magnitude was used (100 months at monthly <code>dt</code>). Realized persistence is now 1200 timesteps rather than 100. <em>Regression</em>: female prevalence rises substantially in runs longer than ~8 years.</li>
 <li><strong>Syphilis stillbirths/miscarriages could be misclassified as live births.</strong> <code>Syphilis.set_congenital</code> scheduled miscarriage/stillbirth outcomes at the same timestep as <code>ti_delivery</code>, but <code>Pregnancy.process_prenatal_deaths</code> only classifies a death as a fetal loss when age&lt;0, which flips to 0 exactly at <code>ti_delivery</code>; these babies were counted as live births by the Pregnancy module while syph’s own <code>new_stillborns</code>/<code>new_congenital_deaths</code> still counted them as fetal losses. Fetal-loss outcomes now fire one timestep before <code>ti_delivery</code>, matching the equivalent fix already applied to starsim’s generic congenital framework in v3.6.0. Also fixed <code>ti_miscarriage</code>, which was assigned an outcome but never fired a death or was counted in any result — invisible under default parameters since miscarriage probability is 0 in all <code>birth_outcomes</code> distributions, but live for any custom parameterization with nonzero miscarriage probability. Adds a <code>new_miscarriages</code> result, now included in <code>new_congenital_deaths</code>. (#588, #590)</li>
 </ul>
@@ -932,7 +932,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <li><strong><code>HIV.stop_art</code> now actually sets <code>post_art=True</code>.</strong> The <code>post_art</code> <code>BoolState</code> was defined but only ever cleared to <a href="https://docs.python.org/3/builtins/constants.html#False" title="1"><code>False</code></a> in <code>clear_infection</code>, so downstream cascade-stage attribution (e.g.&nbsp;transmission-source-by-ART-status analyzers) couldn’t distinguish “never on ART” from “on ART, now interrupted”. <code>start_art</code> also clears <code>post_art</code> when re-enrolling a previously-interrupted agent. (#544, #541)</li>
 <li><strong><code>STITest</code>/<code>SyphTest</code> no longer crash with the default <code>eligibility=None</code>.</strong> <code>get_testers</code> treated <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a> as a non-callable UID list instead of falling back to <code>check_eligibility()</code> (which already handles <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a> → everyone), so any test intervention without an explicit <code>eligibility</code> function crashed on its first step. (#537, #562)</li>
 <li>Syphilis: fix <code>new_nnds</code> / <code>new_stillborns</code> (and derived <code>new_congenital_deaths</code> / <code>cum_congenital_deaths</code>) always reading 0 — <code>step_state</code> cleared <code>ti_nnd</code> / <code>ti_stillborn</code> to NaN before <code>update_results</code> could match them against the current timestep. Counts are now stashed before clearing, mirroring the existing <code>_new_congenital_count</code> pattern. (#560)</li>
-<li><code>ANCTest</code>: fixed a crash under current starsim (<code>ss.dur(1, 'month')</code> → <code>'months'</code>) and a bug where <code>active_diseases</code> was resolved after <code>super().init_pre(sim)</code> had already called <code>init_results()</code>, so per-disease results (<code>n_&lt;disease&gt;_positive</code>) were never created. <code>ANCTest</code> had zero test coverage before this. (#324, #546)</li>
+<li><code>ANCTest</code>: fixed a crash under current starsim (<code>ss.dur(1, 'month')</code> → <code>'months'</code>) and a bug where <code>active_diseases</code> was resolved after <a href="https://docs.python.org/3/builtins/functions.html#super" title="1"><code>super().init_pre(sim)</code></a> had already called <code>init_results()</code>, so per-disease results (<code>n_&lt;disease&gt;_positive</code>) were never created. <code>ANCTest</code> had zero test coverage before this. (#324, #546)</li>
 </ul>
 </section>
 <section id="diseases-1" class="level3">
@@ -1102,7 +1102,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <h3 class="anchored" data-anchor-id="interventions-4">Interventions</h3>
 <ul>
 <li>Replace <code>PartnerNotification</code> with a <code>PriorPartners</code>-based implementation. Two channels (current sexual network, optional prior-partner recall network) each with separate notification × attendance probabilities. Tracks notifications and attendance per-channel. The previous transmission-graph-based version is removed. New gallery example <code>docs/examples/partner_notification.qmd</code>. (#457)</li>
-<li>Add <code>dur_dx2tx</code> parameter to <code>HIVTest</code> (default <code>ss.constant(0)</code>) for the delay between HIV diagnosis and ART start. <code>HIVTest</code> now schedules <code>hiv.ti_art = ti + delay</code> on positive results; <code>ART</code> becomes passive and starts agents whose <code>ti_art == ti &amp; ~on_art</code>. <code>ANCTest</code> and initially-diagnosed cases schedule with no delay (backward compatible). (#398, #464)</li>
+<li>Add <code>dur_dx2tx</code> parameter to <code>HIVTest</code> (default <a href="https://docs.starsim.org/api/distributions.html#starsim.distributions.constant" title="0"><code>ss.constant(0)</code></a>) for the delay between HIV diagnosis and ART start. <code>HIVTest</code> now schedules <code>hiv.ti_art = ti + delay</code> on positive results; <code>ART</code> becomes passive and starts agents whose <code>ti_art == ti &amp; ~on_art</code>. <code>ANCTest</code> and initially-diagnosed cases schedule with no delay (backward compatible). (#398, #464)</li>
 <li>Fix <code>ART</code> stratified coverage to allocate per-(age, sex) stratum independently. Previously, stratified coverage data was parsed correctly but then collapsed to a single aggregate target before correction, washing out the age/sex differentials in the input. New <code>compute_stratum_targets</code> helper in <code>interventions/utils.py</code>. (#463)</li>
 </ul>
 </section>
@@ -1176,7 +1176,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <ul>
 <li>Add <code>tests/devtests/devtest_sw_networks.py</code> with 10 integration tests covering MF only, SW only, MF+SW modular, <code>StructuredSexual</code>, implicit-SW thresholds, windowed entry/exit, and all <a href="./api/sim.html#stisim.sim.Sim" title="0"><code>sti.Sim</code></a> / <code>hivsim.Sim</code> / <code>hivsim.demo</code> creation patterns. (#445)</li>
 <li>Add <code>test_shorter_sw</code>: shorter SW participation window → fewer FSW-attributable transmissions. (#445)</li>
-<li>Remove fragile <code>len(sim.diseases/networks/interventions)</code> count assertions in <code>test_sim</code>. (#444)</li>
+<li>Remove fragile <a href="https://docs.python.org/3/builtins/functions.html#len" title="1"><code>len(sim.diseases/networks/interventions)</code></a> count assertions in <code>test_sim</code>. (#444)</li>
 <li>Remove fragile <code>test_doubling_hiv_sexual_beta</code>. (#445)</li>
 <li>Regenerate <code>baseline.yaml</code> to reflect default behaviour changes (windowed SW, BreastfeedingNet removal, Bellan acute pars). (#426, #444, #445)</li>
 </ul>
@@ -1353,7 +1353,7 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
 <h3 class="anchored" data-anchor-id="calibration-api">Calibration API</h3>
 <ul>
 <li>New dot-notation parameter routing: <code>'hiv.beta_m2f'</code> automatically finds and sets the right module parameter via <code>sim.get_module()</code> (requires Starsim 3.2.0+)</li>
-<li>Support nested parameter format: <code>dict(hiv=dict(beta_m2f=dict(low=..., high=...)))</code> alongside flat <code>{'hiv.beta_m2f': dict(...)}</code></li>
+<li>Support nested parameter format: <a href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="1"><code>dict(hiv=dict(beta_m2f=dict(low=..., high=...)))</code></a> alongside flat <code>{'hiv.beta_m2f': dict(...)}</code></li>
 <li>Add <code>flatten_calib_pars()</code> to normalize between nested and flat formats</li>
 <li>Add <code>set_sim_pars(sim, pars)</code> for setting calibrated parameters on any sim (pre- or post-init)</li>
 <li>Add <code>Calibration.get_pars(n)</code> to extract top-N parameter sets as flat dicts</li>
@@ -1695,6 +1695,28 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1711,6 +1733,9 @@ gtag('config', 'GTM-NK4K647', { 'anonymize_ip': true});
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };
